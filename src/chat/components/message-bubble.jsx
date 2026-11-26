@@ -4,14 +4,70 @@ import {
   Copy,
   DollarSign,
   Flag,
+  FolderInput,
   HelpCircle,
   MessageCircle,
+  MousePointerClick,
   Pencil,
   RotateCw,
+  Route,
 } from "lucide-react";
 import { useI18n } from "../../i18n/i18n-context";
 import { SUPPORT_WHATSAPP_URL } from "../../utils/support";
 import GenerationCard from "./generation-card";
+import { useTour } from "../../tour/use-tour";
+
+const BTN_PINK = "px-3 py-1.5 bg-[#DC569D] hover:bg-[#c9458b] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5";
+const BTN_GRAY = "px-3 py-1.5 bg-[#2f2f2f] hover:bg-[#3a3a3a] border border-gray-600 text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5";
+const MAX_EDITOR_MEDIA = 5;
+
+// "tour:crear_marca" -> "crear_marca" (solo si el frontend conoce ese id).
+function guideId(actions, kind, tour) {
+  const hit = actions.find((a) => typeof a === "string" && a.startsWith(kind + ":"));
+  const id = hit?.slice(kind.length + 1);
+  return id && tour.has(kind, id) ? id : null;
+}
+
+/**
+ * "Ir al editor": si el mensaje trae imagenes/videos pregunta si abrirlo con esos
+ * archivos ya cargados o vacio.
+ */
+function EditorButton({ attachments }) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const [asking, setAsking] = useState(false);
+  const media = (attachments || [])
+    .filter((a) => (a.file_type === "image" || a.file_type === "video") && /^https:\/\//.test(a.url || ""))
+    .slice(0, MAX_EDITOR_MEDIA);
+
+  if (media.length === 0 || !asking) {
+    return (
+      <button onClick={() => (media.length ? setAsking(true) : navigate("/editor"))} className={BTN_PINK}>
+        <Pencil size={14} />
+        <span>{t("chat.actions.go-to-editor")}</span>
+      </button>
+    );
+  }
+
+  const withFiles = () => {
+    const qs = new URLSearchParams();
+    media.forEach((a) => qs.append("media", `${a.file_type}:${a.url}`));
+    navigate(`/editor?${qs}`);
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#DC569D]/30 bg-[#DC569D]/10 p-1.5">
+      <span className="px-1 text-xs text-gray-300">{t("chat.actions.editor-ask")}</span>
+      <button onClick={withFiles} className={BTN_PINK}>
+        <FolderInput size={14} />
+        <span>{t("chat.actions.editor-with-files", { n: media.length })}</span>
+      </button>
+      <button onClick={() => navigate("/editor")} className={BTN_GRAY}>
+        <span>{t("chat.actions.editor-empty")}</span>
+      </button>
+    </div>
+  );
+}
 
 /**
  * Botones de accion que el agente adjunta al mensaje (msg.actions).
@@ -23,7 +79,7 @@ const MessageActions = memo(function MessageActions({
   onQuickAction,
 }) {
   const { t } = useI18n();
-  const navigate = useNavigate();
+  const tour = useTour();
 
   if (msg.role !== "assistant") return null;
   if (!Array.isArray(msg.actions) || msg.actions.length === 0) return null;
@@ -32,20 +88,26 @@ const MessageActions = memo(function MessageActions({
   const hasTokensSale = msg.actions.includes("tokens_sale");
   const hasHowToUse = msg.actions.includes("how_to_use");
   const hasSupport = msg.actions.includes("support");
+  const tourId = guideId(msg.actions, "tour", tour);
+  const highlightId = guideId(msg.actions, "highlight", tour);
 
-  if (!hasEditor && !hasTokensSale && !hasHowToUse && !hasSupport) return null;
+  if (!hasEditor && !hasTokensSale && !hasHowToUse && !hasSupport && !tourId && !highlightId) return null;
 
   return (
     <div className="mt-3 flex flex-wrap gap-2">
-      {hasEditor && (
-        <button
-          onClick={() => navigate("/editor")}
-          className="px-3 py-1.5 bg-[#DC569D] hover:bg-[#c9458b] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5"
-        >
-          <Pencil size={14} />
-          <span>{t("chat.actions.go-to-editor")}</span>
+      {tourId && (
+        <button onClick={() => tour.startTour(tourId)} className={BTN_PINK}>
+          <Route size={14} />
+          <span>{t("chat.actions.guide-me")}</span>
         </button>
       )}
+      {highlightId && (
+        <button onClick={() => tour.highlight(highlightId)} className={BTN_GRAY}>
+          <MousePointerClick size={14} />
+          <span>{t("chat.actions.show-me")}</span>
+        </button>
+      )}
+      {hasEditor && <EditorButton attachments={msg.attachments} />}
       {hasTokensSale && (
         <button
           onClick={onOpenTokenModal}

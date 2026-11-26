@@ -157,7 +157,7 @@ export default function ProjectsList() {
               className={`${INPUT} pl-9 w-56`}
             />
           </div>
-          <button onClick={() => setCreating(true)} className={BTN_PRIMARY}>
+          <button data-tour="projects.new" onClick={() => setCreating(true)} className={BTN_PRIMARY}>
             <Plus className="h-4 w-4" />
             <span className="hidden sm:inline">{t("studio.new")}</span>
           </button>
@@ -169,7 +169,7 @@ export default function ProjectsList() {
           <div className="h-full flex flex-col items-center justify-center text-center gap-3">
             <Film className="h-16 w-16 text-gray-700" />
             <p className="text-gray-400 max-w-sm">{t("studio.empty")}</p>
-            <button onClick={() => setCreating(true)} className={BTN_PRIMARY}>
+            <button data-tour="projects.new" onClick={() => setCreating(true)} className={BTN_PRIMARY}>
               <Plus className="h-4 w-4" />{t("studio.new")}
             </button>
           </div>

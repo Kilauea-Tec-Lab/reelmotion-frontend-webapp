@@ -29,7 +29,9 @@ import {
   AlertTriangle,
   HelpCircle,
   MessageCircle,
+  PanelRightOpen,
 } from "lucide-react";
+import { useChatDock } from "../use-chat-dock";
 import { SUPPORT_WHATSAPP_URL } from "../../utils/support";
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { useNavigate, useRevalidator, useSearchParams } from "react-router-dom";
@@ -682,6 +684,7 @@ function ChatMain({
   embedded = false, // Studio: el workspace ya tiene header propio
 }) {
   const navigate = useNavigate();
+  const { openDock } = useChatDock();
   const revalidator = useRevalidator();
   const { t } = useI18n();
   const selectedChatId =
@@ -2800,12 +2803,25 @@ function ChatMain({
               >
                 <Flag size={18} />
               </button>
+
+              {/* Manda esta sesion al panel lateral y deja al usuario navegar la app con el chat al lado */}
+              <button
+                onClick={() => {
+                  openDock(selectedChat.id);
+                  navigate("/app/library");
+                }}
+                className="text-gray-400 hover:text-white transition-colors p-1.5 md:p-2 hover:bg-[#2f2f2f] rounded-lg flex-shrink-0"
+                title={t("dock.open-in-panel")}
+                aria-label={t("dock.open-in-panel")}
+              >
+                <PanelRightOpen size={18} />
+              </button>
               <h2 className="text-sm md:text-lg font-semibold truncate">{chatTitle}</h2>
             </div>
 
             {/* Tokens y Notificaciones */}
             <div className="flex items-center gap-1.5 md:space-x-3 flex-shrink-0">
-              <div className="hidden sm:flex items-center space-x-2 bg-[#2f2f2f] px-3 py-1.5 rounded-lg">
+              <div data-tour="header.tokens" className="hidden sm:flex items-center space-x-2 bg-[#2f2f2f] px-3 py-1.5 rounded-lg">
                 <CreditCard className="h-4 w-4 text-[#DC569D]" />
                 <span className="text-white text-sm font-medium">
                   {isLoadingTokens
@@ -2813,7 +2829,7 @@ function ChatMain({
                     : Math.floor(tokens).toLocaleString("en-US")}
                 </span>
               </div>
-              <div className="flex sm:hidden items-center gap-1 bg-[#2f2f2f] px-2 py-1.5 rounded-lg">
+              <div data-tour="header.tokens" className="flex sm:hidden items-center gap-1 bg-[#2f2f2f] px-2 py-1.5 rounded-lg">
                 <CreditCard className="h-4 w-4 text-[#DC569D]" />
                 <span className="text-white text-xs font-medium">
                   {isLoadingTokens
@@ -2823,7 +2839,8 @@ function ChatMain({
               </div>
 
               <button
-                onClick={handleOpenTokenModal}
+                data-tour="header.buy_tokens"
+                  onClick={handleOpenTokenModal}
                 className="px-2 md:px-3 py-1.5 bg-[#DC569D] hover:bg-[#c9458b] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
               >
                 <DollarSign className="h-3 w-3" />
@@ -2987,6 +3004,7 @@ function ChatMain({
                 </div>
                 {!embedded && <BrandPicker chat={selectedChat} />}
                 <textarea
+                  data-tour="chat.composer"
                   ref={messageInputRef}
                   placeholder={t("chat.placeholder")}
                   value={message}
@@ -3157,6 +3175,7 @@ function ChatMain({
                     </div>
                     {!embedded && <BrandPicker chat={selectedChat} />}
                     <textarea
+                  data-tour="chat.composer"
                       ref={messageInputRef}
                       placeholder={t("chat.placeholder")}
                       value={message}
@@ -3216,8 +3235,8 @@ function ChatMain({
             /* Initial empty state */
             <div className="flex-1 flex flex-col relative">
               {/* Tokens y Notificaciones - Top Right */}
-              <div className="absolute top-4 right-3 md:right-6 flex items-center gap-1.5 md:space-x-3 z-10">
-                <div className="hidden sm:flex items-center space-x-2 bg-[#2f2f2f] px-3 py-1.5 rounded-lg">
+              <div className={`absolute top-4 right-3 md:right-6 items-center gap-1.5 md:space-x-3 z-10 ${embedded ? "hidden" : "flex"}`}>
+                <div data-tour="header.tokens" className="hidden sm:flex items-center space-x-2 bg-[#2f2f2f] px-3 py-1.5 rounded-lg">
                   <CreditCard className="h-4 w-4 text-[#DC569D]" />
                   <span className="text-white text-sm font-medium">
                     Tokens:{" "}
@@ -3226,7 +3245,7 @@ function ChatMain({
                       : Math.floor(tokens).toLocaleString("en-US")}
                   </span>
                 </div>
-                <div className="flex sm:hidden items-center gap-1 bg-[#2f2f2f] px-2 py-1.5 rounded-lg">
+                <div data-tour="header.tokens" className="flex sm:hidden items-center gap-1 bg-[#2f2f2f] px-2 py-1.5 rounded-lg">
                   <CreditCard className="h-4 w-4 text-[#DC569D]" />
                   <span className="text-white text-xs font-medium">
                     {isLoadingTokens
@@ -3236,6 +3255,7 @@ function ChatMain({
                 </div>
 
                 <button
+                  data-tour="header.buy_tokens"
                   onClick={handleOpenTokenModal}
                   className="px-2 md:px-3 py-1.5 bg-[#DC569D] hover:bg-[#c9458b] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
                 >
@@ -3329,6 +3349,7 @@ function ChatMain({
                       {quickActionMenu === "main" && (
                         <>
                           <button
+                            data-tour="chat.quick_create"
                             onClick={() => setQuickActionMenu("create")}
                             disabled={isSending}
                             className="flex items-center gap-2 px-4 py-3 bg-[#2f2f2f] hover:bg-[#3a3a3a] border border-gray-700 hover:border-[#DC569D] rounded-lg transition-all text-white disabled:opacity-50 disabled:cursor-not-allowed"
@@ -3371,6 +3392,7 @@ function ChatMain({
                       {quickActionMenu === "create" && (
                         <>
                           <button
+                            data-tour="chat.quick_create_image"
                             onClick={() =>
                               handleQuickAction("I want to create an image")
                             }
@@ -3382,6 +3404,7 @@ function ChatMain({
                           </button>
 
                           <button
+                            data-tour="chat.quick_create_video"
                             onClick={() =>
                               handleQuickAction("I want to create a video")
                             }
@@ -3536,6 +3559,7 @@ function ChatMain({
                       </div>
                       {!embedded && <BrandPicker chat={selectedChat} />}
                       <textarea
+                  data-tour="chat.composer"
                         ref={messageInputRef}
                         placeholder={t("chat.placeholder")}
                         value={message}

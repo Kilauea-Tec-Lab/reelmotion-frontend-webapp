@@ -2912,7 +2912,7 @@ function AiLabModal({ isOpen, onClose }) {
           {/* Input row */}
           <div className="flex items-end gap-2 md:gap-3">
             {/* Left action buttons */}
-            <div className="flex flex-col gap-1.5 md:gap-2 pb-1">
+            <div data-tour="ailab.tabs" className="flex flex-col gap-1.5 md:gap-2 pb-1">
               <button
                 type="button"
                 onClick={() => handleTabChange("image")}

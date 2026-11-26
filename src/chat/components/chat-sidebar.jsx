@@ -345,7 +345,7 @@ function ChatSidebar({
         <Link
           to={"/app"}
           onClick={onClose}
-          title={t("sidebar.new-chat")} className={nav("/app")}
+          data-tour="nav.new_chat" title={t("sidebar.new-chat")} className={nav("/app")}
         >
           <MessageCirclePlus size={20} />
           {dot}
@@ -356,7 +356,7 @@ function ChatSidebar({
         </Link>
         <button
           onClick={() => { onOpenAiLab(); onClose?.(); }}
-          title={t("sidebar.ai-lab")} className={nav("/app/dashboard")}
+          data-tour="nav.ai_lab" title={t("sidebar.ai-lab")} className={nav("/app/dashboard")}
         >
           <FlaskConical size={20} />
           <span className={`font-medium ${lbl}`}>{t("sidebar.ai-lab")}</span>
@@ -364,7 +364,7 @@ function ChatSidebar({
         <Link
           to={"/app/projects"}
           onClick={onClose}
-          title={t("sidebar.projects")} className={nav("/app/projects")}
+          data-tour="nav.projects" title={t("sidebar.projects")} className={nav("/app/projects")}
         >
           <Film size={20} />
           {dot}
@@ -376,7 +376,7 @@ function ChatSidebar({
         <Link
           to={"/editor"}
           onClick={onClose}
-          title={t("sidebar.editor")} className={nav("/editor")}
+          data-tour="nav.editor" title={t("sidebar.editor")} className={nav("/editor")}
         >
           <Clapperboard size={20} />
           <span className={`font-medium ${lbl}`}>{t("sidebar.editor")}</span>
@@ -384,7 +384,7 @@ function ChatSidebar({
         <Link
           to={"/app/library"}
           onClick={onClose}
-          title={t("sidebar.library")} className={nav("/app/library")}
+          data-tour="nav.library" title={t("sidebar.library")} className={nav("/app/library")}
         >
           <LibraryBig size={20} />
           <span className={`font-medium ${lbl}`}>{t("sidebar.library")}</span>
@@ -392,7 +392,7 @@ function ChatSidebar({
         <Link
           to={"/app/brands"}
           onClick={onClose}
-          title={t("sidebar.brands")} className={nav("/app/brands")}
+          data-tour="nav.brands" title={t("sidebar.brands")} className={nav("/app/brands")}
         >
           <Briefcase size={20} />
           <span className={`font-medium ${lbl}`}>{t("sidebar.brands")}</span>
@@ -409,7 +409,7 @@ function ChatSidebar({
         <Link
           to={"/app/developers"}
           onClick={onClose}
-          title={t("sidebar.developers")} className={nav("/app/developers")}
+          data-tour="nav.developers" title={t("sidebar.developers")} className={nav("/app/developers")}
         >
           <Code2 size={20} className="text-[#DC569D]" />
           <span className={`font-medium ${lbl}`}>{t("sidebar.developers")}</span>

@@ -3,9 +3,11 @@ import {
   useLoaderData,
   useRevalidator,
 } from "react-router-dom";
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useCallback, useEffect, useState, lazy, Suspense } from "react";
 import ChatSidebar from "./components/chat-sidebar";
 import PendingApprovalScreen from "./components/pending-approval-screen";
+import { ChatDockLauncher, ChatDockPanel, ChatDockProvider } from "./chat-dock";
+import { TourProvider } from "../tour/tour-provider";
 
 // 3.5k lineas que antes viajaban en el bundle principal y ejecutaban todos
 // sus hooks en cada render del layout, aunque el modal estuviera cerrado.
@@ -18,6 +20,10 @@ function ChatLayout() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isAiLabOpen, setIsAiLabOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // La guia necesita el sidebar visible para señalar sus botones (en movil es un drawer).
+  const openSidebarForTour = useCallback(() => {
+    if (window.innerWidth < 768) setIsSidebarOpen(true);
+  }, []);
 
   // AI Lab es una accion primaria: se precarga cuando el navegador esta ocioso,
   // asi sale del arranque critico pero abre instantaneo.
@@ -38,6 +44,8 @@ function ChatLayout() {
   }
 
   return (
+    <ChatDockProvider>
+    <TourProvider onNeedSidebar={openSidebarForTour}>
     <div className="flex h-screen bg-primarioDark text-white overflow-hidden">
       {/* Mobile sidebar backdrop */}
       {isSidebarOpen && (
@@ -79,12 +87,17 @@ function ChatLayout() {
         />
       </div>
 
+      <ChatDockPanel />
+      <ChatDockLauncher />
+
       {isAiLabOpen && (
         <Suspense fallback={null}>
           <AiLabModal isOpen onClose={() => setIsAiLabOpen(false)} />
         </Suspense>
       )}
     </div>
+    </TourProvider>
+    </ChatDockProvider>
   );
 }
 

@@ -57,7 +57,7 @@ export default function BrandPicker({ chat }) {
   const current = brands.find((b) => b.id === selected);
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} data-tour="chat.brand" className="relative">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

@@ -974,7 +974,7 @@ function Library() {
       {/* Filter Buttons and Search */}
       <div className="flex flex-col gap-3 p-4 md:p-6 border-b border-gray-800 shrink-0">
         {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-2">
+        <div data-tour="library.filters" className="flex flex-wrap gap-2">
           <button
             onClick={() => setGalleryFilter("all")}
             className={`px-3 md:px-4 py-2 rounded-lg transition-all font-medium text-sm md:text-base ${
@@ -1019,7 +1019,7 @@ function Library() {
         </div>
 
         {/* Search Input */}
-        <div className="flex-1 max-w-md">
+        <div data-tour="library.search" className="flex-1 max-w-md">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <input
@@ -1042,7 +1042,7 @@ function Library() {
       </div>
 
       {/* Gallery Grid */}
-      <div className="flex-1 overflow-y-auto p-3 md:p-6">
+      <div data-tour="library.grid" className="flex-1 overflow-y-auto p-3 md:p-6">
         {isReloading && sortedAttachments.length === 0 ? (
           <div className="max-w-7xl mx-auto">
             <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-3 md:gap-4">

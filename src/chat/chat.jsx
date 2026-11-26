@@ -3,7 +3,8 @@ import { useNavigate, useRevalidator } from "react-router-dom";
 import ChatMain from "./components/chat-main";
 import { postMessage } from "./functions";
 
-function Chat() {
+// embedded/onChatCreated: lo usa el panel lateral (chat-dock) para quedarse en el panel en vez de navegar.
+function Chat({ embedded = false, onChatCreated = null }) {
   const navigate = useNavigate();
   const revalidator = useRevalidator();
   const [message, setMessage] = useState("");
@@ -119,8 +120,8 @@ function Chat() {
       if (response.success && response.chat_id) {
         // Revalidate to refresh chat list in sidebar
         await revalidator.revalidate();
-        // Navigate to new chat
-        navigate(`/app/${response.chat_id}`);
+        if (onChatCreated) onChatCreated(response.chat_id);
+        else navigate(`/app/${response.chat_id}`);
       }
     } catch (error) {
       if (error.name === "AbortError") {
@@ -172,6 +173,7 @@ function Chat() {
       isCreating={isCreating}
       messages={previewMessages}
       isTyping={isTyping}
+      embedded={embedded}
     />
   );
 }

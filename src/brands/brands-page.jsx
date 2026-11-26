@@ -62,7 +62,7 @@ export default function Brands() {
             <h1 className="text-2xl font-semibold text-white">{ui.title}</h1>
             <p className="text-sm text-gray-400 mt-1 max-w-xl">{ui.subtitle}</p>
           </div>
-          <button onClick={() => setEditing({})} disabled={brands.length >= MAX_BRANDS} title={brands.length >= MAX_BRANDS ? ui.limit : undefined} className={BTN_PRIMARY}>
+          <button data-tour="brands.new" onClick={() => setEditing({})} disabled={brands.length >= MAX_BRANDS} title={brands.length >= MAX_BRANDS ? ui.limit : undefined} className={BTN_PRIMARY}>
             <Plus className="h-4 w-4" /> {ui.new}
           </button>
         </div>

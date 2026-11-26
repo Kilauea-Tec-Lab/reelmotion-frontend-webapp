@@ -69,6 +69,10 @@ function EditorRedirect() {
       // Add token directly to path: /editor/{token}
       editorUrl.pathname = `/${token}`;
     }
+    // Archivos a precargar en el timeline ("Ir al editor" con archivos desde el chat).
+    new URLSearchParams(window.location.search)
+      .getAll("media")
+      .forEach((m) => editorUrl.searchParams.append("media", m));
 
     // Small delay to ensure logs are visible
     setTimeout(() => {

@@ -148,6 +148,8 @@ export async function postMessage(
     if (chatId) {
       formData.append("chat_id", chatId);
     }
+    // Pagina donde esta el usuario (chat en panel lateral): el agente guia desde ahi.
+    formData.append("page", window.location.pathname);
 
     // Marca del selector (null = "sin marca" se manda vacío; undefined = no tocar).
     const brandChoice = getBrandChoice();
