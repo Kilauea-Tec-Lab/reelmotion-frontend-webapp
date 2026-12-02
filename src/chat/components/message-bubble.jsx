@@ -119,7 +119,7 @@ const MessageActions = memo(function MessageActions({
       )}
       {hasHowToUse && (
         <button
-          onClick={() => onQuickAction(t("chat.quick.how-to-use-message"))}
+          onClick={() => tour.startTour("recorrido") || onQuickAction(t("chat.quick.how-to-use-message"))}
           disabled={isSending}
           className="px-3 py-1.5 bg-[#2f2f2f] hover:bg-[#3a3a3a] border border-gray-600 text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
         >

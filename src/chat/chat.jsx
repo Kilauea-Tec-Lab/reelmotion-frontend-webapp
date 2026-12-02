@@ -2,11 +2,13 @@ import { useState, useRef } from "react";
 import { useNavigate, useRevalidator } from "react-router-dom";
 import ChatMain from "./components/chat-main";
 import { postMessage } from "./functions";
+import { useTour } from "../tour/use-tour";
 
 // embedded/onChatCreated: lo usa el panel lateral (chat-dock) para quedarse en el panel en vez de navegar.
 function Chat({ embedded = false, onChatCreated = null }) {
   const navigate = useNavigate();
   const revalidator = useRevalidator();
+  const tour = useTour();
   const [message, setMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
@@ -122,6 +124,8 @@ function Chat({ embedded = false, onChatCreated = null }) {
         await revalidator.revalidate();
         if (onChatCreated) onChatCreated(response.chat_id);
         else navigate(`/app/${response.chat_id}`);
+        // Despues de navegar: si no, la guia se cierra al cambiar de pagina.
+        setTimeout(() => tour.auto(response.actions), 0);
       }
     } catch (error) {
       if (error.name === "AbortError") {

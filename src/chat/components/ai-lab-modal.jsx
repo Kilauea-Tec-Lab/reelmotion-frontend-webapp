@@ -2953,7 +2953,7 @@ function AiLabModal({ isOpen, onClose }) {
 
             {/* Text input area - hidden when voice tab is active */}
             {activeTab !== "voice" && (
-              <div className="flex-1 relative">
+              <div data-tour="ailab.prompt" className="flex-1 relative">
                 <div
                   className={`rounded-2xl border transition-colors ${
                     isDragOver
@@ -3010,6 +3010,7 @@ function AiLabModal({ isOpen, onClose }) {
                     <div className="flex flex-col items-center gap-1 shrink-0 mt-1">
                       <button
                         type="button"
+                        data-tour="ailab.upload"
                         onClick={() => fileInputRef.current?.click()}
                         className="h-8 w-8 rounded-lg border border-dashed border-gray-600 text-gray-500 flex items-center justify-center hover:border-gray-400 hover:text-gray-300 transition-colors"
                         title={
@@ -3063,6 +3064,7 @@ function AiLabModal({ isOpen, onClose }) {
                               : "bg-gray-600 text-gray-400 cursor-not-allowed"
                         }`}
                         disabled={!prompt.trim() || isGenerating}
+                        data-tour="ailab.generate"
                         title={t("ailab.tooltip.generate")}
                       >
                         {isGenerating ? (
@@ -3097,6 +3099,7 @@ function AiLabModal({ isOpen, onClose }) {
             <div className="mt-2 md:mt-3 flex items-center gap-1.5 md:gap-2 flex-wrap">
               {/* Selected model pill */}
               <button
+                data-tour="ailab.model"
                 onClick={toggleModels}
                 className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border font-medium transition-colors ${
                   showModels
@@ -3123,6 +3126,7 @@ function AiLabModal({ isOpen, onClose }) {
               {/* Negative Prompt Toggle */}
               <button
                 type="button"
+                data-tour="ailab.negative"
                 onClick={() => setShowNegativePrompt(!showNegativePrompt)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border font-medium transition-colors ${
                   showNegativePrompt

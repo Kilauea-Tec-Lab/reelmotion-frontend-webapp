@@ -3,6 +3,7 @@ import { useLoaderData, useNavigate } from "react-router-dom";
 import ChatMain from "./components/chat-main";
 import { postMessage } from "./functions";
 import { useGenerationTracker } from "./use-generation-tracker";
+import { useTour } from "../tour/use-tour";
 
 /**
  * Chat de un `chatId`. Normalmente lee sus datos del loader de la ruta; el
@@ -13,6 +14,7 @@ function ChatView({ chatData: chatDataProp = null, onGenerationFinal = null, emb
   const loaderData = useLoaderData();
   const chatData = chatDataProp ?? loaderData;
   const navigate = useNavigate();
+  const tour = useTour();
 
   const [selectedChat, setSelectedChat] = useState(chatData?.chat || null);
   const [messages, setMessages] = useState(chatData?.messages || []);
@@ -303,6 +305,7 @@ function ChatView({ chatData: chatDataProp = null, onGenerationFinal = null, emb
                 : response.attachments || [],
           };
           setMessages((prev) => [...prev, aiMessage]);
+          tour.auto(aiMessage.actions);
           if (responseAttachments.length > 0) {
             setAttachments((prev) => [...prev, ...responseAttachments]);
           } else if (response.attachments && response.attachments.length > 0) {

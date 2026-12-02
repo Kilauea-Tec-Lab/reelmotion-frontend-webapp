@@ -59,7 +59,7 @@ function QuickStart({ t, freshKey }) {
     .replaceAll("rm_YOUR_API_KEY", freshKey || "rm_YOUR_API_KEY");
 
   return (
-    <section className="rounded-2xl border border-gray-800 bg-[#171717] overflow-hidden shadow-[0_0_60px_-30px_rgba(220,86,157,0.6)]">
+    <section data-tour="dev.quickstart" className="rounded-2xl border border-gray-800 bg-[#171717] overflow-hidden shadow-[0_0_60px_-30px_rgba(220,86,157,0.6)]">
       <div className="flex items-center gap-3 px-4 py-2.5 border-b border-gray-800 bg-black/40">
         <div className="flex gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
@@ -94,7 +94,7 @@ function QuickStart({ t, freshKey }) {
 
 function McpCards({ t }) {
   return (
-    <section className="space-y-3">
+    <section data-tour="dev.mcp" className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-white font-semibold text-sm">{t.mcp.title}</h2>
         <div className="flex items-center gap-2 font-mono text-[11px] text-gray-400 min-w-0">
@@ -180,7 +180,7 @@ export default function DeveloperConsole() {
               </span>
               {t.online}
             </span>
-            <Link to="/developers" className="inline-flex items-center gap-2 text-sm text-[#F2D543] hover:underline whitespace-nowrap">
+            <Link data-tour="dev.docs" to="/developers" className="inline-flex items-center gap-2 text-sm text-[#F2D543] hover:underline whitespace-nowrap">
               <BookOpen size={16} /> {t.docs}
             </Link>
           </div>
@@ -209,7 +209,7 @@ export default function DeveloperConsole() {
         <McpCards t={t} />
 
         <section className="rounded-2xl border border-gray-800 bg-[#171717] p-4 md:p-6">
-          <div className="inline-flex gap-1 p-1 rounded-lg bg-black/40 border border-gray-800 mb-5">
+          <div data-tour="dev.tabs" className="inline-flex gap-1 p-1 rounded-lg bg-black/40 border border-gray-800 mb-5">
             {TABS.map(({ id, icon: Icon }) => (
               <button
                 key={id}

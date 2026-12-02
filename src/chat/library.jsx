@@ -766,6 +766,7 @@ function Library() {
 
           {/* Download Button */}
           <button
+            data-tour="library.download"
             onClick={(e) => handleDownload(e, currentAttachment.url)}
             className="absolute top-4 right-16 bg-white/10 hover:bg-white/20 text-white rounded-full p-2 z-20 transition-colors"
             title="Download"

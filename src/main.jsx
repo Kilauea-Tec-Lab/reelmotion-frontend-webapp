@@ -5,6 +5,10 @@ import "./index.css";
 import App from "./App.jsx";
 import { I18nProvider } from "./i18n/i18n-context.jsx";
 import { HelmetProvider } from "react-helmet-async";
+import { installErrorCapture } from "./tour/screen-context.js";
+
+// Antes del primer render: ReelBot ve los errores recientes cuando el usuario pide ayuda.
+installErrorCapture();
 
 // LogRocket graba el DOM y la red: pesa y compite con el primer render. Se carga
 // cuando el navegador esta ocioso, no en el arranque.

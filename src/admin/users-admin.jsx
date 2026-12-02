@@ -145,7 +145,7 @@ export default function UsersAdmin() {
             <h1 className="text-2xl md:text-3xl font-semibold">{t("admin.users.title")}</h1>
             <p className="text-gray-400 text-sm mt-1">
               {t("admin.users.total", { total: fmtNum(meta.total) })}
-              <Link to="/app/agent-turns" className="ml-3 text-[#DC569D] hover:underline">{t("admin.turns.title")}</Link>
+              <Link data-tour="users.turns" to="/app/agent-turns" className="ml-3 text-[#DC569D] hover:underline">{t("admin.turns.title")}</Link>
               {meta.pending_count > 0 && (
                 <button onClick={() => update({ onboarding: "pending_approval" })} className="ml-3 text-[#F2D543] hover:underline">
                   {t("admin.users.pending-count", { count: meta.pending_count })}
@@ -154,7 +154,7 @@ export default function UsersAdmin() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
-            <label className="relative">
+            <label data-tour="users.search" className="relative">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
               <input
                 value={q}
@@ -166,6 +166,7 @@ export default function UsersAdmin() {
             <select
               value={params.get("onboarding") || ""}
               onChange={(e) => update({ onboarding: e.target.value })}
+              data-tour="users.filter"
               aria-label={t("admin.users.onboarding")}
               className="bg-[#2f2f2f] border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#DC569D]"
             >
@@ -178,7 +179,7 @@ export default function UsersAdmin() {
         </div>
 
         <div className={`overflow-x-auto rounded-xl border border-white/5 transition-opacity ${loading ? "opacity-50" : ""}`}>
-          <table className="w-full text-sm text-left">
+          <table data-tour="users.table" className="w-full text-sm text-left">
             <thead className="bg-white/5 text-gray-300">
               <tr>
                 <th className="px-3 py-2 font-medium">{t("admin.users.user")}</th>

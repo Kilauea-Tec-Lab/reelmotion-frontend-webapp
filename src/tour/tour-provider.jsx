@@ -27,6 +27,8 @@ function findTarget(id) {
 
 function onRoute(pathname, step) {
   if (!step.route) return true;
+  // "/app" = pantalla del chat (nuevo o /app/<chatId>), no cualquier pagina bajo /app.
+  if (step.route === "/app" && !step.exact) return /^\/app(\/[0-9a-f-]{36})?$/i.test(pathname);
   return step.exact ? pathname === step.route : pathname.startsWith(step.route);
 }
 
@@ -66,12 +68,22 @@ export function TourProvider({ children, onNeedSidebar }) {
     startTour: (id) => run(TOURS[id]),
     highlight: (id) => run(highlightSteps(id)),
     has: (kind, id) => Boolean(kind === "tour" ? TOURS[id] : highlightSteps(id)),
+    // Respuesta nueva del agente: arranca sola la guia que pidio (el tour gana al highlight).
+    auto: (actions) => {
+      const pick = (kind) => (actions || []).find((a) => typeof a === "string" && a.startsWith(kind + ":"))?.slice(kind.length + 1);
+      const t = pick("tour");
+      if (t && TOURS[t]) return run(TOURS[t]);
+      const h = pick("highlight");
+      if (h) return run(highlightSteps(h));
+      return (actions || []).includes("how_to_use") ? run(TOURS.recorrido) : false;
+    },
   };
   // Objeto estable: los botones del chat no se re-renderizan por la guia.
   const [api] = useState(() => ({
     startTour: (id) => value.current.startTour(id),
     highlight: (id) => value.current.highlight(id),
     has: (kind, id) => value.current.has(kind, id),
+    auto: (actions) => value.current.auto(actions),
   }));
 
   const next = useCallback(() => {
@@ -106,11 +118,13 @@ export function TourProvider({ children, onNeedSidebar }) {
         setRect(el.getBoundingClientRect());
       } else if (Date.now() > deadline) {
         clearInterval(timer);
-        setMissing(true);
+        // Paso opcional (solo admins, solo desktop...): se salta en vez de atorar la guia.
+        if (step.optional) next();
+        else setMissing(true);
       }
     }, 150);
     return () => clearInterval(timer);
-  }, [step, pathname, navigate, onNeedSidebar, close]);
+  }, [step, pathname, navigate, onNeedSidebar, close, next]);
 
   // Sigue al elemento si se mueve (scroll, resize, animaciones).
   useEffect(() => {

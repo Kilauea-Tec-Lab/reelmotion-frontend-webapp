@@ -70,7 +70,7 @@ export default function Brands() {
         {brands.length === 0 ? (
           <p className="text-gray-500 text-sm py-16 text-center">{ui.empty}</p>
         ) : (
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-tour="brands.list" className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {brands.map((b) => (
               <BrandCard key={b.id} brand={b} ui={ui} onEdit={setEditing} onDelete={setDeleting} onDefault={onDefault} />
             ))}

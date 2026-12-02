@@ -71,11 +71,11 @@ function CreateProjectModal({ onClose, onCreated }) {
         </div>
         <div>
           <Mono>{t("studio.name")}</Mono>
-          <input autoFocus required value={form.name} onChange={set("name")} className={`${INPUT} mt-1`} />
+          <input data-tour="projects.form_name" autoFocus required value={form.name} onChange={set("name")} className={`${INPUT} mt-1`} />
         </div>
         <div>
           <Mono>{t("studio.brief")}</Mono>
-          <textarea rows={3} value={form.brief} onChange={set("brief")} placeholder={t("studio.brief-hint")} className={`${INPUT} mt-1 resize-none`} />
+          <textarea data-tour="projects.form_brief" rows={3} value={form.brief} onChange={set("brief")} placeholder={t("studio.brief-hint")} className={`${INPUT} mt-1 resize-none`} />
         </div>
         <div>
           <Mono>{t("studio.style")}</Mono>
@@ -87,7 +87,7 @@ function CreateProjectModal({ onClose, onCreated }) {
         </div>
         <div>
           <Mono>{t("studio.aspect")}</Mono>
-          <div className="mt-1 flex gap-2">
+          <div data-tour="projects.form_aspect" className="mt-1 flex gap-2">
             {ASPECTS.map((a) => (
               <button
                 type="button"
@@ -103,7 +103,7 @@ function CreateProjectModal({ onClose, onCreated }) {
         {error && <p className="text-sm text-red-400">{error}</p>}
         <div className="flex gap-3 justify-end pt-2">
           <button type="button" onClick={onClose} disabled={busy} className={BTN_SECONDARY}>{t("studio.cancel")}</button>
-          <button type="submit" disabled={busy || !form.name.trim()} className={BTN_PRIMARY}>
+          <button data-tour="projects.form_create" type="submit" disabled={busy || !form.name.trim()} className={BTN_PRIMARY}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
             {t("studio.create")}
           </button>

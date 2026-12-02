@@ -418,7 +418,7 @@ function ChatSidebar({
           <Link
             to={"/app/users"}
             onClick={onClose}
-            title={t("sidebar.users")} className={nav("/app/users")}
+            data-tour="nav.users" title={t("sidebar.users")} className={nav("/app/users")}
           >
             <Users size={20} />
             <span className={`font-medium ${lbl}`}>{t("sidebar.users")}</span>

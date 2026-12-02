@@ -250,7 +250,7 @@ export default function AssetPanel({ project, onChange, onImportVideo, onEditVid
   ));
 
   return (
-    <aside className="w-72 h-full shrink-0 bg-[#171717] border-r border-gray-800 flex flex-col min-h-0">
+    <aside data-tour="studio.assets" className="w-72 h-full shrink-0 bg-[#171717] border-r border-gray-800 flex flex-col min-h-0">
       <div className="px-4 h-12 flex items-center justify-between border-b border-gray-800 shrink-0">
         <Mono className="text-gray-300 truncate">{project.name}</Mono>
         {onClose && <button onClick={onClose} className="lg:hidden p-1 text-gray-400 hover:text-white"><X className="h-4 w-4" /></button>}

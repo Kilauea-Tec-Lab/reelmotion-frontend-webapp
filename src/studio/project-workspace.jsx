@@ -173,7 +173,7 @@ export default function ProjectWorkspace() {
             <DollarSign className="h-3 w-3" />
             <span className="hidden lg:inline">{t("chat.buy-tokens")}</span>
           </Link>
-          <button onClick={() => setBriefOpen((o) => !o)} className="flex items-center gap-1 text-gray-400 hover:text-white text-xs transition-colors">
+          <button data-tour="studio.brief" onClick={() => setBriefOpen((o) => !o)} className="flex items-center gap-1 text-gray-400 hover:text-white text-xs transition-colors">
             <Mono className="text-inherit">{t("studio.brief")}</Mono>
             {briefOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>

@@ -1,6 +1,7 @@
 import Cookies from "js-cookie";
 import { notifyAppLogout } from "../utils/nativeBridge";
 import { getBrandChoice } from "../brands/selection";
+import { screenSnapshot } from "../tour/screen-context";
 
 export async function getChatInfo() {
   const token = Cookies.get("token");
@@ -150,6 +151,8 @@ export async function postMessage(
     }
     // Pagina donde esta el usuario (chat en panel lateral): el agente guia desde ahi.
     formData.append("page", window.location.pathname);
+    // Lo que ve en pantalla + errores recientes: soporte con contexto.
+    formData.append("screen", screenSnapshot());
 
     // Marca del selector (null = "sin marca" se manda vacío; undefined = no tocar).
     const brandChoice = getBrandChoice();

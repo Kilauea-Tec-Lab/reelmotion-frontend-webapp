@@ -300,7 +300,7 @@ export default function BrandForm({ brand, onClose, onSaved }) {
         <AiFill ui={ui} onResult={applyAi} />
 
         <div key={fillKey} className="space-y-7">
-          <section className="space-y-3">
+          <section data-tour="brand.logos" className="space-y-3">
             <BlockTitle icon={<ImagePlus size={15} />} title={ui.logos} aside={ui.logoHint} />
             <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={addLogo} />
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
@@ -326,7 +326,7 @@ export default function BrandForm({ brand, onClose, onSaved }) {
             </div>
           </section>
 
-          <section className="space-y-3">
+          <section data-tour="brand.colors" className="space-y-3">
             <BlockTitle icon={<Palette size={15} />} title={ui.colors} />
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {COLOR_KEYS.map((k) => (
@@ -339,7 +339,7 @@ export default function BrandForm({ brand, onClose, onSaved }) {
             </div>
           </section>
 
-          <section className="space-y-3">
+          <section data-tour="brand.social" className="space-y-3">
             <BlockTitle icon={<AtSign size={15} />} title={ui.social} aside={`${socialCount}/${SOCIALS.length}`} />
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {SOCIALS.map((s) => {
@@ -355,7 +355,7 @@ export default function BrandForm({ brand, onClose, onSaved }) {
             </div>
           </section>
 
-          <div className="space-y-2.5">
+          <div data-tour="brand.profile" className="space-y-2.5">
             {SECTIONS.map((s, idx) => (
               <ProfileSection key={s.id} section={s} lang={lang} profile={form.profile} setProfile={setProfile} open={idx === 0} />
             ))}

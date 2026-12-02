@@ -51,6 +51,7 @@ export default function ShotTimeline({ shots, generatingIds, onAdd, onGenerate, 
         ))}
         {shots.length > 0 && <Connector mode="none" />}
         <button
+          data-tour="studio.add_shot"
           onClick={onAdd}
           className="w-56 shrink-0 h-64 rounded-xl border border-dashed border-gray-700 hover:border-[#DC569D]/70 hover:shadow-[0_0_24px_rgba(220,86,157,0.12)] flex flex-col items-center justify-center gap-2 text-gray-500 hover:text-white transition-all"
         >

@@ -53,6 +53,7 @@ import {
 import { Channel } from "pusher-js";
 import GenerationCard from "./generation-card";
 import MessageBubble from "./message-bubble";
+import { useTour } from "../../tour/use-tour";
 
 // Stripe initialization
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
@@ -687,6 +688,7 @@ function ChatMain({
   const { openDock } = useChatDock();
   const revalidator = useRevalidator();
   const { t } = useI18n();
+  const tour = useTour();
   const selectedChatId =
     typeof selectedChat === "object" ? selectedChat?.id : selectedChat;
   const messagesEndRef = useRef(null);
@@ -2976,6 +2978,7 @@ function ChatMain({
                 <div className="relative" data-file-menu>
                   <button
                     type="button"
+                    data-tour="chat.attach"
                     onClick={() => setShowFileMenu((prev) => !prev)}
                     className="text-gray-400 hover:text-white transition-colors"
                   >
@@ -3147,6 +3150,7 @@ function ChatMain({
                     <div className="relative" data-file-menu>
                       <button
                         type="button"
+                    data-tour="chat.attach"
                     onClick={() => setShowFileMenu((prev) => !prev)}
                         className="text-gray-400 hover:text-white transition-colors"
                       >
@@ -3359,6 +3363,7 @@ function ChatMain({
                           </button>
 
                           <button
+                            data-tour="chat.quick_edit"
                             onClick={() => setQuickActionMenu("edit")}
                             disabled={isSending}
                             className="flex items-center gap-2 px-4 py-3 bg-[#2f2f2f] hover:bg-[#3a3a3a] border border-gray-700 hover:border-[#DC569D] rounded-lg transition-all text-white disabled:opacity-50 disabled:cursor-not-allowed"
@@ -3368,6 +3373,7 @@ function ChatMain({
                           </button>
 
                           <button
+                            data-tour="chat.quick_analyze"
                             onClick={() => setQuickActionMenu("analyze")}
                             disabled={isSending}
                             className="flex items-center gap-2 px-4 py-3 bg-[#2f2f2f] hover:bg-[#3a3a3a] border border-gray-700 hover:border-[#DC569D] rounded-lg transition-all text-white disabled:opacity-50 disabled:cursor-not-allowed"
@@ -3378,6 +3384,7 @@ function ChatMain({
 
                           <button
                             onClick={() =>
+                              tour.startTour("recorrido") ||
                               handleQuickAction(t("chat.quick.how-to-use-message"))
                             }
                             disabled={isSending}
@@ -3531,6 +3538,7 @@ function ChatMain({
                       <div className="relative" data-file-menu>
                         <button
                           type="button"
+                    data-tour="chat.attach"
                     onClick={() => setShowFileMenu((prev) => !prev)}
                           className="text-gray-400 hover:text-white transition-colors"
                         >
