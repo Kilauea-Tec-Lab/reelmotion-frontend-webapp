@@ -41,7 +41,7 @@ function Segmented({ options, value, onChange, render = (o) => o }) {
   return (
     <div className="mt-1 flex flex-wrap gap-1.5">
       {options.map((o) => (
-        <button type="button" key={o} onClick={() => onChange(o)} className={`px-2.5 py-1.5 rounded-md font-mono text-xs transition-colors ${value === o ? "bg-[#DC569D] text-white" : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"}`}>
+        <button type="button" key={o} onClick={() => onChange(o)} className={`px-2.5 py-1.5 rounded-full text-[13px] transition-colors ${value === o ? "bg-[#DC569D] text-white" : "bg-white/[0.05] text-gray-400 hover:bg-white/[0.1] hover:text-white"}`}>
           {render(o)}
         </button>
       ))}
@@ -54,8 +54,8 @@ function PrevShotPanel({ prev, mode }) {
   const { t } = useI18n();
   const ready = prev?.status === "completed" && !!prev.video_url;
   return (
-    <div className="mt-2 flex gap-3 rounded-lg border border-[#DC569D]/30 bg-[#DC569D]/5 p-2">
-      <div className="h-12 w-20 shrink-0 rounded overflow-hidden bg-[#0C0C0D] border border-gray-800 flex items-center justify-center">
+    <div className="mt-2 flex gap-3 rounded-xl border border-[#DC569D]/30 bg-[#DC569D]/5 p-2">
+      <div className="h-12 w-20 shrink-0 rounded overflow-hidden bg-black/30 border border-white/[0.08] flex items-center justify-center">
         {ready ? <video src={prev.video_url} preload="metadata" muted className="w-full h-full object-cover" /> : <Mono className="text-gray-600">#{String(prev.position).padStart(2, "0")}</Mono>}
       </div>
       <div className="min-w-0 flex-1">
@@ -70,7 +70,7 @@ function PrevShotPanel({ prev, mode }) {
 function AssetPicker({ sectionRef, flash, assets, selected, max, hint, onToggle }) {
   const { t } = useI18n();
   return (
-    <div ref={sectionRef} className={`rounded-lg transition-shadow ${flash ? "shadow-[0_0_0_2px_rgba(220,86,157,0.7)]" : ""}`}>
+    <div ref={sectionRef} className={`rounded-xl transition-shadow ${flash ? "shadow-[0_0_0_2px_rgba(220,86,157,0.7)]" : ""}`}>
       <Mono>{t("studio.use-assets")} · {selected.length}/{max}</Mono>
       {assets.length === 0 ? (
         <p className="mt-1 text-[11px] text-gray-500">{t("studio.no-assets-yet")}</p>
@@ -79,7 +79,7 @@ function AssetPicker({ sectionRef, flash, assets, selected, max, hint, onToggle 
           {assets.map((a) => {
             const on = selected.includes(a.id);
             return (
-              <button type="button" key={a.id} onClick={() => onToggle(a.id)} disabled={!on && selected.length >= max} className={`relative h-14 w-14 rounded-lg overflow-hidden border-2 transition-colors disabled:opacity-30 ${on ? "border-[#DC569D] shadow-[0_0_12px_rgba(220,86,157,0.4)]" : "border-gray-800 opacity-60 hover:opacity-100"}`} title={a.name}>
+              <button type="button" key={a.id} onClick={() => onToggle(a.id)} disabled={!on && selected.length >= max} className={`relative h-14 w-14 rounded-xl overflow-hidden border-2 transition-colors disabled:opacity-30 ${on ? "border-[#DC569D] shadow-[0_0_12px_rgba(220,86,157,0.4)]" : "border-white/[0.08] opacity-60 hover:opacity-100"}`} title={a.name}>
                 <img src={a.image_url} alt={a.name} className="w-full h-full object-cover" />
               </button>
             );
@@ -300,9 +300,9 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-1 bg-[#0C0C0D] p-1 rounded-lg border border-gray-800">
+        <div className="grid grid-cols-2 gap-1 bg-black/30 p-1 rounded-full border border-white/[0.08]">
           {["generate", "edit"].map((k) => (
-            <button type="button" key={k} onClick={() => switchKind(k)} disabled={!!shot && shot.kind !== k && (shot.status !== "draft" && shot.status !== "failed")} className={`flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-xs transition-colors disabled:opacity-30 ${kind === k ? "bg-[#DC569D] text-white" : "text-gray-400 hover:text-white hover:bg-[#2a2a2a]"}`}>
+            <button type="button" key={k} onClick={() => switchKind(k)} disabled={!!shot && shot.kind !== k && (shot.status !== "draft" && shot.status !== "failed")} className={`flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-full text-xs transition-colors disabled:opacity-30 ${kind === k ? "bg-[#DC569D] text-white" : "text-gray-400 hover:text-white hover:bg-white/[0.08]"}`}>
               {k === "edit" ? <Film className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}{t(`studio.tab-${k}`)}
             </button>
           ))}
@@ -327,9 +327,9 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
             {!isFirst && (
               <div>
                 <Mono>{t("studio.chain")}</Mono>
-                <div className="mt-1 grid grid-cols-3 gap-1 bg-[#0C0C0D] p-1 rounded-lg border border-gray-800">
+                <div className="mt-1 grid grid-cols-3 gap-1 bg-black/30 p-1 rounded-full border border-white/[0.08]">
                   {CHAIN_MODES.map((m) => (
-                    <button type="button" key={m} disabled={m === "extend" && !cap?.extend} onClick={() => set("chain_mode", m)} title={t(`studio.chain-${m}-hint`)} className={`px-2 py-1.5 rounded-md text-xs transition-colors ${chain === m ? "bg-[#DC569D] text-white" : "text-gray-400 hover:text-white hover:bg-[#2a2a2a]"} disabled:opacity-30 disabled:hover:bg-transparent`}>
+                    <button type="button" key={m} disabled={m === "extend" && !cap?.extend} onClick={() => set("chain_mode", m)} title={t(`studio.chain-${m}-hint`)} className={`px-2 py-1.5 rounded-full text-xs transition-colors ${chain === m ? "bg-[#DC569D] text-white" : "text-gray-400 hover:text-white hover:bg-white/[0.08]"} disabled:opacity-30 disabled:hover:bg-transparent`}>
                       {t(`studio.chain-${m}`)}
                     </button>
                   ))}
@@ -351,7 +351,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
                   {CAP_KEYS.map((c) => {
                     const ok = hasCap(cap, c);
                     return (
-                      <button type="button" key={c} onClick={() => onChip(c)} title={t(`studio.cap-${c}-hint`)} className={`font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border transition-colors ${!ok ? "border-gray-800 text-gray-600 line-through hover:text-gray-400" : chipActive(c) ? "border-[#DC569D] bg-[#DC569D] text-white" : "border-[#DC569D]/40 text-[#DC569D] hover:bg-[#DC569D]/10"}`}>
+                      <button type="button" key={c} onClick={() => onChip(c)} title={t(`studio.cap-${c}-hint`)} className={`text-[11px] font-medium px-2 py-0.5 rounded-full border transition-colors ${!ok ? "border-white/[0.08] text-gray-600 line-through hover:text-gray-400" : chipActive(c) ? "border-[#DC569D] bg-[#DC569D] text-white" : "border-[#DC569D]/40 text-[#DC569D] hover:bg-[#DC569D]/10"}`}>
                         {t(`studio.cap-${c}`)}
                       </button>
                     );
@@ -378,7 +378,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
             {kind === "generate" && cap.audio && (
               <div>
                 <Mono>{t("studio.audio")}</Mono>
-                <button type="button" onClick={() => setOpt("generate_audio", !form.options.generate_audio)} className={`mt-1 flex items-center gap-2 px-2.5 py-1.5 rounded-md font-mono text-xs transition-colors ${form.options.generate_audio ? "bg-[#DC569D] text-white" : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"}`}>
+                <button type="button" onClick={() => setOpt("generate_audio", !form.options.generate_audio)} className={`mt-1 flex items-center gap-2 px-2.5 py-1.5 rounded-full text-[13px] transition-colors ${form.options.generate_audio ? "bg-[#DC569D] text-white" : "bg-white/[0.05] text-gray-400 hover:bg-white/[0.1] hover:text-white"}`}>
                   <Volume2 className="h-3.5 w-3.5" />
                   {form.options.generate_audio ? "ON" : "OFF"}
                 </button>
@@ -387,7 +387,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
             {kind === "edit" && (
               <div>
                 <Mono>{t("studio.clean-audio")}</Mono>
-                <button type="button" onClick={() => setOpt("clean_audio", form.options.clean_audio === false)} className={`mt-1 flex items-center gap-2 px-2.5 py-1.5 rounded-md font-mono text-xs transition-colors ${form.options.clean_audio !== false ? "bg-[#DC569D] text-white" : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"}`}>
+                <button type="button" onClick={() => setOpt("clean_audio", form.options.clean_audio === false)} className={`mt-1 flex items-center gap-2 px-2.5 py-1.5 rounded-full text-[13px] transition-colors ${form.options.clean_audio !== false ? "bg-[#DC569D] text-white" : "bg-white/[0.05] text-gray-400 hover:bg-white/[0.1] hover:text-white"}`}>
                   <Volume2 className="h-3.5 w-3.5" />
                   {t(form.options.clean_audio !== false ? "studio.clean-audio-on" : "studio.clean-audio-off")}
                 </button>
@@ -397,7 +397,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
         )}
 
         {cap && kind === "generate" && chain !== "extend" && (
-          <div ref={framesRef} className={`grid grid-cols-1 gap-3 rounded-lg transition-shadow ${flash === "frames" ? "shadow-[0_0_0_2px_rgba(220,86,157,0.7)]" : ""}`}>
+          <div ref={framesRef} className={`grid grid-cols-1 gap-3 rounded-xl transition-shadow ${flash === "frames" ? "shadow-[0_0_0_2px_rgba(220,86,157,0.7)]" : ""}`}>
             <FrameSlot
               label={chain === "last_frame" ? t("studio.start-frame-chained") : t("studio.start-frame")}
               hint={chain === "last_frame" ? t("studio.start-frame-chained-hint") : undefined}

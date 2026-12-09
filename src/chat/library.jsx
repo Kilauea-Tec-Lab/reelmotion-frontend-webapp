@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo, memo } from "react";
 import { useLoaderData } from "react-router-dom";
 import { getLibrary } from "./functions";
 import { useI18n } from "../i18n/i18n-context";
@@ -20,10 +20,14 @@ import {
   Globe,
   Lock,
   Flag,
+  Play,
+  LayoutGrid,
+  Upload,
 } from "lucide-react";
 import Cookies from "js-cookie";
 import ReportContentModal from "../components/report-content-modal";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
+import { ConfirmDelete } from "../studio/components/ui";
 
 const GalleryItem = memo(
   ({ attachment, idx, onClick, onDelete, isLoaded, onLoad }) => {
@@ -112,58 +116,41 @@ const GalleryItem = memo(
       }
     }, [mediaKey, attachment.file_type, hasThumbnail]);
 
+    const label =
+      attachment.sourceType === "project"
+        ? attachment.chatName
+        : attachment.name || (attachment.chatName !== "Unassigned" ? attachment.chatName : "");
+    const mediaClass = `w-full h-auto block transition-all duration-700 group-hover:scale-[1.06] ${
+      isLoaded ? "opacity-100" : "opacity-0"
+    }`;
+
     return (
+      // El wrapper anima la entrada; el hijo se levanta en hover sin pelear con la animación.
       <div
         ref={containerRef}
-        onClick={() => onClick(idx)}
-        className={`relative bg-[#2f2f2f] rounded-lg overflow-hidden cursor-pointer hover:ring-2 hover:ring-[#DC569D] transition-all group break-inside-avoid mb-4 ${!isLoaded && attachment.file_type !== "audio" ? "min-h-[160px]" : ""}`}
+        className="ui-pop break-inside-avoid mb-3 md:mb-4"
+        style={{ animationDelay: `${(idx % 20) * 35}ms` }}
       >
-        {/* Delete Button (hover, grid) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete({
-              id: attachment.id,
-              sourceType: attachment.sourceType,
-              id_project: attachment.id_project,
-            });
-          }}
-          className="absolute top-2 left-2 z-10 bg-[#DC569D]/90 hover:bg-[#c44a87] backdrop-blur-sm rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity"
+        <div
+          onClick={() => onClick(idx)}
+          className={`group relative rounded-[18px] overflow-hidden cursor-pointer bg-white/[0.03] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1 hover:shadow-[0_24px_48px_-18px_rgba(220,86,157,0.55)] transition-all duration-300 ${
+            !isLoaded && attachment.file_type !== "audio" ? "min-h-[180px]" : ""
+          }`}
         >
-          <Trash2 className="h-4 w-4 text-white" />
-        </button>
+          {/* Loading: shimmer de vidrio */}
+          {!isLoaded && attachment.file_type !== "audio" && (
+            <div className="absolute inset-0 overflow-hidden bg-white/[0.03]">
+              <div className="animate-shimmer absolute inset-0 [transform:translateX(-100%)] bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
+            </div>
+          )}
 
-        {/* AI Badge */}
-        {isAIGenerated && (
-          <div className="absolute top-2 right-2 z-10 bg-[#DC569D] rounded-full p-1.5">
-            <Sparkles className="h-3 w-3 text-white" />
-          </div>
-        )}
+          {hasError && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/[0.03]">
+              <Video className="h-7 w-7 text-gray-600" />
+              <span className="text-[12px] text-gray-500">Failed to load</span>
+            </div>
+          )}
 
-        {/* Project Badge */}
-        {attachment.sourceType === "project" && (
-          <div className="absolute top-2 right-2 z-10 bg-[#8E24AA] rounded-full p-1.5">
-            <Clapperboard className="h-3 w-3 text-white" />
-          </div>
-        )}
-
-        {/* Loading State */}
-        {!isLoaded && attachment.file_type !== "audio" && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#2f2f2f] min-h-[160px]">
-            <Loader2 className="h-8 w-8 text-[#DC569D] animate-spin" />
-          </div>
-        )}
-
-        {/* Error State */}
-        {hasError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#2f2f2f] min-h-[160px] gap-2">
-            <Video className="h-8 w-8 text-gray-500" />
-            <span className="text-xs text-gray-500">Failed to load</span>
-          </div>
-        )}
-
-        {/* Media Content */}
-        <div>
           {!hasBeenVisible && attachment.file_type !== "audio" ? (
             // Placeholder hasta que la celda se acerca al viewport: no se pide nada
             <div className="w-full aspect-square" />
@@ -171,12 +158,10 @@ const GalleryItem = memo(
             <img
               key={mediaKey}
               src={previewSrc}
-              alt="Gallery item"
+              alt={label || "Gallery item"}
               loading="lazy"
               decoding="async"
-              className={`w-full h-auto block transition-opacity duration-300 ${
-                isLoaded ? "opacity-100" : "opacity-0"
-              }`}
+              className={mediaClass}
               onLoad={() => onLoad(attachment.id)}
               onError={handleMediaError}
             />
@@ -185,12 +170,10 @@ const GalleryItem = memo(
             <img
               key={mediaKey}
               src={attachment.thumbnail_url}
-              alt="Video thumbnail"
+              alt={label || "Video thumbnail"}
               loading="lazy"
               decoding="async"
-              className={`w-full h-auto block transition-opacity duration-300 ${
-                isLoaded ? "opacity-100" : "opacity-0"
-              }`}
+              className={mediaClass}
               onLoad={() => onLoad(attachment.id)}
               onError={handleMediaError}
             />
@@ -201,42 +184,76 @@ const GalleryItem = memo(
               key={mediaKey}
               src={attachment.url}
               preload="metadata"
-              className={`w-full h-auto block transition-opacity duration-300 ${
-                isLoaded ? "opacity-100" : "opacity-0"
-              }`}
+              className={mediaClass}
               muted
               playsInline
               onLoadedMetadata={handleVideoLoad}
               onLoadedData={handleVideoLoad}
               onCanPlay={handleVideoLoad}
-              onSeeked={() => {
-                // Ensure frame is painted after seek
-                onLoad(attachment.id);
-              }}
+              onSeeked={() => onLoad(attachment.id)}
               onError={handleMediaError}
             />
           ) : attachment.file_type === "audio" ? (
-            <div className="w-full h-40 flex flex-col items-center justify-center bg-[#1a1a1a] p-4 text-center group-hover:bg-[#252525] transition-colors">
-              <div className="w-12 h-12 bg-[#2f2f2f] rounded-full flex items-center justify-center mb-3">
-                <Music className="h-6 w-6 text-[#DC569D]" />
+            <div className="w-full h-44 flex flex-col items-center justify-center gap-4 px-4 bg-[radial-gradient(circle_at_30%_20%,rgba(220,86,157,0.18),transparent_65%),radial-gradient(circle_at_80%_90%,rgba(123,63,160,0.18),transparent_60%)]">
+              <div className="flex items-end gap-1 h-10" aria-hidden>
+                {[0.5, 0.9, 0.65, 1, 0.75, 0.45, 0.8].map((h, k) => (
+                  <span
+                    key={k}
+                    className="eq-bar w-1.5 rounded-full bg-gradient-to-t from-[#DC569D] to-[#F08BC0]"
+                    style={{ height: `${h * 100}%`, animationDelay: `${k * 0.12}s` }}
+                  />
+                ))}
               </div>
-              <span className="text-sm text-gray-400 font-medium truncate w-full px-2">
-                {attachment.chatName || "Audio File"}
+              <span className="flex items-center gap-1.5 text-[13px] text-gray-300 font-medium truncate max-w-full">
+                <Music className="h-3.5 w-3.5 text-[#F08BC0] shrink-0" />
+                <span className="truncate">{label || "Audio"}</span>
               </span>
             </div>
           ) : null}
-        </div>
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-center justify-center pointer-events-none">
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-            {attachment.file_type === "video" && (
-              <Video className="h-8 w-8 text-white" />
-            )}
-            {attachment.file_type === "audio" && (
-              <Music className="h-8 w-8 text-white" />
-            )}
-          </div>
+          {/* Play para videos: se ve siempre y crece en hover */}
+          {attachment.file_type === "video" && isLoaded && !hasError && (
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <span className="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white scale-90 opacity-80 group-hover:scale-110 group-hover:opacity-100 group-hover:bg-[#DC569D] group-hover:border-transparent transition-all duration-300">
+                <Play className="h-4 w-4 ml-0.5" fill="currentColor" />
+              </span>
+            </span>
+          )}
+
+          {/* Badge de origen */}
+          {(isAIGenerated || attachment.sourceType === "project") && (
+            <span
+              className={`absolute top-2.5 left-2.5 z-10 h-6 px-2 rounded-full backdrop-blur-md flex items-center gap-1 text-[11px] font-medium text-white ${
+                attachment.sourceType === "project" ? "bg-[#7b3fa0]/70" : "bg-[#DC569D]/70"
+              }`}
+            >
+              {attachment.sourceType === "project" ? <Clapperboard className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
+              <span className="hidden sm:inline">{attachment.sourceType === "project" ? "Project" : "AI"}</span>
+            </span>
+          )}
+
+          {/* Borrar */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete({
+                id: attachment.id,
+                sourceType: attachment.sourceType,
+                id_project: attachment.id_project,
+              });
+            }}
+            aria-label="Delete"
+            className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-gray-200 hover:bg-red-500 hover:text-white flex items-center justify-center md:opacity-0 md:-translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+
+          {/* Nombre: sube desde abajo en hover */}
+          {label && attachment.file_type !== "audio" && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/80 to-transparent opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              <p className="text-[13px] font-medium text-white truncate">{label}</p>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -247,6 +264,76 @@ GalleryItem.displayName = "GalleryItem";
 
 /** Celdas fantasma mientras carga la primera pagina. */
 const SKELETON_COUNT = 20;
+const SKELETON_H = ["h-56", "h-40", "h-72", "h-48", "h-64"];
+
+const FILTERS = [
+  { id: "all", key: "library.all", icon: <LayoutGrid className="h-3.5 w-3.5" /> },
+  { id: "ai", key: "library.ai-generated", icon: <Sparkles className="h-3.5 w-3.5" /> },
+  { id: "uploads", key: "library.uploads", icon: <Upload className="h-3.5 w-3.5" /> },
+  { id: "projects", key: "library.projects", icon: <Clapperboard className="h-3.5 w-3.5" /> },
+];
+
+// Mismos cortes que Tailwind: md 768, lg 1024, xl 1280.
+const colsFor = (w) => (w >= 1280 ? 5 : w >= 1024 ? 4 : w >= 768 ? 3 : 2);
+
+function useColumnCount() {
+  const [n, setN] = useState(() => colsFor(window.innerWidth));
+  useEffect(() => {
+    const onResize = () => setN(colsFor(window.innerWidth));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return n;
+}
+
+const ROUND_BTN =
+  "w-10 h-10 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/[0.1] transition-colors";
+
+/** Control segmentado con una píldora que se desliza al filtro activo. */
+function FilterTabs({ value, onChange }) {
+  const { t } = useI18n();
+  const refs = useRef({});
+  const [pill, setPill] = useState(null);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = refs.current[value];
+      if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value, t]);
+
+  return (
+    <div
+      data-tour="library.filters"
+      className="relative inline-flex p-1 rounded-full bg-white/[0.04] border border-white/[0.08] max-w-full overflow-x-auto [scrollbar-width:none]"
+    >
+      {pill && (
+        <span
+          aria-hidden
+          className="absolute top-1 bottom-1 rounded-full bg-[#DC569D] shadow-[0_6px_20px_-6px_rgba(220,86,157,0.9)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {FILTERS.map(({ id, key, icon }) => (
+        <button
+          key={id}
+          ref={(el) => (refs.current[id] = el)}
+          onClick={() => onChange(id)}
+          aria-pressed={value === id}
+          className={`relative z-10 h-9 px-4 rounded-full flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
+            value === id ? "text-white" : "text-gray-400 hover:text-white"
+          }`}
+        >
+          {icon}
+          {t(key)}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function Library() {
   const { t } = useI18n();
@@ -272,6 +359,8 @@ function Library() {
   const [isTogglingVisibility, setIsTogglingVisibility] = useState(false);
   // Report content (Play Store AI-content policy compliance)
   const [reportTarget, setReportTarget] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const colCount = useColumnCount();
 
   // Stable callback for media load events (avoids re-creating inline functions)
   const handleMediaLoad = useCallback((id) => {
@@ -472,6 +561,12 @@ function Library() {
     }
   };
 
+  // Tira de miniaturas del visor: centra la activa
+  const filmRefs = useRef({});
+  useEffect(() => {
+    filmRefs.current[currentIndex]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [currentIndex]);
+
   // Reset editing state when changing attachment
   useEffect(() => {
     setIsEditingName(false);
@@ -664,8 +759,11 @@ function Library() {
     }
   };
 
+  const isProject = currentAttachment?.sourceType === "project";
+  const canRename = currentAttachment && (!isProject || currentAttachment.id_project || currentAttachment.id);
+
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-primarioDark">
+    <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden bg-[#0A0A0B]">
       {/* Report Content Modal (Play Store AI-content policy compliance) */}
       <ReportContentModal
         isOpen={!!reportTarget}
@@ -673,245 +771,54 @@ function Library() {
         meta={reportTarget || {}}
       />
 
-      {/* Delete Confirmation Modal */}
       {deleteConfirm && (
-        <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[110] flex items-center justify-center p-4"
-          onClick={() => !isDeleting && setDeleteConfirm(null)}
-        >
-          <div
-            className="bg-[#1a1a1a] rounded-xl border border-gray-800 p-6 max-w-md w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="bg-[#DC569D]/20 rounded-full p-3">
-                <Trash2 className="h-6 w-6 text-[#DC569D]" />
-              </div>
-              <h3 className="text-xl font-semibold text-white">
-                {t("library.delete-title")}
-              </h3>
-            </div>
-            <p className="text-gray-400 mb-6">
-              {t("library.delete-confirm")}
-            </p>
-            <div className="flex gap-3 justify-end">
-              <button
-                onClick={() => setDeleteConfirm(null)}
-                disabled={isDeleting}
-                className="px-4 py-2 bg-[#2f2f2f] text-gray-300 rounded-lg hover:bg-[#3a3a3a] transition-colors disabled:opacity-50"
-              >
-                {t("library.cancel")}
-              </button>
-              <button
-                onClick={handleDeleteAttachment}
-                disabled={isDeleting}
-                className="px-4 py-2 bg-[#DC569D] text-white rounded-lg hover:bg-[#c44a87] transition-colors disabled:opacity-50 flex items-center gap-2"
-              >
-                {isDeleting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    {t("sidebar.deleting")}
-                  </>
-                ) : (
-                  <>
-                    <Trash2 className="h-4 w-4" />
-                    {t("library.delete")}
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDelete
+          title={t("library.delete-title")}
+          body={t("library.delete-confirm")}
+          busy={isDeleting}
+          onCancel={() => setDeleteConfirm(null)}
+          onConfirm={handleDeleteAttachment}
+        />
       )}
 
-      {/* Media Preview Modal */}
+      {/* Visor */}
       {currentAttachment && (
-        <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-2xl z-[100] flex items-center justify-center p-4"
-          onClick={() => setCurrentIndex(null)}
-        >
-          {/* Report Button (preview) */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setReportTarget({
-                source: "library",
-                content_url: currentAttachment.url,
-                content_type: currentAttachment.file_type,
-                attachment_id: currentAttachment.id,
-              });
-            }}
-            className="absolute top-4 right-40 bg-white/10 hover:bg-[#DC569D] text-white rounded-full p-2 z-20 transition-colors"
-            title={t("chat.report-tooltip")}
-            aria-label={t("chat.report-tooltip")}
-          >
-            <Flag size={24} />
-          </button>
+        <div className="ui-fade fixed inset-0 z-[100] bg-[#060607] flex flex-col overflow-hidden" onClick={() => setCurrentIndex(null)}>
+          {/* Luz ambiente: el mismo medio, gigante y difuminado */}
+          {(currentAttachment.thumbnail_url || currentAttachment.file_type === "image") && (
+            <img
+              key={`amb-${currentIndex}`}
+              src={currentAttachment.thumbnail_url || currentAttachment.url}
+              alt=""
+              aria-hidden
+              className="ui-fade pointer-events-none absolute inset-0 w-full h-full object-cover scale-125 blur-[90px] opacity-35 saturate-150"
+            />
+          )}
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" />
 
-          {/* Delete Button (preview) */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setDeleteConfirm({
-                id: currentAttachment.id,
-                sourceType: currentAttachment.sourceType,
-                id_project: currentAttachment.id_project,
-              });
-            }}
-            className="absolute top-4 right-28 bg-red-600/80 hover:bg-red-600 text-white rounded-full p-2 z-20 transition-colors"
-            title="Delete"
-          >
-            <Trash2 size={24} />
-          </button>
-
-          {/* Download Button */}
-          <button
-            data-tour="library.download"
-            onClick={(e) => handleDownload(e, currentAttachment.url)}
-            className="absolute top-4 right-16 bg-white/10 hover:bg-white/20 text-white rounded-full p-2 z-20 transition-colors"
-            title="Download"
-          >
-            <Download size={24} />
-          </button>
-
-          {/* Close Button */}
-          <button
-            onClick={() => setCurrentIndex(null)}
-            className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-white rounded-full p-2 z-20 transition-colors"
-          >
-            <X size={24} />
-          </button>
-
-          {/* Previous Button */}
-          {currentIndex > 0 && (
+          {/* Barra superior: cerrar + nombre | acciones */}
+          <div className="relative z-20 flex items-center gap-3 p-3 md:p-4" onClick={(e) => e.stopPropagation()}>
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                goToPrevious();
-              }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full p-3 z-20 transition-all shadow-lg text-white"
+              onClick={() => setCurrentIndex(null)}
+              aria-label="Close"
+              className="w-10 h-10 shrink-0 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-xl text-white flex items-center justify-center hover:bg-white/[0.16] hover:rotate-90 transition-all duration-300"
             >
-              <ChevronLeft size={32} />
+              <X size={18} />
             </button>
-          )}
 
-          {/* Next Button */}
-          {currentIndex < sortedAttachments.length - 1 && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                goToNext();
-              }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full p-3 z-20 transition-all shadow-lg text-white"
-            >
-              <ChevronRight size={32} />
-            </button>
-          )}
-
-          {/* Media Content */}
-          {currentAttachment.file_type === "image" ? (
-            <div
-              className="relative w-full h-full flex items-center justify-center pointer-events-none select-none"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img
-                src={currentAttachment.url}
-                alt="Preview"
-                className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg shadow-2xl pointer-events-auto"
-              />
-            </div>
-          ) : currentAttachment.file_type === "audio" ? (
-            <div
-              className="max-w-xl w-full bg-[#1a1a1a] p-8 rounded-xl flex flex-col items-center gap-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="w-24 h-24 bg-[#2f2f2f] rounded-full flex items-center justify-center">
-                <Music className="h-12 w-12 text-[#DC569D]" />
-              </div>
-              <h3 className="text-xl font-medium text-white text-center">
-                {currentAttachment.chatName || "Audio File"}
-              </h3>
-              <audio
-                src={currentAttachment.url}
-                className="w-full"
-                controls
-                autoPlay
-              />
-            </div>
-          ) : (
-            <div
-              className="max-w-7xl w-full max-h-[90vh] overflow-hidden flex items-center justify-center bg-black/50 rounded-lg"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <video
-                src={currentAttachment.url}
-                className="max-w-full max-h-[85vh] rounded-lg"
-                controls
-                autoPlay
-                preload="auto"
-              />
-            </div>
-          )}
-
-          {/* Counter */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-sm rounded-full px-4 py-2 z-20">
-            <p className="text-white text-sm font-medium">
-              {currentIndex + 1} / {sortedAttachments.length}
-            </p>
-          </div>
-
-          {/* Name Editor & Project Controls */}
-          <div
-            className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-black/60 backdrop-blur-sm rounded-lg p-3">
-              {/* Visibility toggle for projects */}
-              {currentAttachment.sourceType === "project" &&
-                (currentAttachment.id_project || currentAttachment.id) && (
-                  <div className="flex items-center justify-between mb-2 pb-2 border-b border-white/10">
-                    <div className="flex items-center gap-2">
-                      {currentAttachment.project_type === "public" ? (
-                        <Globe className="h-4 w-4 text-green-400" />
-                      ) : (
-                        <Lock className="h-4 w-4 text-yellow-400" />
-                      )}
-                      <span className="text-sm text-gray-300">
-                        {currentAttachment.project_type === "public"
-                          ? t("library.public")
-                          : t("library.private")}
-                      </span>
-                    </div>
-                    <button
-                      onClick={handleToggleProjectType}
-                      disabled={isTogglingVisibility}
-                      className="px-3 py-1.5 bg-[#2f2f2f] text-gray-300 rounded-lg hover:bg-[#3a3a3a] transition-colors text-sm disabled:opacity-50 flex items-center gap-1.5"
-                    >
-                      {isTogglingVisibility ? (
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                      ) : currentAttachment.project_type === "public" ? (
-                        <>
-                          <Lock className="h-3 w-3" />
-                          {t("library.make-private")}
-                        </>
-                      ) : (
-                        <>
-                          <Globe className="h-3 w-3" />
-                          {t("library.make-public")}
-                        </>
-                      )}
-                    </button>
-                  </div>
-                )}
-
-              {/* Name editor */}
+            <div className="min-w-0 flex-1 max-w-xl">
               {isEditingName ? (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <input
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    className="flex-1 px-3 py-2 bg-[#2f2f2f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#DC569D] focus:ring-1 focus:ring-[#DC569D] transition-all text-sm"
+                    onKeyDown={(e) => {
+                      e.stopPropagation();
+                      if (e.key === "Enter") handleSaveAttachmentName();
+                      if (e.key === "Escape") handleCancelEditingName();
+                    }}
+                    className="flex-1 min-w-0 h-10 px-4 rounded-full bg-black/40 border border-white/15 backdrop-blur-xl text-[14px] text-white placeholder-gray-500 outline-none focus:border-[#DC569D]/60 focus:ring-4 focus:ring-[#DC569D]/20 transition-all"
                     placeholder={t("library.rename-placeholder")}
                     maxLength={255}
                     autoFocus
@@ -919,186 +826,331 @@ function Library() {
                   <button
                     onClick={handleSaveAttachmentName}
                     disabled={isSavingName || !editingName.trim()}
-                    className="px-3 py-2 bg-[#DC569D] text-white rounded-lg hover:bg-[#c44a87] transition-colors disabled:opacity-50 flex items-center gap-1"
+                    aria-label={t("library.save")}
+                    className="w-10 h-10 shrink-0 rounded-full bg-[#DC569D] hover:bg-[#e2659f] text-white flex items-center justify-center disabled:opacity-50 transition-colors"
                   >
-                    {isSavingName ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Check className="h-4 w-4" />
-                    )}
+                    {isSavingName ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
                   </button>
-                  <button
-                    onClick={handleCancelEditingName}
-                    disabled={isSavingName}
-                    className="px-3 py-2 bg-[#2f2f2f] text-gray-300 rounded-lg hover:bg-[#3a3a3a] transition-colors disabled:opacity-50"
-                  >
+                  <button onClick={handleCancelEditingName} disabled={isSavingName} aria-label={t("library.cancel")} className={ROUND_BTN}>
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               ) : (
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-white text-sm font-medium truncate">
-                    {currentAttachment.sourceType === "project"
-                      ? currentAttachment.chatName || "Unnamed project"
-                      : currentAttachment.name || "Unnamed file"}
-                  </p>
-                  {(currentAttachment.sourceType !== "project" ||
-                    currentAttachment.id_project ||
-                    currentAttachment.id) && (
-                    <button
-                      onClick={handleStartEditingName}
-                      className="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors flex-shrink-0"
-                      title="Edit name"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
+                <button
+                  onClick={canRename ? handleStartEditingName : undefined}
+                  className="group/name max-w-full flex items-center gap-2 px-2 py-1 rounded-xl text-left hover:bg-white/[0.06] transition-colors"
+                  title={canRename ? t("library.rename") : undefined}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold text-white truncate">
+                      {isProject ? currentAttachment.chatName || "Unnamed project" : currentAttachment.name || "Unnamed file"}
+                    </span>
+                    <span className="block text-[12px] text-gray-400 truncate">
+                      {t(
+                        currentAttachment.file_type === "image"
+                          ? "library.images"
+                          : currentAttachment.file_type === "audio"
+                            ? "library.audio"
+                            : "library.videos",
+                      )}
+                      {currentAttachment.created_at && ` · ${new Date(currentAttachment.created_at).toLocaleDateString()}`}
+                      {` · ${currentIndex + 1} / ${sortedAttachments.length}${hasMore ? "+" : ""}`}
+                    </span>
+                  </span>
+                  {canRename && <Pencil className="h-3.5 w-3.5 shrink-0 text-gray-500 group-hover/name:text-white transition-colors" />}
+                </button>
+              )}
+            </div>
+
+            <div className="ml-auto flex items-center gap-1.5 shrink-0">
+              {isProject && (currentAttachment.id_project || currentAttachment.id) && (
+                <button
+                  onClick={handleToggleProjectType}
+                  disabled={isTogglingVisibility}
+                  title={currentAttachment.project_type === "public" ? t("library.make-private") : t("library.make-public")}
+                  className="h-10 px-3.5 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-xl text-[13px] font-medium text-gray-100 flex items-center gap-1.5 hover:bg-white/[0.16] disabled:opacity-50 transition-colors"
+                >
+                  {isTogglingVisibility ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : currentAttachment.project_type === "public" ? (
+                    <Globe className="h-4 w-4 text-emerald-400" />
+                  ) : (
+                    <Lock className="h-4 w-4 text-amber-400" />
                   )}
+                  <span className="hidden md:inline">
+                    {currentAttachment.project_type === "public" ? t("library.public") : t("library.private")}
+                  </span>
+                </button>
+              )}
+              <div className="flex items-center p-0.5 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-xl">
+                <button
+                  onClick={() =>
+                    setReportTarget({
+                      source: "library",
+                      content_url: currentAttachment.url,
+                      content_type: currentAttachment.file_type,
+                      attachment_id: currentAttachment.id,
+                    })
+                  }
+                  className={ROUND_BTN}
+                  title={t("chat.report-tooltip")}
+                  aria-label={t("chat.report-tooltip")}
+                >
+                  <Flag size={16} />
+                </button>
+                <button
+                  onClick={() =>
+                    setDeleteConfirm({
+                      id: currentAttachment.id,
+                      sourceType: currentAttachment.sourceType,
+                      id_project: currentAttachment.id_project,
+                    })
+                  }
+                  className={`${ROUND_BTN} hover:!bg-red-500`}
+                  title={t("library.delete")}
+                  aria-label={t("library.delete")}
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+              <button
+                data-tour="library.download"
+                onClick={(e) => handleDownload(e, currentAttachment.url)}
+                className="h-10 px-4 rounded-full bg-[#DC569D] hover:bg-[#e2659f] text-white text-[13px] font-medium flex items-center gap-2 shadow-[0_8px_24px_-8px_rgba(220,86,157,0.9)] active:scale-[0.97] transition-all"
+                aria-label={t("library.download")}
+              >
+                <Download size={16} />
+                <span className="hidden sm:inline">{t("library.download")}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Medio */}
+          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-4 md:px-24 py-2">
+            {currentIndex > 0 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToPrevious();
+                }}
+                aria-label={t("library.prev")}
+                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-xl text-white flex items-center justify-center hover:bg-white/[0.18] hover:scale-105 transition-all"
+              >
+                <ChevronLeft size={24} />
+              </button>
+            )}
+            {currentIndex < sortedAttachments.length - 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToNext();
+                }}
+                aria-label={t("library.next")}
+                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-xl text-white flex items-center justify-center hover:bg-white/[0.18] hover:scale-105 transition-all"
+              >
+                <ChevronRight size={24} />
+              </button>
+            )}
+
+            <div key={currentIndex} className="ui-pop max-w-full max-h-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+              {currentAttachment.file_type === "image" ? (
+                <img
+                  src={currentAttachment.url}
+                  alt="Preview"
+                  className="max-w-full max-h-[calc(100vh-200px)] w-auto h-auto object-contain rounded-[20px] ring-1 ring-white/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.95)] select-none"
+                />
+              ) : currentAttachment.file_type === "audio" ? (
+                <div className="w-[min(520px,90vw)] rounded-[28px] border border-white/10 bg-white/[0.05] backdrop-blur-2xl p-8 flex flex-col items-center gap-6">
+                  <div className="group flex items-end gap-1.5 h-20" aria-hidden>
+                    {[0.4, 0.8, 0.55, 1, 0.7, 0.9, 0.5, 0.75, 0.45].map((h, k) => (
+                      <span
+                        key={k}
+                        className="eq-bar w-2 rounded-full bg-gradient-to-t from-[#DC569D] to-[#F08BC0]"
+                        style={{ height: `${h * 100}%`, animationDelay: `${k * 0.1}s`, animationPlayState: "running" }}
+                      />
+                    ))}
+                  </div>
+                  <audio src={currentAttachment.url} className="w-full" controls autoPlay />
                 </div>
+              ) : (
+                <video
+                  src={currentAttachment.url}
+                  className="max-w-full max-h-[calc(100vh-200px)] rounded-[20px] bg-black ring-1 ring-white/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.95)]"
+                  controls
+                  autoPlay
+                  preload="auto"
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Tira de miniaturas */}
+          <div className="relative z-20 px-3 pb-3 md:pb-4 pt-2" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto max-w-4xl flex gap-2 overflow-x-auto px-1 py-2 [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+              {sortedAttachments.map((a, k) => {
+                const thumb = a.thumbnail_url || (a.file_type === "image" ? a.url : null);
+                const active = k === currentIndex;
+                return (
+                  <button
+                    key={a.id || k}
+                    ref={(el) => (filmRefs.current[k] = el)}
+                    onClick={() => setCurrentIndex(k)}
+                    aria-label={`${k + 1}`}
+                    aria-current={active}
+                    className={`relative shrink-0 w-14 h-14 rounded-xl overflow-hidden bg-white/[0.06] transition-all duration-300 ${
+                      active
+                        ? "ring-2 ring-[#DC569D] ring-offset-2 ring-offset-black scale-110 opacity-100"
+                        : "opacity-45 hover:opacity-90 hover:scale-105"
+                    }`}
+                  >
+                    {thumb ? (
+                      <img src={thumb} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="w-full h-full flex items-center justify-center text-gray-400">
+                        {a.file_type === "audio" ? <Music size={16} /> : <Video size={16} />}
+                      </span>
+                    )}
+                    {a.file_type === "video" && thumb && (
+                      <Play className="absolute bottom-1 right-1 h-3 w-3 text-white drop-shadow" fill="currentColor" />
+                    )}
+                  </button>
+                );
+              })}
+              {hasMore && (
+                <button
+                  onClick={loadMore}
+                  disabled={isLoadingMore}
+                  aria-label={t("library.load-more")}
+                  className="shrink-0 w-14 h-14 rounded-xl border border-dashed border-white/20 text-gray-400 hover:text-white hover:border-white/40 flex items-center justify-center transition-colors"
+                >
+                  {isLoadingMore ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronRight className="h-4 w-4" />}
+                </button>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* Header */}
-      <div className="min-h-14 md:h-16 border-b border-gray-800 flex items-center justify-between px-4 md:px-6 py-3 md:py-0 shrink-0">
-        <div className="flex items-center gap-3">
-          <Images className="h-6 w-6 text-[#DC569D] flex-shrink-0" />
-          <h2 className="text-lg md:text-xl font-semibold text-white">{t("library.title")}</h2>
-          <span className="text-sm text-gray-400">
-            ({sortedAttachments.length}
-            {hasMore ? "+" : ""} items)
-          </span>
-        </div>
-      </div>
+      <div aria-hidden className="ui-float pointer-events-none absolute -top-48 -right-20 w-[560px] h-[560px] rounded-full bg-[#DC569D]/[0.07] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/2 -left-40 w-[420px] h-[420px] rounded-full bg-[#7b3fa0]/[0.06] blur-[120px]" />
 
-      {/* Filter Buttons and Search */}
-      <div className="flex flex-col gap-3 p-4 md:p-6 border-b border-gray-800 shrink-0">
-        {/* Filter Buttons */}
-        <div data-tour="library.filters" className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setGalleryFilter("all")}
-            className={`px-3 md:px-4 py-2 rounded-lg transition-all font-medium text-sm md:text-base ${
-              galleryFilter === "all"
-                ? "bg-[#DC569D] text-white"
-                : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"
-            }`}
-          >
-            {t("library.all")}
-          </button>
-          <button
-            onClick={() => setGalleryFilter("ai")}
-            className={`px-3 md:px-4 py-2 rounded-lg transition-all font-medium flex items-center gap-1.5 text-sm md:text-base ${
-              galleryFilter === "ai"
-                ? "bg-[#DC569D] text-white"
-                : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"
-            }`}
-          >
-            <Sparkles className="h-4 w-4 flex-shrink-0" />
-            <span>{t("library.ai-generated")}</span>
-          </button>
-          <button
-            onClick={() => setGalleryFilter("uploads")}
-            className={`px-3 md:px-4 py-2 rounded-lg transition-all font-medium text-sm md:text-base ${
-              galleryFilter === "uploads"
-                ? "bg-[#DC569D] text-white"
-                : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"
-            }`}
-          >
-            {t("library.uploads")}
-          </button>
-          <button
-            onClick={() => setGalleryFilter("projects")}
-            className={`px-3 md:px-4 py-2 rounded-lg transition-all font-medium text-sm md:text-base ${
-              galleryFilter === "projects"
-                ? "bg-[#DC569D] text-white"
-                : "bg-[#2f2f2f] text-gray-400 hover:bg-[#3a3a3a] hover:text-white"
-            }`}
-          >
-            {t("library.projects")}
-          </button>
+      <div data-tour="library.grid" onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 120)} className="relative flex-1 overflow-y-auto">
+        {/* Encabezado */}
+        <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 md:pt-12">
+          <div className="flex items-center gap-3">
+            <h1 className="text-[28px] md:text-[34px] font-semibold tracking-tight text-white">{t("library.title")}</h1>
+            <span className="h-7 px-3 rounded-full bg-white/[0.06] border border-white/[0.08] text-[12px] font-medium text-gray-300 flex items-center tabular-nums">
+              {sortedAttachments.length}
+              {hasMore ? "+" : ""}
+            </span>
+          </div>
+          <p className="mt-1 text-[15px] text-gray-400">{t("library.subtitle")}</p>
         </div>
 
-        {/* Search Input */}
-        <div data-tour="library.search" className="flex-1 max-w-md">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="text"
-              placeholder={t("library.search")}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#2f2f2f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#DC569D] focus:ring-1 focus:ring-[#DC569D] transition-all"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
+        {/* Barra pegajosa: filtros y búsqueda */}
+        <div className={`sticky top-0 z-30 mt-6 transition-colors duration-300 ${scrolled ? "bg-[#0A0A0B]/80 backdrop-blur-xl" : ""}`}>
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <FilterTabs value={galleryFilter} onChange={setGalleryFilter} />
+            <div data-tour="library.search" className="relative sm:w-72">
+              {isReloading ? (
+                <Loader2 className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#DC569D] animate-spin" />
+              ) : (
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+              )}
+              <input
+                type="text"
+                placeholder={t("library.search")}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full h-11 pl-10 pr-10 rounded-full bg-white/[0.04] border border-white/[0.08] text-[14px] text-white placeholder-gray-500 outline-none hover:bg-white/[0.06] focus:bg-white/[0.06] focus:border-[#DC569D]/50 focus:ring-4 focus:ring-[#DC569D]/15 transition-all"
+              />
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm("")}
+                  aria-label={t("library.cancel")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.1] transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Gallery Grid */}
-      <div data-tour="library.grid" className="flex-1 overflow-y-auto p-3 md:p-6">
-        {isReloading && sortedAttachments.length === 0 ? (
-          <div className="max-w-7xl mx-auto">
-            <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-3 md:gap-4">
+        {/* Galería */}
+        <div className="max-w-7xl mx-auto px-3 md:px-8 py-5 md:py-6">
+          {isReloading && sortedAttachments.length === 0 ? (
+            <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-3 md:gap-4">
               {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-[#2f2f2f] rounded-lg break-inside-avoid mb-4 animate-pulse aspect-square"
-                />
+                  className={`relative overflow-hidden rounded-[18px] bg-white/[0.03] border border-white/[0.05] break-inside-avoid mb-3 md:mb-4 ${SKELETON_H[i % SKELETON_H.length]}`}
+                >
+                  <div
+                    className="animate-shimmer absolute inset-0 [transform:translateX(-100%)] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"
+                    style={{ animationDelay: `${(i % 5) * 0.15}s` }}
+                  />
+                </div>
               ))}
             </div>
-          </div>
-        ) : sortedAttachments.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-gray-400">
-            <Images className="h-16 w-16 mb-4 opacity-50" />
-            <p>{t("library.empty")}</p>
-          </div>
-        ) : (
-          <div className="max-w-7xl mx-auto">
-            <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-3 md:gap-4">
-              {sortedAttachments.map((attachment, idx) => (
-                <GalleryItem
-                  key={attachment.id || idx}
-                  attachment={attachment}
-                  idx={idx}
-                  onClick={setCurrentIndex}
-                  onDelete={setDeleteConfirm}
-                  isLoaded={loadedMedia.has(attachment.id)}
-                  onLoad={handleMediaLoad}
-                />
-              ))}
+          ) : sortedAttachments.length === 0 ? (
+            <div className="ui-pop max-w-sm mx-auto mt-16 text-center">
+              <span className="ui-float mx-auto mb-6 w-16 h-16 rounded-3xl bg-gradient-to-br from-[#DC569D] to-[#7b3fa0] flex items-center justify-center text-white shadow-[0_16px_40px_-12px_rgba(220,86,157,0.8)]">
+                {searchTerm ? <Search size={24} /> : <Images size={26} />}
+              </span>
+              <p className="text-[15px] text-gray-400">{t("library.empty")}</p>
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm("")}
+                  className="mt-5 h-10 px-5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-[14px] font-medium text-gray-100 transition-colors"
+                >
+                  {t("library.clear-search")}
+                </button>
+              )}
             </div>
-
-            {/* Load More Trigger */}
-            {hasMore && (
-              <div
-                ref={loadMoreRef}
-                className="flex justify-center items-center py-8"
-              >
-                {isLoadingMore ? (
-                  <div className="flex items-center gap-3 text-gray-400">
-                    <Loader2 className="h-6 w-6 animate-spin text-[#DC569D]" />
-                    <span>Loading more...</span>
+          ) : (
+            <>
+              {/* Reparto por filas (item i -> columna i % n) para que se lea de izquierda a derecha */}
+              <div className="flex gap-3 md:gap-4 items-start">
+                {Array.from({ length: colCount }, (_, c) => (
+                  <div key={c} className="flex-1 min-w-0">
+                    {sortedAttachments.map((attachment, idx) =>
+                      idx % colCount === c ? (
+                        <GalleryItem
+                          key={attachment.id || idx}
+                          attachment={attachment}
+                          idx={idx}
+                          onClick={setCurrentIndex}
+                          onDelete={setDeleteConfirm}
+                          isLoaded={loadedMedia.has(attachment.id)}
+                          onLoad={handleMediaLoad}
+                        />
+                      ) : null,
+                    )}
                   </div>
-                ) : (
-                  <button
-                    onClick={loadMore}
-                    className="px-6 py-2 bg-[#2f2f2f] text-gray-300 rounded-lg hover:bg-[#3a3a3a] transition-colors"
-                  >
-                    Load more
-                  </button>
-                )}
+                ))}
               </div>
-            )}
-          </div>
-        )}
+
+              {hasMore && (
+                <div ref={loadMoreRef} className="flex justify-center items-center py-8">
+                  {isLoadingMore ? (
+                    <span className="h-10 px-5 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center gap-2 text-[13px] text-gray-400">
+                      <Loader2 className="h-4 w-4 animate-spin text-[#DC569D]" />
+                      {t("library.loading")}
+                    </span>
+                  ) : (
+                    <button
+                      onClick={loadMore}
+                      className="h-10 px-5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-[13px] font-medium text-gray-200 transition-colors"
+                    >
+                      {t("library.load-more")}
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

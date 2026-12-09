@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useI18n } from "../i18n/i18n-context";
-import { useChatDock } from "../chat/use-chat-dock";
 import { TourContext } from "./use-tour";
 import { TOURS, highlightSteps } from "./tours";
 
@@ -43,7 +42,6 @@ export function TourProvider({ children, onNeedSidebar }) {
   const elRef = useRef(null);
   const popRef = useRef(null);
   const navigatedFor = useRef(null);
-  const { closeDock } = useChatDock();
 
   const step = steps?.[index];
   const close = useCallback(() => {
@@ -54,14 +52,12 @@ export function TourProvider({ children, onNeedSidebar }) {
 
   const run = useCallback((list) => {
     if (!list?.length) return false;
-    // En movil el panel de chat es pantalla completa y taparia la guia.
-    if (window.innerWidth < 768) closeDock();
     navigatedFor.current = null;
     setIndex(0);
     setMissing(false);
     setSteps(list);
     return true;
-  }, [closeDock]);
+  }, []);
 
   const value = useRef(null);
   value.current = {

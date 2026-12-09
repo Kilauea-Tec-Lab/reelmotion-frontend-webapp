@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { Eye, EyeOff, X, Clock } from "lucide-react";
+import { Eye, EyeOff, X, Clock, ArrowRight } from "lucide-react";
 import { createAccount, login, consumePostLoginRedirect } from "./functions";
 import Cookies from "js-cookie";
 import { useI18n } from "../i18n/i18n-context";
 import { Link } from "react-router-dom";
 import ApplicationSteps, { StepProgress, withScheme } from "./application-steps";
+import { fieldClass, BTN_GLOW, CARD_GLASS, trackSpotlight } from "../ui/tokens";
+import Field from "../ui/field";
 
 function AuthModal({ isOpen, onClose, initialTab }) {
   const { t } = useI18n();
@@ -261,18 +263,25 @@ function AuthModal({ isOpen, onClose, initialTab }) {
   return (
     <>
       {/* Auth Modal */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-        <div className={`bg-[#161619] border border-gray-700 rounded-3xl w-full ${typeRecord === 2 && !reviewNotice ? "max-w-lg" : "max-w-md"} p-8 relative shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto custom-scrollbar`}>
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xl p-4 overflow-hidden">
+        <div aria-hidden className="ui-float pointer-events-none absolute top-1/4 left-1/3 w-[420px] h-[420px] rounded-full bg-[#DC569D]/20 blur-[120px]" />
+        <div aria-hidden className="ui-float pointer-events-none absolute bottom-1/4 right-1/3 w-[360px] h-[360px] rounded-full bg-[#F2D543]/10 blur-[120px] [animation-delay:-7s]" />
+        <div
+          onMouseMove={trackSpotlight}
+          className={`group/card ${CARD_GLASS} ${typeRecord === 2 && !reviewNotice ? "max-w-lg" : "max-w-[420px]"} px-7 pb-8 pt-14 sm:px-9 max-h-[90vh] overflow-y-auto custom-scrollbar`}
+        >
+          <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 bg-[radial-gradient(420px_circle_at_var(--mx)_var(--my),rgba(220,86,157,0.12),transparent_45%)]" />
           <button
             onClick={close}
-            className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors"
+            aria-label="Close"
+            className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-white/[0.06] text-gray-400 hover:bg-white/[0.12] hover:text-white hover:rotate-90 transition-all duration-300"
           >
-            <X size={24} />
+            <X size={16} />
           </button>
 
           {reviewNotice ? (
-            <div className="text-center py-6">
-              <div className="w-14 h-14 bg-gradient-to-br from-[#DC569D] to-[#F2D543] rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="ui-fade relative text-center py-2">
+              <div className="w-14 h-14 bg-gradient-to-br from-[#DC569D] to-[#F2D543] rounded-[20px] flex items-center justify-center mx-auto mb-5 shadow-[0_10px_40px_-8px_rgba(220,86,157,0.6)]">
                 <Clock size={28} className="text-white" />
               </div>
               <h3 className="text-white text-2xl font-semibold">
@@ -282,99 +291,83 @@ function AuthModal({ isOpen, onClose, initialTab }) {
               <button
                 type="button"
                 onClick={close}
-                className="w-full bg-[#DC569D] text-white py-3.5 rounded-xl font-bold hover:bg-[#c9458b] transition-all"
+                className={`w-full ${BTN_GLOW}`}
               >
                 {t("auth.applied.close")}
               </button>
             </div>
           ) : (
           <>
-          {/* Tabs */}
-          <div className="flex p-1 bg-black/40 rounded-xl mb-8 mt-4">
-            <button
-              onClick={() => setTypeRecord(1)}
-              className={`flex-1 py-3 rounded-lg text-sm font-medium transition-all ${
-                typeRecord === 1
-                  ? "bg-[#DC569D] text-white shadow-lg"
-                  : "text-gray-400 hover:text-white"
-              }`}
-            >
-              {t("auth.tab.signin")}
-            </button>
-            <button
-              onClick={() => setTypeRecord(2)}
-              className={`flex-1 py-3 rounded-lg text-sm font-medium transition-all ${
-                typeRecord === 2
-                  ? "bg-[#DC569D] text-white shadow-lg"
-                  : "text-gray-400 hover:text-white"
-              }`}
-            >
-              {t("auth.tab.register")}
-            </button>
+          {/* Segmented control: la píldora se desliza entre pestañas */}
+          <div role="tablist" className="relative grid grid-cols-2 p-1 bg-white/[0.05] rounded-full mb-8">
+            <span
+              aria-hidden
+              className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_2px_8px_rgba(0,0,0,0.4)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${typeRecord === 2 ? "translate-x-full" : ""}`}
+            />
+            {[[1, "auth.tab.signin"], [2, "auth.tab.register"]].map(([tab, key]) => (
+              <button
+                key={tab}
+                onClick={() => setTypeRecord(tab)}
+                role="tab"
+                aria-selected={typeRecord === tab}
+                className={`relative py-2 rounded-full text-[13px] font-medium transition-colors duration-300 ${
+                  typeRecord === tab ? "text-white" : "text-gray-500 hover:text-gray-300"
+                }`}
+              >
+                {t(key)}
+              </button>
+            ))}
           </div>
 
           {/* Forms */}
           {typeRecord === 1 ? (
-            <div className="space-y-6">
-              <div className="text-center mb-2">
-                <h3 className="text-white text-2xl font-semibold">
+            <div key="signin" className="ui-fade relative space-y-6">
+              <div className="text-center">
+                <h3 className="text-white text-[28px] leading-tight font-semibold tracking-[-0.02em]">
                   {t("auth.signin.title")}
                 </h3>
-                <p className="text-gray-400 text-sm mt-1">
+                <p className="text-gray-400 text-[15px] mt-2">
                   {t("auth.signin.subtitle")}
                 </p>
               </div>
 
-              <div className="space-y-4">
-                <div>
-                  {loginEmailError && (
-                    <p className="text-red-400 text-xs mb-1 text-left">
-                      {loginEmailError}
-                    </p>
-                  )}
-                  <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      loginEmailError ? "border-red-500" : ""
-                    }`}
-                    type="email"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder={t("auth.signin.email-placeholder")}
-                  />
-                </div>
-
-                <div className="relative">
-                  <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 pr-12 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      loginPasswordError ? "border-red-500" : ""
-                    }`}
-                    type={showLoginPassword ? "text" : "password"}
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder={t("auth.signin.password-placeholder")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleLogin();
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
-                  >
-                    {showLoginPassword ? (
-                      <EyeOff size={20} />
-                    ) : (
-                      <Eye size={20} />
-                    )}
-                  </button>
-                </div>
+              <div className="space-y-3">
+                <Field
+                  label={t("auth.signin.email-placeholder")}
+                  error={loginEmailError}
+                  type="email"
+                  autoComplete="username"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+                <Field
+                  label={t("auth.signin.password-placeholder")}
+                  error={loginPasswordError}
+                  type={showLoginPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleLogin();
+                  }}
+                  trailing={
+                    <button
+                      type="button"
+                      aria-label={showLoginPassword ? "Hide password" : "Show password"}
+                      onClick={() => setShowLoginPassword(!showLoginPassword)}
+                      className="p-1.5 rounded-full text-gray-500 hover:text-white hover:bg-white/[0.08] transition-colors"
+                    >
+                      {showLoginPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  }
+                />
               </div>
 
-              <div className="flex justify-end">
+              <div className="flex justify-center -mt-2">
                 <button
                   type="button"
                   onClick={() => setShowResetPassword(true)}
-                  className="text-[#DC569D] text-sm hover:underline"
+                  className="text-[#DC569D] text-[13px] hover:text-[#e97bb5] transition-colors"
                 >
                   {t("auth.signin.forgot-password")}
                 </button>
@@ -384,22 +377,25 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                 type="button"
                 onClick={() => handleLogin()}
                 disabled={isLoggingIn}
-                className="w-full bg-[#DC569D] text-white py-3.5 rounded-xl font-bold hover:bg-[#c9458b] transition-all shadow-lg shadow-[#DC569D]/10 flex justify-center items-center"
+                className={`group w-full ${BTN_GLOW} flex justify-center items-center gap-2 disabled:opacity-60`}
               >
                 {isLoggingIn ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : (
-                  t("auth.signin.button")
+                  <span className="relative flex items-center gap-2">
+                    {t("auth.signin.button")}
+                    <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
                 )}
               </button>
             </div>
           ) : (
-            <div className="space-y-5">
+            <div key="register" className="ui-fade relative space-y-5">
               <div className="mb-2">
-                <h3 className="text-white text-2xl font-semibold">
+                <h3 className="text-white text-[24px] leading-tight font-semibold tracking-[-0.02em]">
                   {t("auth.register.title")}
                 </h3>
-                <p className="text-gray-400 text-sm mt-1">
+                <p className="text-gray-500 text-sm mt-1.5">
                   {t("auth.register.subtitle")}
                 </p>
               </div>
@@ -424,9 +420,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     </p>
                   )}
                   <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      usernameError ? "border-red-500" : ""
-                    }`}
+                    className={`${fieldClass(usernameError)}`}
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -441,9 +435,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     </p>
                   )}
                   <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      createNameError ? "border-red-500" : ""
-                    }`}
+                    className={`${fieldClass(createNameError)}`}
                     type="text"
                     value={createName}
                     onChange={(e) => setCreateName(e.target.value)}
@@ -458,9 +450,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     </p>
                   )}
                   <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      createEmailError ? "border-red-500" : ""
-                    }`}
+                    className={`${fieldClass(createEmailError)}`}
                     type="email"
                     value={createEmail}
                     onChange={(e) => setCreateEmail(e.target.value)}
@@ -476,9 +466,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     </p>
                   )}
                   <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 pr-12 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      createPasswordError ? "border-red-500" : ""
-                    }`}
+                    className={`${fieldClass(createPasswordError)} pr-12`}
                     type={showCreatePassword ? "text" : "password"}
                     value={createPassword}
                     onChange={(e) => setCreatePassword(e.target.value)}
@@ -504,9 +492,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     </p>
                   )}
                   <input
-                    className={`bg-black/30 border border-gray-700 w-full rounded-xl px-4 py-3.5 pr-12 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors ${
-                      createPasswordConfirmError ? "border-red-500" : ""
-                    }`}
+                    className={`${fieldClass(createPasswordConfirmError)} pr-12`}
                     type={showCreateConfirmPassword ? "text" : "password"}
                     value={createPasswordConfirm}
                     onChange={(e) => setCreatePasswordConfirm(e.target.value)}
@@ -533,7 +519,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     id="acceptTermsModal"
                     checked={acceptTerms}
                     onChange={(e) => setAcceptTerms(e.target.checked)}
-                    className="mt-1 w-4 h-4 text-[#DC569D] bg-transparent border-gray-600 rounded focus:ring-[#DC569D] focus:ring-offset-0"
+                    className="mt-0.5 w-4 h-4 accent-[#DC569D] cursor-pointer"
                   />
                   <label
                     htmlFor="acceptTermsModal"
@@ -566,10 +552,10 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                 type="button"
                 onClick={handleAccountNext}
                 disabled={!acceptTerms}
-                className={`w-full py-3.5 rounded-xl font-bold transition-all flex justify-center items-center ${
+                className={`w-full flex justify-center items-center ${
                   acceptTerms
-                    ? "bg-[#DC569D] text-white hover:bg-[#c9458b] shadow-lg shadow-[#DC569D]/10"
-                    : "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    ? BTN_GLOW
+                    : "bg-white/[0.04] text-gray-600 py-3 rounded-lg text-sm font-semibold cursor-not-allowed"
                 }`}
               >
                 {t("onboarding.next")}
@@ -585,10 +571,11 @@ function AuthModal({ isOpen, onClose, initialTab }) {
 
       {/* Reset Password Modal */}
       {showResetPassword && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] p-4">
-          <div className="bg-[#212121] rounded-xl p-8 max-w-md w-full mx-4 border border-gray-600">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xl flex items-center justify-center z-[60] p-4">
+          <div onMouseMove={trackSpotlight} className={`group/card ${CARD_GLASS} max-w-[420px] p-7 sm:p-9`}>
+            <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 bg-[radial-gradient(420px_circle_at_var(--mx)_var(--my),rgba(220,86,157,0.12),transparent_45%)]" />
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold text-white mb-2">
+              <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-white mb-2">
                 {t("auth.reset.title")}
               </h2>
               <p className="text-gray-400 text-sm">
@@ -598,34 +585,23 @@ function AuthModal({ isOpen, onClose, initialTab }) {
 
             {!resetSuccess ? (
               <div className="space-y-6">
-                <div>
-                  <label className="block text-white text-sm font-medium mb-2">
-                    {t("auth.reset.email-label")}
-                  </label>
-                  <input
-                    type="email"
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    placeholder={t("auth.reset.email-placeholder")}
-                    className={`w-full px-4 py-3 rounded-lg bg-black/30 border ${
-                      resetEmailError ? "border-red-500" : "border-gray-600"
-                    } text-white placeholder-gray-400 focus:outline-none focus:border-[#DC569D] transition-colors`}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleResetPassword();
-                    }}
-                  />
-                  {resetEmailError && (
-                    <p className="text-red-400 text-sm mt-2">
-                      {resetEmailError}
-                    </p>
-                  )}
-                </div>
+                <Field
+                  label={t("auth.reset.email-label")}
+                  error={resetEmailError}
+                  type="email"
+                  autoComplete="email"
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleResetPassword();
+                  }}
+                />
 
                 <div className="flex gap-3">
                   <button
                     type="button"
                     onClick={handleBackToLogin}
-                    className="flex-1 px-4 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-700 transition-colors"
+                    className="flex-1 px-4 h-[52px] rounded-2xl text-[15px] font-medium bg-white/[0.06] text-gray-200 hover:bg-white/[0.1] hover:text-white active:scale-[0.98] transition-all"
                   >
                     {t("auth.reset.back")}
                   </button>
@@ -633,7 +609,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                     type="button"
                     onClick={handleResetPassword}
                     disabled={isResetting}
-                    className="flex-1 px-4 py-3 rounded-lg bg-[#DC569D] text-white hover:bg-[#c9458b] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                    className={`flex-1 px-4 ${BTN_GLOW} disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center`}
                   >
                     {isResetting ? (
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -645,9 +621,9 @@ function AuthModal({ isOpen, onClose, initialTab }) {
               </div>
             ) : (
               <div className="text-center space-y-6">
-                <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 bg-emerald-400/10 border border-emerald-400/30 rounded-2xl flex items-center justify-center mx-auto">
                   <svg
-                    className="w-8 h-8 text-white"
+                    className="w-7 h-7 text-emerald-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -672,7 +648,7 @@ function AuthModal({ isOpen, onClose, initialTab }) {
                 <button
                   type="button"
                   onClick={handleBackToLogin}
-                  className="w-full px-4 py-3 rounded-lg bg-[#DC569D] text-white hover:bg-[#c9458b] transition-colors"
+                  className={`w-full ${BTN_GLOW}`}
                 >
                   {t("auth.reset.back")}
                 </button>

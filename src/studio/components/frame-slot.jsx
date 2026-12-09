@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n/i18n-context";
 import { uploadImage } from "../functions";
 import { Mono } from "./ui";
 
-const BTN = "flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#2f2f2f] text-gray-300 text-[11px] hover:bg-[#3a3a3a] hover:text-white disabled:opacity-40 transition-colors";
+const BTN = "flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] text-gray-300 text-[12px] hover:bg-white/[0.1] hover:text-white disabled:opacity-40 transition-colors";
 
 /**
  * Slot de frame (inicial o final): subir imagen, elegir un asset o generar un keyframe
@@ -49,8 +49,8 @@ export default function FrameSlot({ label, hint, value, onChange, assets, placeh
   return (
     <div>
       <Mono>{label}</Mono>
-      <div className="mt-1 flex gap-3 rounded-lg border border-gray-800 bg-[#0C0C0D] p-2">
-        <div className="h-16 w-28 shrink-0 rounded overflow-hidden bg-black/40 border border-gray-800 flex items-center justify-center">
+      <div className="mt-1 flex gap-3 rounded-xl border border-white/[0.08] bg-black/30 p-2">
+        <div className="h-16 w-28 shrink-0 rounded overflow-hidden bg-black/40 border border-white/[0.08] flex items-center justify-center">
           {waiting ? (
             <Loader2 className="h-4 w-4 text-[#F2D543] animate-spin" />
           ) : value ? (
@@ -91,7 +91,7 @@ export default function FrameSlot({ label, hint, value, onChange, assets, placeh
       {picking && (
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {picks.map((a) => (
-            <button type="button" key={a.id} onClick={() => { onChange(a.image_url); setPicking(false); }} title={a.name} className="h-12 w-20 rounded overflow-hidden border border-gray-800 hover:border-[#DC569D]">
+            <button type="button" key={a.id} onClick={() => { onChange(a.image_url); setPicking(false); }} title={a.name} className="h-12 w-20 rounded overflow-hidden border border-white/[0.08] hover:border-[#DC569D]">
               <img src={a.image_url} alt={a.name} className="w-full h-full object-cover" />
             </button>
           ))}

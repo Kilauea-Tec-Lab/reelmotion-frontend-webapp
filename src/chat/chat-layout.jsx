@@ -6,16 +6,18 @@ import {
 import { useCallback, useEffect, useState, lazy, Suspense } from "react";
 import ChatSidebar from "./components/chat-sidebar";
 import PendingApprovalScreen from "./components/pending-approval-screen";
-import { ChatDockLauncher, ChatDockPanel, ChatDockProvider } from "./chat-dock";
 import { TourProvider } from "../tour/tour-provider";
 
 // 3.5k lineas que antes viajaban en el bundle principal y ejecutaban todos
 // sus hooks en cada render del layout, aunque el modal estuviera cerrado.
 const AiLabModal = lazy(() => import("./components/ai-lab-modal"));
-import { Menu } from "lucide-react";
+import { Menu, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useI18n } from "../i18n/i18n-context";
 
 function ChatLayout() {
   const chatData = useLoaderData();
+  const { t } = useI18n();
   const revalidator = useRevalidator();
   const [searchQuery, setSearchQuery] = useState("");
   const [isAiLabOpen, setIsAiLabOpen] = useState(false);
@@ -44,13 +46,14 @@ function ChatLayout() {
   }
 
   return (
-    <ChatDockProvider>
     <TourProvider onNeedSidebar={openSidebarForTour}>
-    <div className="flex h-screen bg-primarioDark text-white overflow-hidden">
+    <div className="relative flex h-screen bg-[#0A0A0B] text-white overflow-hidden">
+      {/* Atmósfera: un brillo tenue del acento detrás de todo */}
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 w-[900px] h-[500px] -translate-x-1/2 rounded-full bg-[#DC569D]/[0.07] blur-[140px]" />
       {/* Mobile sidebar backdrop */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-20 md:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-20 md:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -60,35 +63,39 @@ function ChatLayout() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         user={chatData?.user || {}}
-        onOpenAiLab={() => setIsAiLabOpen(true)}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
       />
 
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Mobile top bar */}
-        <div className="md:hidden flex items-center gap-3 px-4 h-12 border-b border-gray-800 bg-[#171717] flex-shrink-0">
+        <header className="md:hidden relative z-10 flex items-center justify-between gap-3 px-3 pt-[env(safe-area-inset-top)] h-[calc(3.5rem+env(safe-area-inset-top))] border-b border-white/[0.06] bg-[#0A0A0B]/70 backdrop-blur-2xl backdrop-saturate-150 flex-shrink-0">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DC569D]/40 to-transparent" />
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="text-gray-400 hover:text-white transition-colors"
+            aria-label="Menu"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/[0.08] text-gray-200 active:scale-95 transition-transform"
           >
-            <Menu size={22} />
+            <Menu size={19} />
           </button>
-          <img
-            src="/logos/logo_reelmotion.webp"
-            alt="Reelmotion AI"
-            className="h-6"
-          />
-        </div>
+          <Link to="/app" className="absolute left-1/2 -translate-x-1/2">
+            <img src="/logos/logo_reelmotion.webp" alt="Reelmotion AI" className="h-6" />
+          </Link>
+          <Link
+            to="/app"
+            aria-label={t("sidebar.new-chat")}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#DC569D] text-white shadow-[0_0_20px_rgba(220,86,157,0.45)] active:scale-95 transition-transform"
+          >
+            <Plus size={19} />
+          </Link>
+        </header>
         <Outlet
           context={{
             revalidate: revalidator.revalidate,
+            openAiLab: () => setIsAiLabOpen(true),
           }}
         />
       </div>
-
-      <ChatDockPanel />
-      <ChatDockLauncher />
 
       {isAiLabOpen && (
         <Suspense fallback={null}>
@@ -97,7 +104,6 @@ function ChatLayout() {
       )}
     </div>
     </TourProvider>
-    </ChatDockProvider>
   );
 }
 

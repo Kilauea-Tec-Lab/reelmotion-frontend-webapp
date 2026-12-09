@@ -9,11 +9,11 @@ import {
   revokeAuthorization,
   rotateOAuthClientSecret,
 } from "./api-functions";
+import { fieldClass } from "../ui/tokens";
 
-const INPUT =
-  "w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#DC569D] focus:ring-1 focus:ring-[#DC569D]/40 transition-colors";
+const INPUT = fieldClass(false, "px-4 py-3");
 const PRIMARY_BTN =
-  "inline-flex items-center gap-2 bg-[#F2D543] hover:bg-[#f5dc5c] text-black font-semibold text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center gap-2 h-11 px-5 rounded-2xl bg-[#DC569D] text-white text-sm font-semibold transition-all hover:bg-[#e2659f] hover:shadow-[0_8px_30px_-6px_rgba(220,86,157,0.6)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none";
 const GHOST_BTN = "inline-flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors";
 const DANGER_BTN = "inline-flex items-center gap-1 text-xs text-gray-400 hover:text-red-400 transition-colors";
 
@@ -37,7 +37,7 @@ export function CopyButton({ value, t, className = "" }) {
 
 export function Secret({ value, t }) {
   return (
-    <div className="flex items-center gap-3 bg-black/50 border border-[#F2D543]/40 rounded-lg px-3 py-2 font-mono text-sm text-[#F2D543] break-all shadow-[0_0_24px_-8px_rgba(242,213,67,0.5)]">
+    <div className="flex items-center gap-3 bg-[#DC569D]/[0.08] border border-[#DC569D]/40 rounded-2xl px-4 py-3 font-mono text-sm text-pink-200 break-all shadow-[0_0_30px_-10px_rgba(220,86,157,0.6)]">
       <span className="flex-1">{value}</span>
       <CopyButton value={value} t={t} />
     </div>
@@ -48,7 +48,7 @@ export function ScopeChips({ scopes, t }) {
   return (
     <div className="flex flex-wrap gap-1">
       {(scopes || []).map((s) => (
-        <span key={s} title={t.scopes[s] || s} className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-gray-300">
+        <span key={s} title={t.scopes[s] || s} className="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-gray-300">
           {s}
         </span>
       ))}
@@ -61,12 +61,12 @@ function formatDate(v) {
 }
 
 function Panel({ children }) {
-  return <div className="rounded-xl border border-gray-800 bg-black/30 p-4 space-y-3">{children}</div>;
+  return <div className="rounded-[20px] border border-white/[0.08] bg-white/[0.03] p-4 md:p-5 space-y-4">{children}</div>;
 }
 
 function Empty({ icon: Icon, children }) {
   return (
-    <div className="flex items-center gap-3 text-sm text-gray-500 py-6 justify-center border border-dashed border-gray-800 rounded-xl">
+    <div className="flex items-center gap-3 text-sm text-gray-500 py-8 justify-center border border-dashed border-white/[0.1] rounded-[20px]">
       <Icon size={16} /> {children}
     </div>
   );
@@ -131,7 +131,7 @@ export function ApiKeysTab({ t, keys, reload, onCreated }) {
           </button>
           {fresh && (
             <div className="space-y-2 pt-1">
-              <p className="text-xs text-[#F2D543]">{t.keys.created}</p>
+              <p className="text-xs text-[#DC569D]">{t.keys.created}</p>
               <Secret value={fresh} t={t} />
               <p className="text-xs text-gray-500 font-mono">{t.keys.hint}</p>
             </div>
@@ -143,9 +143,9 @@ export function ApiKeysTab({ t, keys, reload, onCreated }) {
       {keys.length === 0 ? (
         <Empty icon={KeyRound}>{t.keys.empty}</Empty>
       ) : (
-        <ul className="divide-y divide-white/5 rounded-xl border border-gray-800 overflow-hidden">
+        <ul className="divide-y divide-white/[0.06] rounded-[20px] border border-white/[0.08] bg-white/[0.02] overflow-hidden">
           {keys.map((k) => (
-            <li key={k.id} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.02] transition-colors">
+            <li key={k.id} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.04] transition-colors">
               <div className="min-w-0 flex items-start gap-3">
                 <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] flex-shrink-0" />
                 <div className="min-w-0 space-y-1">
@@ -238,7 +238,7 @@ export function OAuthClientsTab({ t, clients, reload }) {
       ) : (
         <ul className="space-y-3">
           {clients.map((c) => (
-            <li key={c.id} className="rounded-xl border border-gray-800 bg-black/30 p-4 space-y-2">
+            <li key={c.id} className="rounded-[20px] border border-white/[0.08] bg-white/[0.03] p-4 space-y-2">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-white text-sm font-medium">{c.name}</p>
                 <div className="flex items-center gap-4">
@@ -258,7 +258,7 @@ export function OAuthClientsTab({ t, clients, reload }) {
               <p className="text-xs text-gray-500 font-mono break-all">{(c.redirect_uris || []).join("  ·  ")}</p>
               {secret?.id === c.id && (
                 <div className="space-y-1 pt-1">
-                  <p className="text-xs text-[#F2D543]">{t.clients.secret}</p>
+                  <p className="text-xs text-[#DC569D]">{t.clients.secret}</p>
                   <Secret value={secret.value} t={t} />
                 </div>
               )}
@@ -289,14 +289,14 @@ export function ConnectedAppsTab({ t, apps, reload }) {
       {apps.length === 0 ? (
         <Empty icon={Plug}>{t.apps.empty}</Empty>
       ) : (
-        <ul className="divide-y divide-white/5 rounded-xl border border-gray-800 overflow-hidden">
+        <ul className="divide-y divide-white/[0.06] rounded-[20px] border border-white/[0.08] bg-white/[0.02] overflow-hidden">
           {apps.map((a) => (
-            <li key={a.client_id} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.02] transition-colors">
+            <li key={a.client_id} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.04] transition-colors">
               <div className="flex items-center gap-3 min-w-0">
                 {a.logo_uri ? (
-                  <img src={a.logo_uri} alt="" className="w-9 h-9 rounded-lg object-cover" />
+                  <img src={a.logo_uri} alt="" className="w-9 h-9 rounded-xl object-cover" />
                 ) : (
-                  <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400">
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-gray-400">
                     <Plug size={16} />
                   </div>
                 )}

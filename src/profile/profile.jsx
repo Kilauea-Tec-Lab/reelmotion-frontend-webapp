@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { updateUserProfile } from "./functions";
+import Field from "../ui/field";
+import { BTN_GHOST, BTN_GLOW, CARD_GLASS, SPOTLIGHT, SURFACE, trackSpotlight } from "../ui/tokens";
 
 function Profile() {
   const { t } = useI18n();
@@ -45,7 +47,6 @@ function Profile() {
     email: "",
     profile_image: "",
   });
-  const [copySuccess, setCopySuccess] = useState(false);
   const fileInputRef = useRef(null);
 
   // Limpiar URL del objeto cuando el componente se desmonte
@@ -297,414 +298,144 @@ function Profile() {
     fileInputRef.current?.click();
   };
 
-  const copyRewardsLink = async () => {
-    const rewardsLink = `https://reelmotion.ai/login?code=${
-      user?.data?.email || ""
-    }`;
-
-    try {
-      await navigator.clipboard.writeText(rewardsLink);
-      setCopySuccess(true);
-      setTimeout(() => setCopySuccess(false), 2000); // Reset after 2 seconds
-    } catch (err) {
-      // Fallback for older browsers
-      const textArea = document.createElement("textarea");
-      textArea.value = rewardsLink;
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        document.execCommand("copy");
-        setCopySuccess(true);
-        setTimeout(() => setCopySuccess(false), 2000);
-      } catch (fallbackErr) {
-        console.error("Failed to copy link:", fallbackErr);
-      }
-      document.body.removeChild(textArea);
-    }
-  };
+  const joined = user?.data?.created_at
+    ? new Date(user.data.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
+    : t("profile.not-available");
+  const INFO = [
+    { icon: <Mail size={18} />, label: t("profile.email"), value: user?.data?.email || t("profile.not-provided") },
+    { icon: <User size={18} />, label: t("profile.username"), value: user?.data?.username ? `@${user.data.username}` : t("profile.not-provided") },
+    { icon: <Calendar size={18} />, label: t("profile.member-since"), value: joined },
+  ];
+  const STATS = [
+    { label: t("profile.total-projects"), value: user?.projects || 0 },
+    { label: t("profile.completed"), value: user?.projects_complete || 0 },
+  ];
 
   return (
-    <div className="flex-1 overflow-y-auto w-full bg-primarioDark p-4 md:p-6">
-      <div className="w-full mx-auto">
-        {/* Rewards Link Widget 
-        <div className="bg-darkBox border border-gray-600 rounded-lg p-4 mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#F2D543] rounded-lg">
-                <Gift className="w-5 h-5 text-primarioDark" />
+    <div className="flex-1 overflow-y-auto w-full custom-scrollbar">
+      <div className="max-w-3xl mx-auto px-4 md:px-8 py-6 md:py-10 space-y-6">
+        <h1 className="text-[28px] md:text-[34px] font-semibold tracking-tight text-white">{t("profile.title")}</h1>
+
+        {/* Tarjeta principal */}
+        <section className={`${CARD_GLASS} overflow-hidden`}>
+          <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-56 rounded-full bg-[#DC569D]/20 blur-[90px]" />
+          <div className="relative flex flex-col sm:flex-row items-center gap-5 sm:gap-6 p-6 sm:p-8">
+            <div className="relative shrink-0">
+              <div className="w-28 h-28 rounded-full p-[3px] bg-gradient-to-br from-[#DC569D] via-[#DC569D]/40 to-white/10 shadow-[0_10px_40px_-10px_rgba(220,86,157,0.6)]">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#141416] flex items-center justify-center">
+                  {previewImage || profileImage ? (
+                    <img src={previewImage || profileImage} alt="Profile" className="w-full h-full object-cover" />
+                  ) : (
+                    <User size={44} className="text-gray-500" />
+                  )}
+                </div>
               </div>
-              <div>
-                <h3 className="text-white montserrat-medium text-sm">
-                  Share Your Rewards Link
-                </h3>
-                <p className="text-gray-400 text-xs montserrat-regular">
-                  Invite friends and earn rewards
-                </p>
-              </div>
+              {isEditing && (
+                <button
+                  onClick={triggerFileInput}
+                  disabled={isUploading}
+                  aria-label={t("profile.upload-photo")}
+                  className="absolute bottom-0 right-0 w-9 h-9 rounded-full flex items-center justify-center bg-[#DC569D] text-white ring-4 ring-[#141416] hover:bg-[#e2659f] active:scale-95 transition-all disabled:opacity-50"
+                >
+                  <Camera size={16} />
+                </button>
+              )}
+              <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
             </div>
-            <button
-              onClick={copyRewardsLink}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
-                copySuccess
-                  ? "bg-green-600 text-white"
-                  : "bg-[#F2D543] hover:bg-[#f2f243] text-primarioDark"
-              }`}
-            >
-              <Copy className="w-4 h-4" />
-              <span className="text-sm montserrat-medium">
-                {copySuccess ? "Copied!" : "Copy Link"}
+
+            <div className="flex-1 min-w-0 text-center sm:text-left">
+              <h2 className="text-[24px] font-semibold tracking-tight text-white truncate">
+                {user?.data?.name || t("profile.user-name")}
+              </h2>
+              <p className="text-gray-400 text-[14px] truncate">{user?.data?.email}</p>
+              <span className="mt-3 inline-flex items-center h-7 px-3 rounded-full text-[12px] font-medium bg-[#DC569D]/15 text-[#f0a6cb] ring-1 ring-[#DC569D]/30">
+                {t("profile.role.content-creator")}
               </span>
-            </button>
-          </div>
-          <div className="mt-3 p-3 bg-darkBoxSub rounded-lg border border-gray-700">
-            <p className="text-gray-300 text-sm montserrat-regular break-all">
-              {`https://reelmotion.ai/login?code=${user?.data?.email || ""}`}
-            </p>
-          </div>
-        </div>*/}
+              {validationErrors.profile_image && <p className="text-red-400 text-xs mt-2">{validationErrors.profile_image}</p>}
+              {previewImage && !isUploading && <p className="text-[#f0a6cb] text-xs mt-2">{t("profile.new-image-selected")}</p>}
+            </div>
 
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6 md:mb-8">
-          <h1 className="text-white montserrat-medium text-2xl md:text-3xl tracking-wider">
-            {t("profile.title")}
-          </h1>
+            {!isEditing && (
+              <button onClick={handleEditToggle} className={`${BTN_GHOST} shrink-0`}>
+                <Edit3 size={16} />
+                {t("profile.edit")}
+              </button>
+            )}
+          </div>
+        </section>
 
-          {/* Edit/Save/Cancel Buttons */}
-          {!isEditing ? (
-            <button
-              onClick={handleEditToggle}
-              className="flex items-center gap-2 bg-darkBox hover:bg-darkBoxSub transition-colors px-4 py-2 rounded-lg text-white"
-            >
-              <Edit3 size={18} />
-              {t("profile.edit")}
-            </button>
-          ) : (
-            <div className="flex items-center gap-3">
+        {isEditing ? (
+          /* Formulario de edición */
+          <section className={`${CARD_GLASS} p-6 sm:p-8 space-y-4`}>
+            <Field label={t("profile.name")} value={editForm.name} onChange={(e) => handleInputChange("name", e.target.value)} error={validationErrors.name} />
+            <Field label={t("profile.email")} type="email" value={editForm.email} onChange={(e) => handleInputChange("email", e.target.value)} error={validationErrors.email} />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field
+                label={t("profile.password")}
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                value={editForm.password}
+                onChange={(e) => handleInputChange("password", e.target.value)}
+                trailing={<button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>}
+              />
+              <Field
+                label={t("profile.confirm-password")}
+                type={showConfirmPassword ? "text" : "password"}
+                autoComplete="new-password"
+                value={editForm.confirmPassword}
+                onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
+                trailing={<button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label="Toggle password" className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors">{showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>}
+              />
+            </div>
+            <p className="text-gray-500 text-[12px] ml-1 -mt-1">{t("profile.enter-new-password")}</p>
+            {passwordError && (
+              <div className="ui-fade px-4 py-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-[13px]">{passwordError}</div>
+            )}
+            <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2">
+              <button onClick={handleEditToggle} disabled={isUploading} className={`${BTN_GHOST} h-[52px] sm:flex-1`}>
+                <X size={16} />
+                {t("profile.cancel")}
+              </button>
               <button
                 onClick={handleSaveProfile}
                 disabled={isUploading || !isFormValid()}
-                className="flex items-center gap-2 bg-[#F2D543] hover:bg-[#f2f243] transition-colors px-4 py-2 rounded-lg text-primarioDark font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className={`${BTN_GLOW} sm:flex-[2] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed`}
               >
-                <Save size={18} />
+                <Save size={16} />
                 {isUploading ? t("profile.saving") : t("profile.save")}
               </button>
-              <button
-                onClick={handleEditToggle}
-                disabled={isUploading}
-                className="flex items-center gap-2 bg-primarioLogo transition-colors px-4 py-2 rounded-lg text-white disabled:opacity-50"
-              >
-                <X size={18} />
-                {t("profile.cancel")}
-              </button>
             </div>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
-          {/* Profile Image and Basic Info */}
-          <div className="lg:col-span-1">
-            <div className="bg-darkBox rounded-2xl p-6">
-              {/* Profile Image */}
-              <div className="relative mx-auto w-32 h-32 mb-6">
-                <div className="w-full h-full rounded-full overflow-hidden bg-darkBoxSub flex items-center justify-center">
-                  {previewImage || profileImage ? (
-                    <img
-                      src={previewImage || profileImage}
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <User size={48} className="text-gray-400" />
-                  )}
+          </section>
+        ) : (
+          <>
+            {/* Datos de la cuenta, estilo lista de Ajustes */}
+            <section className="rounded-[24px] border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl divide-y divide-white/[0.06] overflow-hidden">
+              {INFO.map(({ icon, label, value }) => (
+                <div key={label} className="flex items-center gap-4 px-5 py-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#DC569D]/10 text-[#DC569D] flex items-center justify-center shrink-0">
+                    {icon}
+                  </div>
+                  <span className="text-gray-400 text-[14px]">{label}</span>
+                  <span className="ml-auto text-white text-[15px] font-medium truncate text-right">{value}</span>
                 </div>
+              ))}
+            </section>
 
-                {/* Upload Button - Solo visible en modo edición */}
-                {isEditing && (
-                  <button
-                    onClick={triggerFileInput}
-                    disabled={isUploading}
-                    className="absolute bottom-0 right-0 bg-[#F2D543] hover:bg-[#f2f243] transition-colors p-2 rounded-full text-primarioDark disabled:opacity-50"
-                  >
-                    <Camera size={16} />
-                  </button>
-                )}
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="hidden"
-                />
-
-                {/* Image validation error */}
-                {validationErrors.profile_image && (
-                  <p className="text-red-400 montserrat-light text-xs mt-2 text-center">
-                    {validationErrors.profile_image}
-                  </p>
-                )}
+            {/* Estadísticas */}
+            <section>
+              <h3 className="text-[13px] uppercase tracking-[0.12em] text-gray-500 font-medium mb-3 ml-1">{t("profile.activity-stats")}</h3>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                {STATS.map(({ label, value }) => (
+                  <div key={label} onMouseMove={trackSpotlight} className={`group/card ${SURFACE} p-5 sm:p-6`}>
+                    <div aria-hidden className={SPOTLIGHT} />
+                    <div className="relative text-[36px] sm:text-[44px] leading-none font-semibold tracking-tight text-white tabular-nums">{value}</div>
+                    <div className="relative mt-2 text-[13px] text-gray-400">{label}</div>
+                  </div>
+                ))}
               </div>
-
-              {/* User Name and Role */}
-              <div className="text-center">
-                {isEditing ? (
-                  <>
-                    <input
-                      type="text"
-                      value={editForm.name}
-                      onChange={(e) =>
-                        handleInputChange("name", e.target.value)
-                      }
-                      className="bg-darkBoxSub rounded-lg px-3 py-2 text-white text-xl text-center montserrat-medium mb-2 w-full focus:outline-none focus:ring-2 focus:ring-[#F2D543]"
-                      placeholder={t("profile.enter-name")}
-                    />
-                    {validationErrors.name && (
-                      <p className="text-red-400 montserrat-light text-xs mt-1 text-center">
-                        {validationErrors.name}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <h2 className="text-white montserrat-medium text-xl mb-2">
-                    {user?.data?.name || t("profile.user-name")}
-                  </h2>
-                )}
-                <p className="text-gray-400 montserrat-light text-sm">
-                  {t("profile.role.content-creator")}
-                </p>
-                {isUploading && (
-                  <p className="text-[#F2D543] montserrat-light text-xs mt-2">
-                    {t("profile.saving-changes")}
-                  </p>
-                )}
-                {previewImage && !isUploading && (
-                  <p className="text-blue-400 montserrat-light text-xs mt-2">
-                    {t("profile.new-image-selected")}
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Detailed Information */}
-          <div className="lg:col-span-2">
-            <div className="bg-darkBox rounded-2xl p-6">
-              <h3 className="text-white montserrat-medium text-xl mb-6">
-                {t("profile.settings")}
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Email */}
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="bg-darkBoxSub p-2 rounded-lg">
-                    <Mail size={18} className="text-[#F2D543]" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      {t("profile.email")}
-                    </p>
-                    {isEditing ? (
-                      <>
-                        <input
-                          type="email"
-                          value={editForm.email}
-                          onChange={(e) =>
-                            handleInputChange("email", e.target.value)
-                          }
-                          className="bg-darkBoxSub rounded-lg px-3 py-2 text-white montserrat-regular w-full focus:outline-none focus:ring-2 focus:ring-[#F2D543]"
-                          placeholder={t("profile.enter-email")}
-                        />
-                        {validationErrors.email && (
-                          <p className="text-red-400 montserrat-light text-xs mt-1">
-                            {validationErrors.email}
-                          </p>
-                        )}
-                      </>
-                    ) : (
-                      <p className="text-white montserrat-regular">
-                        {user?.data?.email || t("profile.not-provided")}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Location */}
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="bg-darkBoxSub p-2 rounded-lg">
-                    <User size={18} className="text-[#F2D543]" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      {t("profile.username")}
-                    </p>
-                    <p className="text-white montserrat-regular">
-                      {user?.data?.username || t("profile.username")}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Member Since */}
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="bg-darkBoxSub p-2 rounded-lg">
-                    <Calendar size={18} className="text-[#F2D543]" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      {t("profile.member-since")}
-                    </p>
-                    <p className="text-white montserrat-regular">
-                      {user?.data?.created_at
-                        ? new Date(user.data.created_at).toLocaleDateString()
-                        : t("profile.not-available")}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Solana Wallet Address 
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="bg-darkBoxSub p-2 rounded-lg">
-                    <Wallet size={18} className="text-[#F2D543]" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      Solana Wallet Address
-                    </p>
-                    {isEditing ? (
-                      <input
-                        type="text"
-                        value={editForm.solana_wallet_address}
-                        onChange={(e) =>
-                          handleInputChange(
-                            "solana_wallet_address",
-                            e.target.value
-                          )
-                        }
-                        className="bg-darkBoxSub rounded-lg px-3 py-2 text-white montserrat-regular w-full focus:outline-none focus:ring-2 focus:ring-[#F2D543]"
-                        placeholder="Enter your Solana wallet address"
-                      />
-                    ) : (
-                      <p className="text-white montserrat-regular">
-                        {user?.data?.solana_wallet_address || "Not provided"}
-                      </p>
-                    )}
-                  </div>
-                </div>*/}
-
-                {/* Password Field - Only visible when editing */}
-                {isEditing && (
-                  <div className="flex items-center gap-3">
-                    <div className="bg-darkBoxSub p-2 rounded-lg">
-                      <Lock size={18} className="text-[#F2D543]" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-400 montserrat-light text-sm">
-                        {t("profile.password")}
-                      </p>
-                      <div className="relative">
-                        <input
-                          type={showPassword ? "text" : "password"}
-                          value={editForm.password}
-                          onChange={(e) =>
-                            handleInputChange("password", e.target.value)
-                          }
-                          className="bg-darkBoxSub rounded-lg px-3 py-2 pr-10 text-white montserrat-regular w-full focus:outline-none focus:ring-2 focus:ring-[#F2D543]"
-                          placeholder={t("profile.enter-new-password")}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
-                        >
-                          {showPassword ? (
-                            <EyeOff size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Confirm Password Field - Only visible when editing */}
-                {isEditing && (
-                  <div className="flex items-center gap-3">
-                    <div className="bg-darkBoxSub p-2 rounded-lg">
-                      <Lock size={18} className="text-[#F2D543]" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-400 montserrat-light text-sm">
-                        {t("profile.confirm-password")}
-                      </p>
-                      <div className="relative">
-                        <input
-                          type={showConfirmPassword ? "text" : "password"}
-                          value={editForm.confirmPassword}
-                          onChange={(e) =>
-                            handleInputChange("confirmPassword", e.target.value)
-                          }
-                          className="bg-darkBoxSub rounded-lg px-3 py-2 pr-10 text-white montserrat-regular w-full focus:outline-none focus:ring-2 focus:ring-[#F2D543]"
-                          placeholder={t("profile.confirm-new-password")}
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setShowConfirmPassword(!showConfirmPassword)
-                          }
-                          className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
-                        >
-                          {showConfirmPassword ? (
-                            <EyeOff size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Password Error Message */}
-              {passwordError && isEditing && (
-                <div className="mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg">
-                  <p className="text-red-400 montserrat-regular text-sm">
-                    {passwordError}
-                  </p>
-                </div>
-              )}
-
-              {/* Stats Section */}
-              <div className="mt-8 pt-6">
-                <h4 className="text-white montserrat-medium text-lg mb-4">
-                  {t("profile.activity-stats")}
-                </h4>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-darkBoxSub rounded-lg p-4 text-center">
-                    <p className="text-[#F2D543] montserrat-medium text-2xl">
-                      {user?.projects || 0}
-                    </p>
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      {t("profile.total-projects")}
-                    </p>
-                  </div>
-
-                  <div className="bg-darkBoxSub rounded-lg p-4 text-center">
-                    <p className="text-[#F2D543] montserrat-medium text-2xl">
-                      {user?.projects_complete || 0}
-                    </p>
-                    <p className="text-gray-400 montserrat-light text-sm">
-                      {t("profile.completed")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+            </section>
+          </>
+        )}
       </div>
     </div>
   );

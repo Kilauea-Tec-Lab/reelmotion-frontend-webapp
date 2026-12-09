@@ -78,9 +78,9 @@ function AddAssetModal({ projectId, kind, onClose, onCreated }) {
             <span className="truncate">{file ? file.name : t("studio.pick-image")}</span>
           </button>
           {preview && (
-            <div className="mt-2 relative rounded-lg overflow-hidden border border-gray-800 bg-[#0C0C0D]">
+            <div className="mt-2 relative rounded-xl overflow-hidden border border-white/[0.08] bg-black/30">
               <img src={preview} alt="" className="w-full max-h-48 object-contain" />
-              <button type="button" onClick={() => { setFile(null); fileRef.current.value = ""; }} className="absolute top-1 right-1 bg-black/70 rounded p-1 text-gray-300 hover:text-red-400">
+              <button type="button" onClick={() => { setFile(null); fileRef.current.value = ""; }} className="absolute top-1 right-1 bg-black/60 backdrop-blur-md rounded-full p-1.5 text-gray-300 hover:text-red-400">
                 <Trash2 className="h-3 w-3" />
               </button>
             </div>
@@ -110,7 +110,7 @@ function AddAssetModal({ projectId, kind, onClose, onCreated }) {
             <Mono>{t("studio.ref-photos")} · {refPhotos.length}/{MAX_REF_PHOTOS}</Mono>
             <div className="mt-1 flex flex-wrap gap-2">
               {refPhotos.map((u) => (
-                <div key={u} className="relative h-14 w-14 rounded-lg overflow-hidden border border-gray-800">
+                <div key={u} className="relative h-14 w-14 rounded-xl overflow-hidden border border-white/[0.08]">
                   <img src={u} alt="" className="w-full h-full object-cover" />
                   <button type="button" onClick={() => setRefPhotos((r) => r.filter((x) => x !== u))} className="absolute top-0.5 right-0.5 bg-black/70 rounded p-0.5 text-gray-300 hover:text-red-400"><X className="h-3 w-3" /></button>
                 </div>
@@ -118,7 +118,7 @@ function AddAssetModal({ projectId, kind, onClose, onCreated }) {
               {refPhotos.length < MAX_REF_PHOTOS && (
                 <>
                   <input ref={refsRef} type="file" accept="image/*" multiple hidden onChange={addRefPhotos} />
-                  <button type="button" onClick={() => refsRef.current?.click()} disabled={uploadingRefs} className="h-14 w-14 rounded-lg border border-dashed border-gray-700 hover:border-[#DC569D]/70 flex items-center justify-center text-gray-500 hover:text-white">
+                  <button type="button" onClick={() => refsRef.current?.click()} disabled={uploadingRefs} className="h-14 w-14 rounded-xl border border-dashed border-white/15 hover:border-[#DC569D]/70 flex items-center justify-center text-gray-500 hover:text-white">
                     {uploadingRefs ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
                   </button>
                 </>
@@ -144,7 +144,7 @@ function AssetTile({ a, onDelete, onRegenerate, onPreview, actions }) {
   const { t } = useI18n();
   const canRegen = a.prompt && a.kind !== "video" && a.status !== "generating";
   return (
-    <div className="group relative aspect-square rounded-lg overflow-hidden bg-[#0C0C0D] border border-gray-800 hover:border-[#DC569D]/60 transition-colors">
+    <div className="group relative aspect-square rounded-2xl overflow-hidden bg-black/30 border border-white/[0.08] hover:border-[#DC569D]/60 hover:scale-[1.03] transition-all">
       {a.kind === "video" ? (
         <button type="button" onClick={() => onPreview(a)} className="w-full h-full"><video src={a.video_url} preload="metadata" muted className="w-full h-full object-cover" /></button>
       ) : a.image_url ? (
@@ -162,11 +162,11 @@ function AssetTile({ a, onDelete, onRegenerate, onPreview, actions }) {
       <div className="absolute top-1 right-1 flex gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
         {actions}
         {canRegen && (
-          <button onClick={() => onRegenerate(a)} className="bg-black/70 rounded p-1 text-gray-300 hover:text-[#F2D543]" title={t("studio.regenerate")}>
+          <button onClick={() => onRegenerate(a)} className="bg-black/60 backdrop-blur-md rounded-full p-1.5 text-gray-300 hover:text-[#F2D543]" title={t("studio.regenerate")}>
             <RefreshCw className="h-3 w-3" />
           </button>
         )}
-        <button onClick={() => onDelete(a)} className="bg-black/70 rounded p-1 text-gray-300 hover:text-red-400" title={t("studio.delete")}>
+        <button onClick={() => onDelete(a)} className="bg-black/60 backdrop-blur-md rounded-full p-1.5 text-gray-300 hover:text-red-400" title={t("studio.delete")}>
           <Trash2 className="h-3 w-3" />
         </button>
       </div>
@@ -181,20 +181,20 @@ function AssetGroup({ group, icon, assets, onAdd, addBusy, renderTile }) {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           {icon}
-          <Mono className="text-gray-400">{t(`studio.${group}s`)}</Mono>
-          <Mono>{assets.length}</Mono>
+          <span className="text-[13px] font-semibold text-gray-200">{t(`studio.${group}s`)}</span>
+          {assets.length > 0 && <span className="h-5 min-w-5 px-1.5 rounded-full bg-white/[0.08] text-[11px] text-gray-400 flex items-center justify-center">{assets.length}</span>}
         </div>
         {onAdd && (
-          <button onClick={onAdd} disabled={addBusy} className="p-1 rounded text-gray-500 hover:text-white hover:bg-[#2a2a2a]" title={t(`studio.add-${group}`)}>
+          <button onClick={onAdd} disabled={addBusy} className="w-7 h-7 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors" title={t(`studio.add-${group}`)}>
             {addBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           </button>
         )}
       </div>
       {assets.length === 0 ? (
         onAdd && (
-          <button onClick={onAdd} disabled={addBusy} className="w-full rounded-lg border border-dashed border-gray-800 hover:border-[#DC569D]/60 py-4 flex flex-col items-center gap-1 text-gray-600 hover:text-gray-300 transition-colors">
+          <button onClick={onAdd} disabled={addBusy} className="w-full rounded-2xl border border-dashed border-white/10 bg-white/[0.015] hover:border-[#DC569D]/50 hover:bg-[#DC569D]/[0.04] py-5 flex flex-col items-center gap-1.5 text-gray-500 hover:text-gray-200 transition-colors">
             <ImagePlus className="h-5 w-5" />
-            <span className="text-xs">{t(`studio.empty-${group}s`)}</span>
+            <span className="text-[13px]">{t(`studio.empty-${group}s`)}</span>
           </button>
         )
       ) : (
@@ -244,25 +244,25 @@ export default function AssetPanel({ project, onChange, onImportVideo, onEditVid
   const tile = (a, actions) => <AssetTile key={a.id} a={a} onDelete={setToDelete} onRegenerate={regenerate} onPreview={setPreview} actions={actions} />;
   const videoTile = (a) => tile(a, (
     <>
-      <button onClick={() => guard(() => onImportVideo(a))} className="bg-black/70 rounded p-1 text-gray-300 hover:text-white" title={t("studio.add-to-timeline")}><Clapperboard className="h-3 w-3" /></button>
-      <button onClick={() => onEditVideo(a)} className="bg-black/70 rounded p-1 text-gray-300 hover:text-[#DC569D]" title={t("studio.edit-video")}><Film className="h-3 w-3" /></button>
+      <button onClick={() => guard(() => onImportVideo(a))} className="bg-black/60 backdrop-blur-md rounded-full p-1.5 text-gray-300 hover:text-white" title={t("studio.add-to-timeline")}><Clapperboard className="h-3 w-3" /></button>
+      <button onClick={() => onEditVideo(a)} className="bg-black/60 backdrop-blur-md rounded-full p-1.5 text-gray-300 hover:text-[#DC569D]" title={t("studio.edit-video")}><Film className="h-3 w-3" /></button>
     </>
   ));
 
   return (
-    <aside data-tour="studio.assets" className="w-72 h-full shrink-0 bg-[#171717] border-r border-gray-800 flex flex-col min-h-0">
-      <div className="px-4 h-12 flex items-center justify-between border-b border-gray-800 shrink-0">
-        <Mono className="text-gray-300 truncate">{project.name}</Mono>
+    <aside data-tour="studio.assets" className="w-72 h-full shrink-0 bg-[#0E0E10]/95 backdrop-blur-2xl border-r border-white/[0.06] flex flex-col min-h-0">
+      <div className="px-5 h-14 flex items-center justify-between border-b border-white/[0.06] shrink-0">
+        <span className="text-[14px] font-semibold text-white">{t("studio.assets-title")}</span>
         {onClose && <button onClick={onClose} className="lg:hidden p-1 text-gray-400 hover:text-white"><X className="h-4 w-4" /></button>}
       </div>
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 space-y-7">
         {error && <p className="text-[11px] text-red-400">{error}</p>}
         <AssetGroup group="character" icon={<User className="h-3.5 w-3.5 text-[#DC569D]" />} assets={ofKind("character")} onAdd={() => setAdding("character")} renderTile={(a) => tile(a)} />
         <AssetGroup group="reference" icon={<ImageIcon className="h-3.5 w-3.5 text-[#DC569D]" />} assets={ofKind("reference", "location")} onAdd={() => setAdding("reference")} renderTile={(a) => tile(a)} />
         <div>
           <input ref={videoRef} type="file" accept="video/*,.mov,.mp4,.webm,.m4v" hidden onChange={uploadVideo} />
           <AssetGroup group="video" icon={<Film className="h-3.5 w-3.5 text-[#DC569D]" />} assets={ofKind("video")} onAdd={() => videoRef.current?.click()} addBusy={uploadingVideo} renderTile={videoTile} />
-          <p className="mt-1.5 text-[11px] text-gray-600">{t("studio.upload-video-hint", { max: MAX_VIDEO_SECONDS })}</p>
+          <p className="mt-2 text-[12px] text-gray-500">{t("studio.upload-video-hint", { max: MAX_VIDEO_SECONDS })}</p>
         </div>
         {ofKind("frame").length > 0 && (
           <AssetGroup group="keyframe" icon={<Sparkles className="h-3.5 w-3.5 text-[#DC569D]" />} assets={ofKind("frame")} renderTile={(a) => tile(a)} />

@@ -1,3 +1,4 @@
+import { fieldClass, BTN_GLOW } from "../ui/tokens";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useI18n } from "../i18n/i18n-context";
@@ -42,8 +43,7 @@ const STEPS = [
 
 export const TOTAL_STEPS = STEPS.length + 1; // + paso de cuenta
 
-const INPUT_CLASS =
-  "w-full bg-black/30 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-[#DC569D] transition-colors";
+const INPUT_CLASS = fieldClass(false);
 
 // Igual que la regla `regex` de OnboardingController.
 const PHONE_RE = /^\+?[0-9\s\-().]{7,20}$/;
@@ -65,10 +65,10 @@ function Chip({ selected, onClick, children }) {
     <button
       type="button"
       onClick={onClick}
-      className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${
+      className={`px-3.5 py-2 rounded-lg text-sm border transition-all ${
         selected
-          ? "bg-[#DC569D] border-[#DC569D] text-white"
-          : "bg-black/40 border-gray-700 text-gray-300 hover:border-gray-500"
+          ? "bg-[#DC569D]/15 border-[#DC569D]/70 text-white shadow-[0_0_16px_rgba(220,86,157,0.2)]"
+          : "bg-[#18181A] border-white/[0.08] text-gray-400 hover:border-white/20 hover:text-gray-200"
       }`}
     >
       {children}
@@ -160,7 +160,7 @@ function ApplicationSteps({ answers, setAnswers, onBack, onSubmit, isSubmitting,
           type="button"
           onClick={() => (isFirstStep ? onBack() : setStep((s) => s - 1))}
           disabled={isSubmitting}
-          className="text-gray-400 hover:text-white px-4 py-3 rounded-xl font-medium transition-colors flex items-center gap-2"
+          className="text-gray-400 hover:text-white px-4 py-3 rounded-lg text-sm transition-colors flex items-center gap-2"
         >
           <ArrowLeft size={18} />
           {t("onboarding.back")}
@@ -169,7 +169,7 @@ function ApplicationSteps({ answers, setAnswers, onBack, onSubmit, isSubmitting,
           type="button"
           onClick={handleNext}
           disabled={!isStepFilled || isSubmitting}
-          className="flex-1 bg-[#DC569D] text-white py-3.5 rounded-xl font-bold hover:bg-[#c9458b] transition-all shadow-lg shadow-[#DC569D]/10 disabled:opacity-40 disabled:cursor-not-allowed flex justify-center items-center"
+          className={`flex-1 ${BTN_GLOW} disabled:opacity-40 disabled:cursor-not-allowed flex justify-center items-center`}
         >
           {isSubmitting ? (
             <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -188,7 +188,7 @@ export function StepProgress({ current, t }) {
   return (
     <div className="flex items-center gap-2">
       {Array.from({ length: TOTAL_STEPS }, (_, i) => (
-        <div key={i} className={`h-1.5 flex-1 rounded-full ${i < current ? "bg-[#DC569D]" : "bg-gray-700"}`} />
+        <div key={i} className={`h-1 flex-1 rounded-full ${i < current ? "bg-[#DC569D] shadow-[0_0_8px_rgba(220,86,157,0.6)]" : "bg-white/10"}`} />
       ))}
       <span className="text-gray-500 text-xs ml-2 whitespace-nowrap">
         {t("onboarding.step")} {current} {t("onboarding.of")} {TOTAL_STEPS}

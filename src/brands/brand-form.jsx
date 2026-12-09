@@ -362,7 +362,7 @@ export default function BrandForm({ brand, onClose, onSaved }) {
           </div>
         </div>
 
-        <div className="sticky bottom-0 -mx-6 -mb-6 flex items-center justify-end gap-3 border-t border-white/5 bg-[#1a1a1a]/95 px-6 py-4 backdrop-blur">
+        <div className="flex items-center justify-end gap-2 border-t border-white/[0.08] pt-6">
           {error && <p className="mr-auto text-sm text-red-400">{error}</p>}
           <button type="button" onClick={onClose} disabled={busy} className={BTN_SECONDARY}>{ui.cancel}</button>
           <button data-tour="brand.save" type="submit" disabled={busy || uploading || !form.name.trim()} className={BTN_PRIMARY}>

@@ -71,7 +71,8 @@ export async function getChatDetails(chatId) {
     );
 
     if (!response.ok) {
-      throw new Error("Failed to fetch chat details");
+      // Response con status: el ErrorBoundary distingue 401 / 404 / 500.
+      throw new Response("Failed to fetch chat details", { status: response.status });
     }
 
     return response.json();

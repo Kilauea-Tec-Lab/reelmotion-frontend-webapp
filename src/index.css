@@ -42,6 +42,33 @@
   animation: text-shimmer 2.4s linear infinite;
 }
 
+/* Auth modal (auth/tokens.js): entrada con resorte, fade entre pestañas, orbes de fondo */
+@keyframes ui-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.1); }
+}
+.ui-pop { animation: ui-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ui-fade { animation: ui-fade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ui-float { animation: ui-float 14s ease-in-out infinite; }
+/* Barras de audio en la Biblioteca: se mueven solo en hover */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar { transform-origin: bottom; animation: eq 1s ease-in-out infinite; animation-play-state: paused; }
+.group:hover .eq-bar { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-pop, .ui-fade, .ui-float, .eq-bar { animation: none; }
+}
+
 /* Variables CSS para colores personalizados */
 :root {
   --color-primario-dark: #0C0C0D;
