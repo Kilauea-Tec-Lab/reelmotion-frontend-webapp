@@ -33,6 +33,7 @@ import Field from "../../ui/field";
 import { BTN_GLOW, BTN_GHOST } from "../../ui/tokens";
 import TokenPill from "../../shell/token-pill";
 import Notifications from "../../shell/notifications";
+import { useTour } from "../../tour/use-tour";
 
 // Menú principal: solo lo esencial. Todo lo demás vive en el menú de usuario.
 const NAV = [
@@ -77,6 +78,7 @@ function ChatSidebar({ chats, searchQuery, onSearchChange, user, isOpen = false,
 
   const { chatId } = useParams();
   const navigate = useNavigate();
+  const guide = useTour();
   const revalidator = useRevalidator();
   const { t, locale, setLocale } = useI18n();
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -240,7 +242,11 @@ function ChatSidebar({ chats, searchQuery, onSearchChange, user, isOpen = false,
         </Link>
 
         {NAV.map((item) => { const { to, key, tour, external } = item; return (
-          <Link key={to} to={to} onClick={onClose} data-tour={tour} title={t(key)} className={navClass(to)}>
+          <Link key={to} to={to} onClick={(e) => {
+            onClose?.();
+            // Si una guia del chat apunta al Editor, el editor sigue con su propia guia.
+            if (external && guide.target() === tour) { e.preventDefault(); navigate(`${to}?tour=basics`); }
+          }} data-tour={tour} title={t(key)} className={navClass(to)}>
             {isActive(to) && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[#DC569D] shadow-[0_0_10px_rgba(220,86,157,0.8)]" />}
             <item.icon size={18} className={isActive(to) ? "text-[#DC569D]" : ""} />
             <span className={`flex-1 ${lbl}`}>{t(key)}</span>

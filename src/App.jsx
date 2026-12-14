@@ -70,9 +70,10 @@ function EditorRedirect() {
       editorUrl.pathname = `/${token}`;
     }
     // Archivos a precargar en el timeline ("Ir al editor" con archivos desde el chat).
-    new URLSearchParams(window.location.search)
-      .getAll("media")
-      .forEach((m) => editorUrl.searchParams.append("media", m));
+    const params = new URLSearchParams(window.location.search);
+    params.getAll("media").forEach((m) => editorUrl.searchParams.append("media", m));
+    // Viene de una guia del chat: el editor abre su propia guia al cargar.
+    if (params.get("tour")) editorUrl.searchParams.set("tour", params.get("tour"));
 
     // Small delay to ensure logs are visible
     setTimeout(() => {

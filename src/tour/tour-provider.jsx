@@ -82,6 +82,7 @@ export function TourProvider({ children, onNeedSidebar }) {
     startTour: (id) => run(TOURS[id], id),
     highlight: (id) => run(highlightSteps(id)),
     has: (kind, id) => Boolean(kind === "tour" ? TOURS[id] : highlightSteps(id)),
+    target: () => step?.target ?? null,
     // Respuesta nueva del agente: arranca sola la guia que pidio (el tour gana al highlight).
     auto: (actions) => {
       const pick = (kind) => (actions || []).find((a) => typeof a === "string" && a.startsWith(kind + ":"))?.slice(kind.length + 1);
@@ -97,6 +98,7 @@ export function TourProvider({ children, onNeedSidebar }) {
     startTour: (id) => value.current.startTour(id),
     highlight: (id) => value.current.highlight(id),
     has: (kind, id) => value.current.has(kind, id),
+    target: () => value.current.target(),
     auto: (actions) => value.current.auto(actions),
   }));
 

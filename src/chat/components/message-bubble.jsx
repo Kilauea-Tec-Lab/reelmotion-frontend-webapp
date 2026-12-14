@@ -32,6 +32,13 @@ export function AssistantAvatar() {
 }
 const MAX_EDITOR_MEDIA = 5;
 
+// El bot a veces manda **negritas** de markdown: se pintan como negrita en vez de asteriscos.
+// Odd indexes of the split are the captured bold parts.
+const withBold = (text) =>
+  typeof text === "string"
+    ? text.split(/\*\*([^*\n]+)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-white">{part}</strong> : part))
+    : text;
+
 // "tour:crear_marca" -> "crear_marca" (solo si el frontend conoce ese id).
 function guideId(actions, kind, tour) {
   const hit = actions.find((a) => typeof a === "string" && a.startsWith(kind + ":"));
@@ -275,7 +282,7 @@ const MessageBubble = memo(function MessageBubble({
                 : "pt-0.5 text-gray-100 text-[15px] leading-relaxed"
             }
           >
-            <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+            <p className="whitespace-pre-wrap break-words">{isUser ? msg.content : withBold(msg.content)}</p>
             <MessageActions
               msg={msg}
               isLast={isLast}
