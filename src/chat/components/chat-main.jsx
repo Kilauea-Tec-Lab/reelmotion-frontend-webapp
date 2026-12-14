@@ -30,6 +30,8 @@ import {
   HelpCircle,
   MessageCircle,
   PanelRightOpen,
+  Clapperboard,
+  Wand2,
 } from "lucide-react";
 import { SUPPORT_WHATSAPP_URL } from "../../utils/support";
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
@@ -69,11 +71,15 @@ function TypingIndicator({ generation }) {
   );
 }
 
-// Atajos del inicio: mandan el mensaje directo, sin submenús.
+// "¿Qué quieres hacer?": cada tarjeta manda su mensaje (traducido, para que ReelBot
+// conteste en el idioma del usuario). "Soy nuevo" arranca el recorrido sin gastar nada.
 const HOME_CHIPS = [
-  { key: "shell.chip-image", tour: "chat.quick_create_image", icon: Image, tone: "bg-emerald-500/15 text-emerald-300", prompt: "I want to create an image" },
-  { key: "shell.chip-video", tour: "chat.quick_create_video", icon: Video, tone: "bg-[#DC569D]/15 text-[#F08BC0]", prompt: "I want to create a video" },
-  { key: "shell.chip-edit", tour: "chat.quick_edit", icon: Pencil, tone: "bg-sky-500/15 text-sky-300", prompt: "I want to edit an image" },
+  { key: "shell.chip-image", tour: "chat.quick_create_image", icon: Image, tone: "bg-emerald-500/15 text-emerald-300" },
+  { key: "shell.chip-video", tour: "chat.quick_create_video", icon: Video, tone: "bg-[#DC569D]/15 text-[#F08BC0]" },
+  { key: "shell.chip-edit", tour: "chat.quick_edit", icon: Pencil, tone: "bg-sky-500/15 text-sky-300" },
+  { key: "shell.chip-project", tour: "chat.quick_project", icon: Clapperboard, tone: "bg-amber-500/15 text-amber-300" },
+  { key: "shell.chip-prompt", tour: "chat.quick_prompt", icon: Wand2, tone: "bg-violet-500/15 text-violet-300" },
+  { key: "shell.chip-new", tour: "chat.quick_new", icon: HelpCircle, tone: "bg-white/10 text-gray-200", startsTour: "recorrido" },
 ];
 
 function ChatMain({
@@ -1498,10 +1504,11 @@ function ChatMain({
           <div className="flex-1 min-h-0 overflow-y-auto px-4 py-6 md:px-6 md:py-8">
             <div className="max-w-3xl mx-auto space-y-6">
               {messages.length > 0 ? (
-                messages.map((msg) => (
+                messages.map((msg, i) => (
   <MessageBubble
     key={msg.id}
     msg={msg}
+    isLast={i === messages.length - 1}
     pendingGenerations={pendingGenerations}
     isSending={isSending}
     onOpenAttachment={handleOpenAttachment}
@@ -1557,10 +1564,11 @@ function ChatMain({
             <>
               <div className="flex-1 min-h-0 overflow-y-auto px-4 py-6 md:px-6 md:py-8">
                 <div className="max-w-3xl mx-auto space-y-6">
-                  {messages.map((msg) => (
+                  {messages.map((msg, i) => (
   <MessageBubble
     key={msg.id}
     msg={msg}
+    isLast={i === messages.length - 1}
     pendingGenerations={pendingGenerations}
     isSending={isSending}
     onOpenAttachment={handleOpenAttachment}
@@ -1596,32 +1604,33 @@ function ChatMain({
 
                 {composer("lg")}
 
-                <div className="mt-4 grid grid-cols-3 gap-2 md:gap-3">
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
                   {HOME_CHIPS.map((chip) => (
                     <button
                       key={chip.key}
                       data-tour={chip.tour}
-                      onClick={() => handleQuickAction(chip.prompt)}
+                      onClick={() =>
+                        chip.startsTour
+                          ? tour.startTour(chip.startsTour) || handleQuickAction(t("chat.quick.how-to-use-message"))
+                          : handleQuickAction(t(`${chip.key}-msg`))
+                      }
                       disabled={isSending}
-                      className="group flex flex-col items-start gap-3 p-3 md:p-4 rounded-[20px] border border-white/[0.08] bg-white/[0.03] text-left hover:bg-white/[0.06] hover:border-white/[0.16] hover:-translate-y-0.5 active:scale-[0.98] transition-all disabled:opacity-50"
+                      className="group flex flex-col items-start gap-2.5 p-3 md:p-4 rounded-[20px] border border-white/[0.08] bg-white/[0.03] text-left hover:bg-white/[0.06] hover:border-white/[0.16] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC569D] transition-all disabled:opacity-50"
                     >
                       <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${chip.tone}`}>
                         <chip.icon size={18} />
                       </span>
-                      <span className="text-[13px] md:text-[14px] font-medium text-gray-100 group-hover:text-white">
-                        {t(chip.key)}
+                      <span className="flex flex-col gap-0.5">
+                        <span className="text-[13px] md:text-[14px] font-medium text-gray-100 group-hover:text-white">
+                          {t(chip.key)}
+                        </span>
+                        <span className="text-[11.5px] md:text-[12px] leading-snug text-gray-500 group-hover:text-gray-400">
+                          {t(`${chip.key}-desc`)}
+                        </span>
                       </span>
                     </button>
                   ))}
                 </div>
-
-                <button
-                  onClick={() => tour.startTour("recorrido") || handleQuickAction(t("chat.quick.how-to-use-message"))}
-                  className="mx-auto mt-6 flex items-center gap-1.5 text-[13px] text-gray-500 hover:text-white transition-colors"
-                >
-                  <HelpCircle size={14} />
-                  {t("shell.how-to")}
-                </button>
               </div>
             </div>
           )}

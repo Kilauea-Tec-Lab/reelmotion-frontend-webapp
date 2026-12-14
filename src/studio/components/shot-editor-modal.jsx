@@ -317,7 +317,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
         {caps && (
           <div>
             <Mono>{kind === "edit" ? t("studio.edit-prompt") : t("studio.prompt")}</Mono>
-            <textarea autoFocus rows={kind === "edit" ? 3 : 4} value={form.prompt} onChange={(e) => set("prompt", e.target.value)} placeholder={t(kind === "edit" ? `studio.edit-${form.edit_mode}-placeholder` : "studio.prompt-hint")} className={`${INPUT} mt-1 resize-none`} />
+            <textarea data-tour="shot.prompt" autoFocus rows={kind === "edit" ? 3 : 4} value={form.prompt} onChange={(e) => set("prompt", e.target.value)} placeholder={t(kind === "edit" ? `studio.edit-${form.edit_mode}-placeholder` : "studio.prompt-hint")} className={`${INPUT} mt-1 resize-none`} />
             {project.style && <Mono className="block mt-1 normal-case tracking-normal text-gray-600">{t("studio.style-auto")}</Mono>}
           </div>
         )}
@@ -327,7 +327,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
             {!isFirst && (
               <div>
                 <Mono>{t("studio.chain")}</Mono>
-                <div className="mt-1 grid grid-cols-3 gap-1 bg-black/30 p-1 rounded-full border border-white/[0.08]">
+                <div data-tour="shot.chain" className="mt-1 grid grid-cols-3 gap-1 bg-black/30 p-1 rounded-full border border-white/[0.08]">
                   {CHAIN_MODES.map((m) => (
                     <button type="button" key={m} disabled={m === "extend" && !cap?.extend} onClick={() => set("chain_mode", m)} title={t(`studio.chain-${m}-hint`)} className={`px-2 py-1.5 rounded-full text-xs transition-colors ${chain === m ? "bg-[#DC569D] text-white" : "text-gray-400 hover:text-white hover:bg-white/[0.08]"} disabled:opacity-30 disabled:hover:bg-transparent`}>
                       {t(`studio.chain-${m}`)}
@@ -342,7 +342,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Mono>{t("studio.model")}</Mono>
-                <select value={form.model} onChange={(e) => changeModel(e.target.value)} className={`${INPUT} mt-1`}>
+                <select data-tour="shot.model" value={form.model} onChange={(e) => changeModel(e.target.value)} className={`${INPUT} mt-1`}>
                   {models.map((m) => (
                     <option key={m.id} value={m.id} disabled={!fitsAspect(m)}>{m.label}{fitsAspect(m) ? "" : ` — ${t("studio.aspect-unsupported", { aspect: project.aspect_ratio })}`}</option>
                   ))}
@@ -441,7 +441,7 @@ export default function ShotEditorModal({ project, shot, prevShot, seed, initial
         {error && <p className="text-sm text-red-400">{error}</p>}
         <div className="flex gap-3 justify-end pt-2">
           <button type="button" onClick={onClose} disabled={busy} className={BTN_SECONDARY}>{t("studio.cancel")}</button>
-          <button type="submit" disabled={!canSave} className={BTN_PRIMARY}>
+          <button data-tour="shot.save" type="submit" disabled={!canSave} className={BTN_PRIMARY}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             {t("studio.save")}
           </button>

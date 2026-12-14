@@ -180,6 +180,7 @@ export default function ProjectWorkspace() {
           </button>
           {chatData && !chatOpen && (
             <button
+              data-tour="studio.chat"
               onClick={() => setChatOpen(true)}
               className={`${CHIP} hidden md:inline-flex cursor-pointer !bg-[#DC569D]/15 !border-[#DC569D]/30 !text-[#F08BC0] hover:!bg-[#DC569D]/25`}
             >

@@ -91,6 +91,7 @@ export default function ShotCard({ shot, isFirst, isLast, onGenerate, onContinue
             </>
           ) : (
             <button
+              data-tour="shot.generate"
               onClick={() => onGenerate(shot)}
               disabled={busy}
               className={MAIN}

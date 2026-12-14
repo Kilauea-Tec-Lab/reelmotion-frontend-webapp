@@ -2386,7 +2386,7 @@ function AiLabModal({ isOpen, onClose }) {
                   </div>
 
                   {/* Voice List */}
-                  <div className="flex-1 overflow-y-auto px-3 pb-3 custom-scrollbar">
+                  <div data-tour="ailab.voice_list" className="flex-1 overflow-y-auto px-3 pb-3 custom-scrollbar">
                     {isLoadingVoices ? (
                       <div className="flex items-center justify-center py-10">
                         <Loader2
@@ -2492,7 +2492,7 @@ function AiLabModal({ isOpen, onClose }) {
                     </div>
 
                     {/* Sliders in a row */}
-                    <div className="grid grid-cols-3 gap-3">
+                    <div data-tour="ailab.voice_settings" className="grid grid-cols-3 gap-3">
                       <div>
                         <label className="block text-[10px] text-gray-500 mb-1">
                           {t("ailab.stability")}{" "}
@@ -2557,7 +2557,7 @@ function AiLabModal({ isOpen, onClose }) {
                   </div>
 
                   {/* Text Input */}
-                  <div className="flex-1 flex flex-col mb-3">
+                  <div data-tour="ailab.voice_text" className="flex-1 flex flex-col mb-3">
                     <textarea
                       placeholder={t("ailab.enter-tts-text")}
                       value={textToSpeak}
@@ -2580,6 +2580,7 @@ function AiLabModal({ isOpen, onClose }) {
 
                   {/* Generate Button */}
                   <button
+                    data-tour="ailab.voice_generate"
                     onClick={handleGenerateVoice}
                     disabled={
                       isGeneratingVoice ||
@@ -2915,6 +2916,7 @@ function AiLabModal({ isOpen, onClose }) {
             <div data-tour="ailab.tabs" className="flex flex-col gap-1.5 md:gap-2 pb-1">
               <button
                 type="button"
+                data-tour="ailab.tab_image"
                 onClick={() => handleTabChange("image")}
                 className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-colors ${
                   activeTab === "image"
@@ -2927,6 +2929,7 @@ function AiLabModal({ isOpen, onClose }) {
               </button>
               <button
                 type="button"
+                data-tour="ailab.tab_video"
                 onClick={() => handleTabChange("video")}
                 className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-colors ${
                   activeTab === "video"
@@ -2939,6 +2942,7 @@ function AiLabModal({ isOpen, onClose }) {
               </button>
               <button
                 type="button"
+                data-tour="ailab.tab_voice"
                 onClick={() => handleTabChange("voice")}
                 className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-colors ${
                   activeTab === "voice"
@@ -3141,7 +3145,7 @@ function AiLabModal({ isOpen, onClose }) {
 
               {/* Video Duration Selector */}
               {activeTab === "video" && (
-                <div className="relative">
+                <div data-tour="ailab.duration" className="relative">
                   {selectedVideoModel === "runway-aleph" ? (
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm bg-[#2a2a2a] text-gray-300 border border-gray-700/50 cursor-not-allowed opacity-80">
                       <span className="text-[10px] uppercase font-bold text-gray-500">
@@ -3192,7 +3196,7 @@ function AiLabModal({ isOpen, onClose }) {
 
               {/* Video Quality Selector (Seedance + Kling — pricing depends on it) */}
               {activeTab === "video" && videoQualityOptions && (
-                <div className="relative">
+                <div data-tour="ailab.resolution" className="relative">
                   <button
                     type="button"
                     onClick={() => setShowResolutionMenu(!showResolutionMenu)}

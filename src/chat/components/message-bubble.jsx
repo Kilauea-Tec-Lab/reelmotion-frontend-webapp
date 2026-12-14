@@ -85,6 +85,7 @@ function EditorButton({ attachments }) {
  */
 const MessageActions = memo(function MessageActions({
   msg,
+  isLast,
   isSending,
   onOpenTokenModal,
   onQuickAction,
@@ -101,11 +102,30 @@ const MessageActions = memo(function MessageActions({
   const hasSupport = msg.actions.includes("support");
   const tourId = guideId(msg.actions, "tour", tour);
   const highlightId = guideId(msg.actions, "highlight", tour);
+  // Respuestas rapidas ("reply:Video"): solo en el ultimo mensaje, las viejas ya no aplican.
+  const replies = isLast
+    ? msg.actions.filter((a) => typeof a === "string" && a.startsWith("reply:")).map((a) => a.slice(6))
+    : [];
 
-  if (!hasEditor && !hasTokensSale && !hasHowToUse && !hasSupport && !tourId && !highlightId) return null;
+  if (!hasEditor && !hasTokensSale && !hasHowToUse && !hasSupport && !tourId && !highlightId && !replies.length) return null;
 
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
+    <div className="mt-3 flex flex-col gap-2">
+    {replies.length > 0 && (
+      <div role="group" aria-label={t("chat.quick-replies")} className="flex flex-wrap gap-2">
+        {replies.map((label) => (
+          <button
+            key={label}
+            onClick={() => onQuickAction(label)}
+            disabled={isSending}
+            className="h-9 px-4 rounded-full border border-[#DC569D]/40 bg-[#DC569D]/10 text-[13px] font-medium text-[#F6B8D8] transition-all hover:bg-[#DC569D]/25 hover:text-white active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    )}
+    <div className="flex flex-wrap gap-2 empty:hidden">
       {tourId && (
         <button onClick={() => tour.startTour(tourId)} className={BTN_PINK}>
           <Route size={14} />
@@ -150,6 +170,7 @@ const MessageActions = memo(function MessageActions({
         </a>
       )}
     </div>
+    </div>
   );
 });
 
@@ -166,6 +187,7 @@ const MessageActions = memo(function MessageActions({
  */
 const MessageBubble = memo(function MessageBubble({
   msg,
+  isLast = false,
   pendingGenerations,
   isSending,
   onOpenAttachment,
@@ -256,6 +278,7 @@ const MessageBubble = memo(function MessageBubble({
             <p className="whitespace-pre-wrap break-words">{msg.content}</p>
             <MessageActions
               msg={msg}
+              isLast={isLast}
               isSending={isSending}
               onOpenTokenModal={onOpenTokenModal}
               onQuickAction={onQuickAction}

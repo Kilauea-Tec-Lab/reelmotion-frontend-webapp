@@ -42,18 +42,36 @@ export function TourProvider({ children, onNeedSidebar }) {
   const elRef = useRef(null);
   const popRef = useRef(null);
   const navigatedFor = useRef(null);
+  // Tour en curso y donde se quedo el ultimo que se cerro a medias (para retomarlo).
+  const tourIdRef = useRef(null);
+  const indexRef = useRef(0);
+  const resumeRef = useRef(null);
+  indexRef.current = index;
 
   const step = steps?.[index];
   const close = useCallback(() => {
+    if (tourIdRef.current && indexRef.current > 0) {
+      resumeRef.current = { id: tourIdRef.current, index: indexRef.current };
+    }
+    tourIdRef.current = null;
     setSteps(null);
     setRect(null);
     elRef.current = null;
   }, []);
 
-  const run = useCallback((list) => {
+  const finish = useCallback(() => {
+    tourIdRef.current = null;
+    resumeRef.current = null;
+    close();
+  }, [close]);
+
+  const run = useCallback((list, tourId = null) => {
     if (!list?.length) return false;
+    const resume = tourId && resumeRef.current?.id === tourId ? resumeRef.current.index : 0;
+    resumeRef.current = null;
+    tourIdRef.current = tourId;
     navigatedFor.current = null;
-    setIndex(0);
+    setIndex(Math.min(resume, list.length - 1));
     setMissing(false);
     setSteps(list);
     return true;
@@ -61,17 +79,17 @@ export function TourProvider({ children, onNeedSidebar }) {
 
   const value = useRef(null);
   value.current = {
-    startTour: (id) => run(TOURS[id]),
+    startTour: (id) => run(TOURS[id], id),
     highlight: (id) => run(highlightSteps(id)),
     has: (kind, id) => Boolean(kind === "tour" ? TOURS[id] : highlightSteps(id)),
     // Respuesta nueva del agente: arranca sola la guia que pidio (el tour gana al highlight).
     auto: (actions) => {
       const pick = (kind) => (actions || []).find((a) => typeof a === "string" && a.startsWith(kind + ":"))?.slice(kind.length + 1);
       const t = pick("tour");
-      if (t && TOURS[t]) return run(TOURS[t]);
+      if (t && TOURS[t]) return run(TOURS[t], t);
       const h = pick("highlight");
       if (h) return run(highlightSteps(h));
-      return (actions || []).includes("how_to_use") ? run(TOURS.recorrido) : false;
+      return (actions || []).includes("how_to_use") ? run(TOURS.recorrido, "recorrido") : false;
     },
   };
   // Objeto estable: los botones del chat no se re-renderizan por la guia.
@@ -84,9 +102,10 @@ export function TourProvider({ children, onNeedSidebar }) {
 
   const next = useCallback(() => {
     if (!steps) return;
-    if (index >= steps.length - 1) close();
+    setMissing(false);
+    if (index >= steps.length - 1) finish();
     else setIndex((i) => i + 1);
-  }, [steps, index, close]);
+  }, [steps, index, finish]);
 
   // Navega si hace falta y espera a que aparezca el elemento.
   useEffect(() => {
@@ -103,7 +122,8 @@ export function TourProvider({ children, onNeedSidebar }) {
       }
       return;
     }
-    if (step.target.startsWith("nav.")) onNeedSidebar?.();
+    // El saldo (header.tokens) tambien vive en el sidebar.
+    if (step.target.startsWith("nav.") || step.target.startsWith("header.")) onNeedSidebar?.();
     const deadline = Date.now() + (step.wait ?? 8000);
     const timer = setInterval(() => {
       const el = findTarget(step.target);
@@ -231,8 +251,13 @@ export function TourProvider({ children, onNeedSidebar }) {
                     {t("tour.back")}
                   </button>
                 )}
-                <button onClick={missing ? close : next} className="ml-auto rounded-lg bg-[#DC569D] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#c9458b]">
-                  {missing ? t("tour.exit") : last ? t("tour.done") : step.advance === "click" ? t("tour.skip") : t("tour.next")}
+                {missing && (
+                  <button onClick={close} className="rounded-lg px-3 py-1.5 text-xs text-gray-300 transition-colors hover:bg-white/10">
+                    {t("tour.exit")}
+                  </button>
+                )}
+                <button onClick={next} className="ml-auto rounded-lg bg-[#DC569D] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#c9458b]">
+                  {missing ? (last ? t("tour.exit") : t("tour.skip-step")) : last ? t("tour.done") : step.advance === "click" ? t("tour.skip") : t("tour.next")}
                 </button>
               </div>
             </div>
