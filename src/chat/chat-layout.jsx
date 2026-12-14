@@ -1,12 +1,14 @@
 import {
   Outlet,
   useLoaderData,
+  useLocation,
   useRevalidator,
 } from "react-router-dom";
 import { useCallback, useEffect, useState, lazy, Suspense } from "react";
 import ChatSidebar from "./components/chat-sidebar";
 import PendingApprovalScreen from "./components/pending-approval-screen";
 import { TourProvider } from "../tour/tour-provider";
+import { useTour } from "../tour/use-tour";
 
 // 3.5k lineas que antes viajaban en el bundle principal y ejecutaban todos
 // sus hooks en cada render del layout, aunque el modal estuviera cerrado.
@@ -14,6 +16,30 @@ const AiLabModal = lazy(() => import("./components/ai-lab-modal"));
 import { Menu, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/i18n-context";
+
+// Cuenta nueva (sin chats): arranca sola la guia "Soy nuevo", una vez por usuario.
+function AutoOnboarding({ isNew, userId }) {
+  const tour = useTour();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!isNew || pathname !== "/app") return;
+    const key = `rm:onboarded:${userId ?? "me"}`;
+    try {
+      if (localStorage.getItem(key)) return;
+    } catch {
+      return;
+    }
+    // La marca se pone al arrancar (no antes): StrictMode monta dos veces.
+    const id = setTimeout(() => {
+      try {
+        localStorage.setItem(key, "1");
+      } catch { /* sin storage: igual mostramos la guia */ }
+      tour.startTour("recorrido");
+    }, 800);
+    return () => clearTimeout(id);
+  }, [isNew, userId, pathname, tour]);
+  return null;
+}
 
 function ChatLayout() {
   const chatData = useLoaderData();
@@ -47,6 +73,7 @@ function ChatLayout() {
 
   return (
     <TourProvider onNeedSidebar={openSidebarForTour}>
+    <AutoOnboarding isNew={(chatData?.chats || []).length === 0} userId={chatData?.user?.id} />
     <div className="relative flex h-screen bg-[#0A0A0B] text-white overflow-hidden">
       {/* Atmósfera: un brillo tenue del acento detrás de todo */}
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 w-[900px] h-[500px] -translate-x-1/2 rounded-full bg-[#DC569D]/[0.07] blur-[140px]" />

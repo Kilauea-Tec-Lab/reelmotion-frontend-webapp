@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useI18n } from "../i18n/i18n-context";
 import { TourContext } from "./use-tour";
 import { TOURS, highlightSteps } from "./tours";
+import { noteStuck } from "./screen-context";
 
 /**
  * Guia en pantalla: oscurece todo menos el elemento [data-tour=...] del paso y
@@ -52,6 +53,7 @@ export function TourProvider({ children, onNeedSidebar }) {
   const close = useCallback(() => {
     if (tourIdRef.current && indexRef.current > 0) {
       resumeRef.current = { id: tourIdRef.current, index: indexRef.current };
+      noteStuck(`Closed the "${tourIdRef.current}" guide halfway, at step ${indexRef.current + 1}`);
     }
     tourIdRef.current = null;
     setSteps(null);
@@ -138,7 +140,10 @@ export function TourProvider({ children, onNeedSidebar }) {
         clearInterval(timer);
         // Paso opcional (solo admins, solo desktop...): se salta en vez de atorar la guia.
         if (step.optional) next();
-        else setMissing(true);
+        else {
+          setMissing(true);
+          noteStuck(`Guide step could not find "${step.target}" on ${pathname}`);
+        }
       }
     }, 150);
     return () => clearInterval(timer);
