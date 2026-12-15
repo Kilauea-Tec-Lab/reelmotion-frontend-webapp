@@ -135,7 +135,7 @@ const VideoHero = ({ scrollRef, onOpenAuth }) => {
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/60 via-black/45 to-black/75" />
 
       {/* Copy over the showreel */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center max-w-4xl mx-auto pt-24 pb-36">
+      <div className="relative z-10 flex w-full min-w-0 flex-col items-center justify-center px-4 text-center max-w-4xl mx-auto pt-24 pb-36">
         <motion.div
           className="mb-6 flex items-center gap-2"
           initial={{ opacity: 0, y: -10 }}
@@ -143,7 +143,7 @@ const VideoHero = ({ scrollRef, onOpenAuth }) => {
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
         >
           <div
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap"
+            className="flex items-center gap-2 px-4 py-1.5 rounded-2xl sm:rounded-full text-xs sm:text-sm font-medium text-left sm:whitespace-nowrap"
             style={{
               background: "rgba(220,86,157,0.15)",
               border: "1px solid rgba(220,86,157,0.4)",
