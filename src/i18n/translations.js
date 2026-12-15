@@ -1,195 +1,219 @@
 const translations = {
   en: {
     // Navbar
-    "nav.features": "Features",
-    "nav.ai-agent": "AI Creative Assistant",
-    "nav.editor": "Video Editor",
+    "nav.how": "How it works",
+    "nav.use-cases": "What you can make",
+    "nav.editor": "Editor",
     "nav.pricing": "Pricing",
-    "nav.integrations": "Integrations",
+    "nav.faq": "FAQ",
+    "nav.integrations": "Agencies & developers",
     "nav.developers": "Developers",
-    "nav.teams": "Teams",
-    "nav.get-started": "Start Creating",
+    "nav.get-started": "Start free",
     "nav.go-to-dashboard": "Go to Dashboard",
 
     // Hero
-    "hero.badge": "Access Leading AI Models in One Creative Workflow",
-    "hero.title": "Create More Campaign Content. In Less Time. For Less.",
+    "hero.badge": "A full ad from $2.32 · a motion graphics video from $0.25",
+    "hero.title": "Professional video ads for your business. No experience needed.",
     "hero.subtitle":
-      "Turn a single campaign brief into professional videos, images and voiceovers. Reelmotion AI helps marketing agencies and in-house teams create more campaign content, produce creative variations and keep projects moving — without the usual production overhead.",
-    "hero.cta-primary": "Start Creating",
-    "hero.cta-secondary": "See How It Works",
-    "hero.note": "No subscriptions. No per-seat fees. Pay only for what you generate. Start with 20 free tokens.",
+      "Tell Reelmotion what you sell. The AI asks you a few simple questions, creates the video, images and voiceover, and edits it all for you. You pay only for what you use.",
+    "hero.cta-primary": "Create my first ad",
+    "hero.cta-secondary": "See how it works",
+    "hero.note": "No subscription · No contracts · 20 free tokens when you sign up · No credit card",
     "hero.go-to-dashboard": "Go to Dashboard",
 
-    // Social Proof
-    "social-proof.assets-generated": "Campaign Assets Generated",
-    "social-proof.ai-models": "AI Models, One Platform",
-    "social-proof.hours-value": "Hours",
-    "social-proof.hours-label": "Not Weeks",
-    "social-proof.countries": "Countries Served",
-    "social-proof.variations": "Variations per Brief",
+    // Examples
+    "examples.badge": "✦ Real examples, real prices",
+    "examples.title": "This is what you can make. This is what it costs.",
+    "examples.subtitle": "Every video below was made with Reelmotion. The price on each one is what it costs to make — no subscription, no hidden fees.",
+    "examples.spec-motion": "44 s · AI editor · 1080p",
+    "examples.cta": "Make yours",
+    "examples.note": "Price per video, before tax. Motion graphics made with the editor's assistant are free to design — you only pay the export. You always see the price before you create.",
+    "examples.software": "Software promo · motion graphics",
+    "examples.tech": "Tech product ad",
+    "examples.product": "Product video",
+    "examples.local": "Local business",
+    "examples.sports": "Sports brand",
+    "examples.travel": "Travel & tourism",
+    "examples.event": "Sports event",
+    "examples.show": "Shows & entertainment",
+    "examples.promo": "Event promo",
 
-    // Features
-    "features.title":
-      "Everything Your Team Needs to Create Campaign Content",
-    "features.subtitle":
-      "Turn campaign briefs into videos, images and voiceovers with less manual work. Give your team a faster way to develop creative concepts, produce variations and keep up with ongoing campaign demands.",
-    "features.video.title": "Create Campaign Videos",
-    "features.video.description":
-      "Produce video content for ads, social media and other marketing campaigns.",
-    "features.image.title": "Create Marketing Visuals",
-    "features.image.description":
-      "Generate images and visual concepts for products, promotions and campaigns.",
-    "features.audio.title": "Add Voiceovers",
-    "features.audio.description":
-      "Create voice content to support your videos and marketing assets.",
+    // How it works
+    "how.badge": "✦ How it works",
+    "how.title": "If you can send a text message, you can make an ad",
+    "how.subtitle":
+      "No video skills, no AI jargon. Reelmotion guides you one question at a time, with buttons you just tap.",
+    "how.step1.title": "Say what you want",
+    "how.step1.desc": "Tap an option or write it in your own words: \"a video for my coffee shop's new drink\".",
+    "how.step2.title": "Answer with one tap",
+    "how.step2.desc": "The AI asks simple questions — style, format, voice — and suggests the best option for you.",
+    "how.step3.title": "See the price, then create",
+    "how.step3.desc": "You always see the exact cost before anything is made. Say yes, and your video is ready in minutes.",
+    "how.demo.aria": "Animation: you ask the editor's AI agent for a 15-second ad. The AI generates the scenes, then many agents cut, add transitions, captions, voice-over, music, color, zoom, stickers, your logo and a call to action, make it vertical and export it.",
+    "how.demo.agent": "AI agent",
+    "how.demo.prompt": "Make a 15-second ad for my ramen shop: generate the scenes, cut to the beat, add captions, voice-over, music, my logo and a call to action. Vertical for Reels.",
+    "how.demo.placeholder": "Tell the editor what you want…",
+    "how.demo.generating": "Generating 3 scenes with AI…",
+    "how.demo.generatingScene": "Generating scene",
+    "how.demo.working": "Scenes ready. 11 agents are editing at the same time…",
+    "how.demo.done": "Done! Your 15-second vertical ad is exported.",
+    "how.demo.export": "Export",
+    "how.demo.empty": "Your video will appear here",
+    "how.demo.scene": "Scene",
+    "how.demo.headline": "Tonkotsu night",
+    "how.demo.caption": "Slow-cooked for 12 hours",
+    "how.demo.cta": "Order today · 2 for 1",
+    "how.demo.log.gen": "3 scenes generated with AI",
+    "how.demo.log.title": "Animated title",
+    "how.demo.log.music": "Music synced to the beat",
+    "how.demo.log.captions": "Word-by-word captions",
+    "how.demo.log.voice": "Voice-over",
+    "how.demo.log.cuts": "5 cuts on the beat",
+    "how.demo.log.color": "Warm color grade",
+    "how.demo.log.zoom": "Dynamic zoom",
+    "how.demo.log.sticker": "Sticker",
+    "how.demo.log.transitions": "4 transitions",
+    "how.demo.log.brand": "Logo + call to action",
+    "how.demo.log.format": "Vertical 9:16",
+    "how.demo.cursor.cuts": "Cuts",
+    "how.demo.cursor.text": "Text",
+    "how.demo.cursor.captions": "Captions",
+    "how.demo.cursor.music": "Music",
+    "how.demo.cursor.voice": "Voice",
+    "how.demo.cursor.color": "Color",
+    "how.demo.cursor.zoom": "Zoom",
+    "how.demo.cursor.transitions": "Transitions",
+    "how.demo.cursor.sticker": "Stickers",
+    "how.demo.cursor.brand": "Brand",
+    "how.demo.cursor.format": "Format",
+    "how.demo.track.video": "Video",
+    "how.demo.track.text": "Text",
+    "how.demo.track.captions": "Captions",
+    "how.demo.track.voice": "Voice",
+    "how.demo.track.music": "Music",
+    "how.demo.track.fx": "FX",
 
-    // ReelBot
-    "reelbot.title": "From Campaign Brief to Creative — Without the Prompt Engineering",
-    "reelbot.subtitle":
-      "Simply describe what you want to create. ReelBot helps refine your brief, prepares the generation prompt and guides you through creating campaign assets — without requiring you to become an AI prompting expert.",
-    "reelbot.feat.imageGen": "Generate Campaign Images",
-    "reelbot.feat.imageGenDesc":
-      "Text-to-image and image-to-image with Nano Banana 2.1, GPT Image 2, and Seedream",
-    "reelbot.feat.videoGen": "Choose from Multiple Video Models",
-    "reelbot.feat.videoGenDesc":
-      "10 video models: Seedance 2.5, Veo 3.1, Runway 4.5, Kling V3, and more",
-    "reelbot.feat.tts": "Create Voiceovers",
-    "reelbot.feat.ttsDesc": "Multi-language voices powered by ElevenLabs",
-    "reelbot.feat.vision": "Analyse Visual Content",
-    "reelbot.feat.visionDesc":
-      "Drop an image or video and our AI understands it instantly — no manual descriptions needed",
-    "reelbot.feat.prompts": "Get Help Refining Your Brief",
-    "reelbot.feat.promptsDesc":
-      "Our AI asks one question at a time to build the exact prompt that nails the result you want — zero guesswork",
-    "reelbot.step1.title": "Describe Your Campaign",
-    "reelbot.step1.desc":
-      "No prompt knowledge needed. Just tell our AI what you're imagining.",
-    "reelbot.step2.title": "Refine Your Brief",
-    "reelbot.step2.desc":
-      "The agent asks smart follow-up questions, then writes a production-grade prompt for you.",
-    "reelbot.step3.title": "Choose Your Output",
-    "reelbot.step3.desc":
-      "Choose your AI model, resolution, aspect ratio, and duration — all in one place.",
-    "reelbot.step4.title": "Review the Cost",
-    "reelbot.step4.desc":
-      "Full transparency — exact token cost shown upfront, no surprises.",
-    "reelbot.step5.title": "Generate and Refine",
-    "reelbot.step5.desc":
-      "Your content is ready in seconds — download it or send it straight to the editor for final polish.",
+    // Use cases
+    "usecases.badge": "✦ What you can make",
+    "usecases.title": "Everything your business needs on video",
+    "usecases.subtitle":
+      "From a quick reel to a full commercial — made by you, without hiring a production company.",
+    "usecases.ads.title": "Ads for social media",
+    "usecases.ads.desc": "Scroll-stopping ads for Instagram, Facebook and TikTok, in vertical or square format.",
+    "usecases.product.title": "Product videos",
+    "usecases.product.desc": "Show your product in motion for your online store, catalog or marketplace — from a single photo.",
+    "usecases.social.title": "Everyday content",
+    "usecases.social.desc": "Reels, stories and posts that keep your business active on social media every week.",
+    "usecases.commercial.title": "Commercials & brand videos",
+    "usecases.commercial.desc": "Multi-scene spots with voiceover and music, and video for presentations or your website.",
 
     // Chat Demo
-    "demo.title": "See How Easy Campaign Content Can Be to Create",
+    "demo.title": "Watch a real ad being made",
     "demo.subtitle":
-      "From your initial brief to generated creative, see how Reelmotion AI helps simplify the content production process.",
-    "demo.caption":
-      "See the Workflow in Action",
-    "demo.showcaseTitle": "Create with Reelmotion AI",
-    "demo.showcaseAlt": "AI-generated content",
+      "From the first idea to the finished video, all inside one chat.",
+    "demo.caption": "See it in action",
 
     // Editor
-    "editor.title":
-      "Generate It. Edit It. Get It Ready for Your Campaign.",
+    "editor.badge": "✦ The editor that edits for you",
+    "editor.title": "Tell the editor what you want. It does the editing.",
     "editor.subtitle":
-      "Generate and refine your content in one workspace. Edit videos, add captions and audio, work with stock media and manage your projects — all in your browser, without installing desktop software.",
-    "editor.feat.timeline": "Flexible Video Editing",
-    "editor.feat.timelineDesc":
-      "Drag, drop, and zoom frame-by-frame — full precision editing at your fingertips",
-    "editor.feat.captions": "Captions and Text Overlays",
-    "editor.feat.captionsDesc":
-      "Animated text overlays, subtitles, and 9+ overlay styles ready to use",
-    "editor.feat.overlays": "Layered Editing",
-    "editor.feat.overlaysDesc":
-      "Stack clips, images, shapes, stickers, and captions on separate tracks",
-    "editor.feat.audio": "Audio and Voiceovers",
-    "editor.feat.audioDesc":
-      "Layer music, voiceovers, and sound effects with independent volume control",
-    "editor.feat.stock": "Unlimited Stock Media",
-    "editor.feat.stockDesc":
-      "Millions of royalty-free images and videos via Pexels — built right in",
-    "editor.feat.cloud": "Render in the Cloud",
-    "editor.feat.cloudDesc":
-      "Export in high quality, rendered in the cloud — your laptop does zero heavy lifting",
-    "editor.feat.autosave": "Keep Your Projects Organised",
-    "editor.feat.autosaveDesc":
-      "Every change saved automatically. Pick up any project exactly where you left off.",
-    "editor.feat.browser": "Work Directly in Your Browser",
-    "editor.feat.browserDesc":
-      "Works on any device, any browser — open a tab and start editing",
+      "Our editor has an AI assistant built in. Ask in plain words and watch it cut, add captions, music and text on the timeline — or adjust anything yourself.",
+    "editor.chip1": "Cut the silences",
+    "editor.chip2": "Add captions",
+    "editor.chip3": "Make it vertical for TikTok",
+    "editor.chip4": "Add background music",
+    "editor.feat.agent": "Edit by chatting",
+    "editor.feat.agentDesc": "The assistant edits for you. Its automatic mode is free — you only pay for what it creates.",
+    "editor.feat.captions": "Captions in one tap",
+    "editor.feat.captionsDesc": "Subtitles synced to the voice, with ready-made styles.",
+    "editor.feat.formats": "Every format",
+    "editor.feat.formatsDesc": "9:16 for Reels and TikTok, 1:1 and 4:5 for feed, 16:9 for YouTube.",
+    "editor.feat.stock": "Free stock media",
+    "editor.feat.stockDesc": "Millions of free photos and videos from Pexels, built in.",
+    "editor.feat.brand": "Your brand, applied",
+    "editor.feat.brandDesc": "Your logo, colors and tone go into every video automatically.",
+    "editor.feat.export": "Export up to 4K",
+    "editor.feat.exportDesc": "Rendered in the cloud, so it works on any computer or browser.",
+
+    // Made easy
+    "easy.badge": "✦ Made for first-timers",
+    "easy.title": "Never made a video? That's exactly who we built it for",
+    "easy.subtitle": "You're never on your own. Reelmotion shows you the way at every step.",
+    "easy.guides.title": "On-screen guides",
+    "easy.guides.desc": "Tap \"I'm new, show me\" and Reelmotion walks you through the app step by step, pointing at each button.",
+    "easy.stuck.title": "Help where you get stuck",
+    "easy.stuck.desc": "The assistant sees which screen you're on, so you just ask \"what do I do now?\" and it guides you.",
+    "easy.brand.title": "Your brand in one click",
+    "easy.brand.desc": "Paste your website and Reelmotion fills in your logo, colors and tone, ready for every video.",
+    "easy.support.title": "Real people on WhatsApp",
+    "easy.support.desc": "Stuck on something? Our team answers you directly on WhatsApp.",
 
     // Pricing
-    "pricing.title": "Produce More Creative Without Another Monthly Subscription",
+    "pricing.title": "Pay only for what you create",
     "pricing.subtitle":
-      "Pay for the content you generate, without a recurring subscription or per-seat fees. Start small, control your generation costs and scale your usage as your campaign needs grow.",
+      "No subscription, no contracts, no monthly minimum. Top up when you need it and spend only on what you actually create.",
     "pricing.payg.name": "Pay as you go",
     "pricing.payg.badge": "No subscription",
-    "pricing.payg.rate": "Simple, usage-based pricing — $1 buys 100 tokens",
-    "pricing.payg.min": "Start with a small top-up and add tokens when you need them. No minimum monthly spend.",
+    "pricing.payg.rate": "Simple pricing — $1 buys 100 tokens",
+    "pricing.payg.min": "Top up from $6, only when you need it. Taxes added at checkout.",
     "pricing.payg.cta": "Start free",
-    "pricing.payg.free": "20 free tokens on signup · no credit card",
-    "pricing.payg.included": "Everything You Need in One Creative Workflow",
-    "pricing.includes.video": "Video generation",
-    "pricing.includes.image": "Image generation",
-    "pricing.includes.voice": "Voiceover & TTS",
-    "pricing.includes.models": "All 15+ AI models",
-    "pricing.includes.editor": "Cloud video editor",
-    "pricing.includes.library": "Shared media library",
-    "pricing.includes.agent": "AI Agent (ReelBot)",
-    "pricing.includes.api": "REST API & MCP server",
-    "pricing.example.video": "Example: 5-second video · Kling V3 720p",
-    "pricing.example.image": "Example: image · Nano Banana 2.1",
-    "pricing.example.voice": "Example: 1,000-character voiceover · ElevenLabs",
+    "pricing.payg.free": "20 free tokens when you sign up · no credit card",
+    "pricing.payg.included": "Everything included, no plans to choose",
+    "pricing.includes.video": "Video creation",
+    "pricing.includes.image": "Image creation",
+    "pricing.includes.voice": "Voiceovers & music",
+    "pricing.includes.models": "15+ top AI models",
+    "pricing.includes.editor": "Video editor with AI assistant",
+    "pricing.includes.agent": "Guided chat assistant",
+    "pricing.includes.brands": "Brand kits",
+    "pricing.includes.library": "Your media library",
+    "pricing.ad.title": "What a 15-second ad like these costs",
+    "pricing.ad.clips": "3 video clips of 5 s · Kling V3 720p",
+    "pricing.ad.voice": "Voiceover · up to 1,000 characters",
+    "pricing.ad.music": "15 s of original music",
+    "pricing.ad.export": "Final export in 1080p",
+    "pricing.ad.total": "Total",
+    "pricing.ad.note": "Plus tax. The price changes with the model and length you choose — you always see it before creating.",
+    "pricing.example.video": "One 5-second video clip",
+    "pricing.example.image": "One image · Nano Banana 2.1",
+    "pricing.example.voice": "A 1,000-character voiceover",
     "pricing.example.note":
-      "Know your generation cost before you create. Failed generations are refunded automatically.",
-    "pricing.enterprise.title": "Producing Creative for Multiple Clients or Campaigns?",
-    "pricing.enterprise.subtitle":
-      "Whether you're an agency managing multiple clients or an in-house team producing creative at scale, we can discuss a setup that fits your workflow and content volume.",
-    "pricing.enterprise.bullet1": "Discuss Volume Pricing",
-    "pricing.enterprise.bullet2": "Explore Workflow Integrations",
-    "pricing.enterprise.bullet3": "Get Direct Support",
-    "pricing.enterprise.cta": "Discuss Agency & Team Access",
+      "You see the cost before you create anything. If a generation fails, your tokens come back automatically.",
+    "pricing.enterprise.cta": "Talk to us",
+
+    // FAQ
+    "faq.badge": "✦ FAQ",
+    "faq.title": "Questions, answered",
+    "faq.q1": "Do I need to know how to edit video or use AI?",
+    "faq.a1": "No. You describe what you want in your own words and the assistant asks you simple questions with buttons to tap. On-screen guides show you where everything is, and the editor's assistant does the editing for you.",
+    "faq.q2": "How much does an ad cost?",
+    "faq.a2": "A 15-second ad like the examples on this page — three clips, voiceover, music and a 1080p export — costs about $2.32 plus tax. A motion graphics video made with the editor's assistant costs only its export, from $0.10. A single image costs a few cents.",
+    "faq.q3": "Is there a subscription or contract?",
+    "faq.a3": "No. You buy tokens when you need them (from $6) and use them whenever you want. No monthly fee, no commitment, nothing to cancel.",
+    "faq.q4": "Will I know the price before creating?",
+    "faq.a4": "Always. Before anything is created, Reelmotion shows you the exact cost and waits for your OK.",
+    "faq.q5": "What happens if a video comes out wrong or fails?",
+    "faq.a5": "If a generation fails, your tokens are refunded automatically. If you don't like a result, ask for a change in the chat and you'll see the cost of the new version first.",
+    "faq.q6": "How can I pay?",
+    "faq.a6": "Card, PayPal or crypto (USDC/USDT).",
+    "faq.q7": "Which languages does it work in?",
+    "faq.a7": "The app is in English and Spanish, and the assistant answers in the language you write in. Voiceovers can be made in many languages.",
 
     // CTA Banner
-    "cta.title": "Create More. Keep Campaigns Moving.",
+    "cta.title": "Your next ad is one conversation away",
     "cta.subtitle":
-      "Reelmotion AI helps marketing agencies and in-house teams produce campaign videos, images and voiceovers with less manual work, flexible costs and a more streamlined creative workflow.",
-    "cta.button": "Start Creating",
-    "cta.agency": "Apply for Agency & Team Access",
-    "cta.note": "Start with 20 free tokens. No subscription required.",
+      "Professional videos for your business, made in minutes, without experience and without a monthly fee.",
+    "cta.button": "Create my first ad",
+    "cta.agency": "Agencies & teams",
+    "cta.note": "20 free tokens when you sign up. No subscription. No credit card.",
 
-    // Integrations
-    "integrations.badge": "✦ Integrations",
-    "integrations.title": "Connect Reelmotion to the Tools Your Team Already Uses",
+    // Integrations (agencies & developers)
+    "integrations.badge": "✦ For agencies & developers",
+    "integrations.title": "Producing at scale?",
     "integrations.subtitle":
-      "Connect Reelmotion with compatible AI assistants and your own applications to streamline campaign asset creation and integrate content generation into your existing workflows.",
-    "integrations.logos-caption": "Works with",
-    "integrations.any-agent": "Any MCP client",
-    "integrations.step1.title": "Connect with Ease",
-    "integrations.step1.desc":
-      "Add Reelmotion as a connector in Claude, ChatGPT, Claude Code or Cursor. OAuth 2.1 with PKCE handles auth — or use an API key.",
-    "integrations.step2.title": "Generate Campaign Variations for Different Formats",
-    "integrations.step2.desc":
-      "Ask for \"20 vertical cuts for TikTok\" — your agent calls create_video, create_image and create_audio with the right model and settings.",
-    "integrations.step3.title": "Assets land in your library",
-    "integrations.step3.desc":
-      "Every generation appears in your Reelmotion library and cloud editor, ready to polish and publish.",
-    "integrations.cta": "Read the developer docs",
-    "integrations.note": "MCP · OAuth 2.1 + PKCE · REST API · 1 token = US$0.01",
-
-    // Teams
-    "teams.badge": "✦ Built for teams",
-    "teams.title": "Keep Every Campaign Organised in One Workspace",
-    "teams.subtitle":
-      "Keep campaign projects and media together in one workspace. Give your team a more organised way to manage creative assets and build a repeatable content production workflow.",
-    "teams.folders.title": "Organise Campaign Projects",
-    "teams.folders.desc":
-      "Share a folder with teammates so everyone works from the same campaign assets — no re-sending files.",
-    "teams.library.title": "Keep Your Creative Assets Together",
-    "teams.library.desc":
-      "Every image, video and voiceover generated in a shared folder is available to everyone in it, in the library and the editor.",
-    "teams.pipeline.title": "Connect Your Existing Workflows",
-    "teams.pipeline.desc":
-      "Plug Reelmotion into your own agents and workflows via MCP or the REST API and generate campaign assets at scale.",
+      "Share folders with your team, and connect Reelmotion to Claude, ChatGPT, Cursor or your own apps through our MCP server and REST API.",
+    "integrations.cta": "Developer docs",
+    "integrations.note": "MCP · REST API · 1 token = US$0.01",
 
     // Auth Modal
     "auth.tab.signin": "Sign In",
@@ -881,7 +905,7 @@ const translations = {
     "footer.privacy": "Privacy Policy",
     "footer.contact": "Contact Us",
     "footer.product": "Product",
-    "footer.tagline": "From campaign brief to published content — powered by AI.",
+    "footer.tagline": "Professional video ads for your business — no experience, no subscription.",
     "footer.copyright": "\u00a9 2026 Reelmotion AI. All rights reserved.",
     "footer.builtWith":
       "Built with React \u00b7 Tailwind CSS \u00b7 Framer Motion \u00b7 Stripe \u00b7 ElevenLabs \u00b7 Pusher \u00b7 Solana",
@@ -1020,194 +1044,219 @@ const translations = {
 
   es: {
     // Navbar
-    "nav.features": "Funciones",
-    "nav.ai-agent": "Asistente creativo IA",
-    "nav.editor": "Editor de video",
+    "nav.how": "Cómo funciona",
+    "nav.use-cases": "Qué puedes crear",
+    "nav.editor": "Editor",
     "nav.pricing": "Precios",
-    "nav.integrations": "Integraciones",
+    "nav.faq": "Preguntas",
+    "nav.integrations": "Agencias y developers",
     "nav.developers": "Developers",
-    "nav.teams": "Equipos",
-    "nav.get-started": "Empieza a crear",
+    "nav.get-started": "Empieza gratis",
     "nav.go-to-dashboard": "Ir al Panel",
 
     // Hero
-    "hero.badge": "Accede a los principales modelos de IA en un solo flujo creativo",
-    "hero.title": "Crea más contenido para tus campañas. En menos tiempo. Por menos.",
+    "hero.badge": "Un anuncio completo desde $2.32 · un video de motion graphics desde $0.25",
+    "hero.title": "Anuncios profesionales para tu negocio. Sin experiencia.",
     "hero.subtitle":
-      "Convierte un solo brief de campaña en videos, imágenes y locuciones profesionales. Reelmotion AI ayuda a agencias de marketing y equipos in-house a crear más contenido, producir variaciones creativas y mantener los proyectos en marcha — sin los costos habituales de producción.",
-    "hero.cta-primary": "Empieza a crear",
+      "Cuéntale a Reelmotion qué vendes. La IA te hace unas preguntas sencillas, crea el video, las imágenes y la voz, y lo edita todo por ti. Pagas solo lo que usas.",
+    "hero.cta-primary": "Crear mi primer anuncio",
     "hero.cta-secondary": "Mira cómo funciona",
-    "hero.note": "Sin suscripciones. Sin cobro por usuario. Paga solo por lo que generas. Empieza con 20 tokens gratis.",
+    "hero.note": "Sin suscripción · Sin plazos forzosos · 20 tokens gratis al registrarte · Sin tarjeta",
     "hero.go-to-dashboard": "Ir al Panel",
 
-    // Social Proof
-    "social-proof.assets-generated": "Assets de campaña generados",
-    "social-proof.ai-models": "Modelos de IA, una plataforma",
-    "social-proof.hours-value": "Horas",
-    "social-proof.hours-label": "No semanas",
-    "social-proof.countries": "Países atendidos",
-    "social-proof.variations": "Variaciones por brief",
+    // Examples
+    "examples.badge": "✦ Ejemplos reales, precios reales",
+    "examples.title": "Esto puedes hacer. Esto cuesta.",
+    "examples.subtitle": "Cada video de abajo se hizo con Reelmotion. El precio de cada uno es lo que cuesta hacerlo — sin suscripción ni cargos ocultos.",
+    "examples.spec-motion": "44 s · Editor IA · 1080p",
+    "examples.cta": "Haz el tuyo",
+    "examples.note": "Precio por video, antes de impuestos. Los motion graphics hechos con el asistente del editor no cuestan diseñarlos — solo pagas la exportación. Siempre ves el precio antes de crear.",
+    "examples.software": "Promo de software · motion graphics",
+    "examples.tech": "Anuncio de tecnología",
+    "examples.product": "Video de producto",
+    "examples.local": "Negocio local",
+    "examples.sports": "Marca deportiva",
+    "examples.travel": "Viajes y turismo",
+    "examples.event": "Evento deportivo",
+    "examples.show": "Espectáculos",
+    "examples.promo": "Promo de evento",
 
-    // Features
-    "features.title":
-      "Todo lo que tu equipo necesita para crear contenido de campaña",
-    "features.subtitle":
-      "Convierte briefs de campaña en videos, imágenes y locuciones con menos trabajo manual. Dale a tu equipo una forma más rápida de desarrollar conceptos creativos, producir variaciones y seguir el ritmo de tus campañas.",
-    "features.video.title": "Crea videos para campañas",
-    "features.video.description":
-      "Produce video para anuncios, redes sociales y otras campañas de marketing.",
-    "features.image.title": "Crea visuales de marketing",
-    "features.image.description":
-      "Genera imágenes y conceptos visuales para productos, promociones y campañas.",
-    "features.audio.title": "Agrega locuciones",
-    "features.audio.description":
-      "Crea voz para acompañar tus videos y piezas de marketing.",
+    // How it works
+    "how.badge": "✦ Cómo funciona",
+    "how.title": "Si sabes mandar un mensaje, sabes hacer un anuncio",
+    "how.subtitle":
+      "Sin saber de video ni de IA. Reelmotion te guía con una pregunta a la vez y botones que solo tienes que tocar.",
+    "how.step1.title": "Di lo que quieres",
+    "how.step1.desc": "Toca una opción o escríbelo con tus palabras: \"un video para la nueva bebida de mi cafetería\".",
+    "how.step2.title": "Responde con un toque",
+    "how.step2.desc": "La IA te hace preguntas sencillas — estilo, formato, voz — y te recomienda la mejor opción.",
+    "how.step3.title": "Ve el precio y créalo",
+    "how.step3.desc": "Siempre ves el costo exacto antes de crear nada. Dices que sí y tu video está listo en minutos.",
+    "how.demo.aria": "Animación: le pides al agente de IA del editor un anuncio de 15 segundos. La IA genera las escenas y luego muchos agentes cortan, ponen transiciones, subtítulos, voz, música, color, zoom, stickers, tu logo y una llamada a la acción, lo hacen vertical y lo exportan.",
+    "how.demo.agent": "Agente IA",
+    "how.demo.prompt": "Haz un anuncio de 15 segundos para mi ramen: genera las escenas, corta al ritmo, ponle subtítulos, voz, música, mi logo y una llamada a la acción. Vertical para Reels.",
+    "how.demo.placeholder": "Dile al editor lo que quieres…",
+    "how.demo.generating": "Generando 3 escenas con IA…",
+    "how.demo.generatingScene": "Generando escena",
+    "how.demo.working": "Escenas listas. 11 agentes están editando al mismo tiempo…",
+    "how.demo.done": "¡Listo! Tu anuncio vertical de 15 segundos ya está exportado.",
+    "how.demo.export": "Exportar",
+    "how.demo.empty": "Tu video aparecerá aquí",
+    "how.demo.scene": "Escena",
+    "how.demo.headline": "Noche de tonkotsu",
+    "how.demo.caption": "Cocinado a fuego lento 12 horas",
+    "how.demo.cta": "Pide hoy · 2x1",
+    "how.demo.log.gen": "3 escenas generadas con IA",
+    "how.demo.log.title": "Título animado",
+    "how.demo.log.music": "Música al ritmo",
+    "how.demo.log.captions": "Subtítulos palabra por palabra",
+    "how.demo.log.voice": "Voz en off",
+    "how.demo.log.cuts": "5 cortes al ritmo",
+    "how.demo.log.color": "Color cálido",
+    "how.demo.log.zoom": "Zoom dinámico",
+    "how.demo.log.sticker": "Sticker",
+    "how.demo.log.transitions": "4 transiciones",
+    "how.demo.log.brand": "Logo + llamada a la acción",
+    "how.demo.log.format": "Vertical 9:16",
+    "how.demo.cursor.cuts": "Cortes",
+    "how.demo.cursor.text": "Texto",
+    "how.demo.cursor.captions": "Subtítulos",
+    "how.demo.cursor.music": "Música",
+    "how.demo.cursor.voice": "Voz",
+    "how.demo.cursor.color": "Color",
+    "how.demo.cursor.zoom": "Zoom",
+    "how.demo.cursor.transitions": "Transiciones",
+    "how.demo.cursor.sticker": "Stickers",
+    "how.demo.cursor.brand": "Marca",
+    "how.demo.cursor.format": "Formato",
+    "how.demo.track.video": "Video",
+    "how.demo.track.text": "Texto",
+    "how.demo.track.captions": "Subtítulos",
+    "how.demo.track.voice": "Voz",
+    "how.demo.track.music": "Música",
+    "how.demo.track.fx": "FX",
 
-    // ReelBot
-    "reelbot.title": "Del brief de campaña a la creatividad — sin ingeniería de prompts",
-    "reelbot.subtitle":
-      "Solo describe lo que quieres crear. ReelBot te ayuda a afinar tu brief, prepara el prompt de generación y te guía en la creación de piezas para tu campaña — sin que tengas que volverte experto en prompts de IA.",
-    "reelbot.feat.imageGen": "Genera imágenes para campañas",
-    "reelbot.feat.imageGenDesc":
-      "Texto a imagen e imagen a imagen con Nano Banana 2.1, GPT Image 2 y Seedream",
-    "reelbot.feat.videoGen": "Elige entre varios modelos de video",
-    "reelbot.feat.videoGenDesc":
-      "10 modelos de video: Seedance 2.5, Veo 3.1, Runway 4.5, Kling V3 y m\u00e1s",
-    "reelbot.feat.tts": "Crea locuciones",
-    "reelbot.feat.ttsDesc": "Voces multiling\u00fces con ElevenLabs",
-    "reelbot.feat.vision": "Analiza contenido visual",
-    "reelbot.feat.visionDesc":
-      "Sube una imagen o video y ReelBot lo entiende al instante — sin descripciones manuales",
-    "reelbot.feat.prompts": "Ayuda para afinar tu brief",
-    "reelbot.feat.promptsDesc":
-      "ReelBot pregunta paso a paso para construir el prompt exacto que clava el resultado que quieres — cero adivinanzas",
-    "reelbot.step1.title": "Describe tu campaña",
-    "reelbot.step1.desc":
-      "Sin conocimientos de prompts. Solo dile a ReelBot lo que est\u00e1s imaginando.",
-    "reelbot.step2.title": "Afina tu brief",
-    "reelbot.step2.desc":
-      "El agente hace preguntas inteligentes de seguimiento y escribe un prompt de nivel profesional por ti.",
-    "reelbot.step3.title": "Elige tu formato",
-    "reelbot.step3.desc":
-      "Selecciona modelo de IA, resoluci\u00f3n, relaci\u00f3n de aspecto y duraci\u00f3n — todo en un solo lugar.",
-    "reelbot.step4.title": "Revisa el costo",
-    "reelbot.step4.desc":
-      "Transparencia total — el costo exacto en tokens antes de generar, sin sorpresas.",
-    "reelbot.step5.title": "Genera y ajusta",
-    "reelbot.step5.desc":
-      "Tu contenido está listo en segundos — descárgalo o mándalo directo al editor para el acabado final.",
+    // Use cases
+    "usecases.badge": "✦ Qué puedes crear",
+    "usecases.title": "Todo el video que tu negocio necesita",
+    "usecases.subtitle":
+      "Desde un reel rápido hasta un comercial completo — hecho por ti, sin contratar una productora.",
+    "usecases.ads.title": "Anuncios para redes",
+    "usecases.ads.desc": "Anuncios que detienen el scroll para Instagram, Facebook y TikTok, en vertical o cuadrado.",
+    "usecases.product.title": "Videos de producto",
+    "usecases.product.desc": "Muestra tu producto en movimiento para tu tienda en línea, catálogo o marketplace — desde una sola foto.",
+    "usecases.social.title": "Contenido del día a día",
+    "usecases.social.desc": "Reels, historias y posts que mantienen activo tu negocio en redes cada semana.",
+    "usecases.commercial.title": "Comerciales y video de marca",
+    "usecases.commercial.desc": "Spots de varias escenas con voz y música, y video para presentaciones o tu sitio web.",
 
     // Chat Demo
-    "demo.title": "Mira lo fácil que puede ser crear contenido para campañas",
+    "demo.title": "Mira cómo se hace un anuncio real",
     "demo.subtitle":
-      "Desde tu brief inicial hasta la pieza generada, mira cómo Reelmotion AI simplifica la producción de contenido.",
-    "demo.caption":
-      "Mira el flujo en acción",
-    "demo.showcaseTitle": "Creado con Reelmotion AI",
-    "demo.showcaseAlt": "Contenido generado con IA",
+      "De la primera idea al video terminado, todo dentro de un chat.",
+    "demo.caption": "Míralo en acción",
 
     // Editor
-    "editor.title": "Genéralo. Edítalo. Déjalo listo para tu campaña.",
+    "editor.badge": "✦ El editor que edita por ti",
+    "editor.title": "Dile al editor lo que quieres. Él hace la edición.",
     "editor.subtitle":
-      "Genera y ajusta tu contenido en un solo espacio de trabajo. Edita videos, agrega subtítulos y audio, usa material de stock y gestiona tus proyectos — todo en el navegador, sin instalar software.",
-    "editor.feat.timeline": "Edición de video flexible",
-    "editor.feat.timelineDesc":
-      "Arrastra, suelta y haz zoom frame a frame — edici\u00f3n de precisi\u00f3n al alcance de tu mano",
-    "editor.feat.captions": "Subtítulos y textos",
-    "editor.feat.captionsDesc":
-      "Textos animados, subt\u00edtulos y m\u00e1s de 9 estilos de overlay listos para usar",
-    "editor.feat.overlays": "Edición por capas",
-    "editor.feat.overlaysDesc":
-      "Apila clips, im\u00e1genes, formas, stickers y subt\u00edtulos en pistas separadas",
-    "editor.feat.audio": "Audio y locuciones",
-    "editor.feat.audioDesc":
-      "Agrega m\u00fasica, locuciones y efectos de sonido con control de volumen independiente",
-    "editor.feat.stock": "Stock Ilimitado",
-    "editor.feat.stockDesc":
-      "Millones de im\u00e1genes y videos libres de derechos v\u00eda Pexels — integrado directamente",
-    "editor.feat.cloud": "Renderizado en la nube",
-    "editor.feat.cloudDesc":
-      "Exporta en alta calidad en la nube — tu computadora no hace nada pesado",
-    "editor.feat.autosave": "Proyectos organizados",
-    "editor.feat.autosaveDesc":
-      "Cada cambio se guarda autom\u00e1ticamente. Retoma cualquier proyecto justo donde lo dejaste.",
-    "editor.feat.browser": "Trabaja desde el navegador",
-    "editor.feat.browserDesc":
-      "Funciona en cualquier dispositivo y navegador — abre una pesta\u00f1a y empieza a editar",
+      "Nuestro editor trae un asistente de IA integrado. Pídele las cosas con tus palabras y míralo cortar, poner subtítulos, música y textos en la línea de tiempo — o ajusta lo que quieras tú mismo.",
+    "editor.chip1": "Quita los silencios",
+    "editor.chip2": "Ponle subtítulos",
+    "editor.chip3": "Hazlo vertical para TikTok",
+    "editor.chip4": "Agrega música de fondo",
+    "editor.feat.agent": "Edita platicando",
+    "editor.feat.agentDesc": "El asistente edita por ti. Su modo automático es gratis — solo pagas lo que crea.",
+    "editor.feat.captions": "Subtítulos en un toque",
+    "editor.feat.captionsDesc": "Subtítulos sincronizados con la voz, con estilos listos para usar.",
+    "editor.feat.formats": "Todos los formatos",
+    "editor.feat.formatsDesc": "9:16 para Reels y TikTok, 1:1 y 4:5 para feed, 16:9 para YouTube.",
+    "editor.feat.stock": "Material de stock gratis",
+    "editor.feat.stockDesc": "Millones de fotos y videos gratuitos de Pexels, integrados.",
+    "editor.feat.brand": "Tu marca, aplicada",
+    "editor.feat.brandDesc": "Tu logo, colores y tono entran en cada video automáticamente.",
+    "editor.feat.export": "Exporta hasta 4K",
+    "editor.feat.exportDesc": "Se renderiza en la nube, así que funciona en cualquier computadora o navegador.",
+
+    // Made easy
+    "easy.badge": "✦ Hecho para principiantes",
+    "easy.title": "¿Nunca has hecho un video? Lo hicimos justo para ti",
+    "easy.subtitle": "Nunca estás solo. Reelmotion te muestra el camino en cada paso.",
+    "easy.guides.title": "Guías en pantalla",
+    "easy.guides.desc": "Toca \"Soy nuevo, enséñame\" y Reelmotion te lleva paso a paso por la app, señalando cada botón.",
+    "easy.stuck.title": "Ayuda justo donde te atoras",
+    "easy.stuck.desc": "El asistente ve en qué pantalla estás, así que solo preguntas \"¿y ahora qué hago?\" y te guía.",
+    "easy.brand.title": "Tu marca en un clic",
+    "easy.brand.desc": "Pega tu sitio web y Reelmotion llena tu logo, colores y tono, listos para cada video.",
+    "easy.support.title": "Personas reales por WhatsApp",
+    "easy.support.desc": "¿Te atoraste? Nuestro equipo te responde directo por WhatsApp.",
 
     // Pricing
-    "pricing.title": "Produce más creatividad sin otra suscripción mensual",
+    "pricing.title": "Paga solo por lo que creas",
     "pricing.subtitle":
-      "Paga por el contenido que generas, sin suscripción recurrente ni cobro por usuario. Empieza en pequeño, controla tus costos de generación y escala tu uso a medida que crecen tus campañas.",
-    "pricing.payg.name": "Pago por consumo",
+      "Sin suscripción, sin plazos forzosos, sin mínimo mensual. Recarga cuando lo necesites y gasta solo en lo que de verdad creas.",
+    "pricing.payg.name": "Pago por uso",
     "pricing.payg.badge": "Sin suscripción",
-    "pricing.payg.rate": "Precio simple por uso — $1 compra 100 tokens",
-    "pricing.payg.min": "Empieza con una recarga pequeña y agrega tokens cuando los necesites. Sin gasto mínimo mensual.",
+    "pricing.payg.rate": "Precio simple — $1 compra 100 tokens",
+    "pricing.payg.min": "Recarga desde $6, solo cuando lo necesites. Impuestos al pagar.",
     "pricing.payg.cta": "Empieza gratis",
     "pricing.payg.free": "20 tokens gratis al registrarte · sin tarjeta",
-    "pricing.payg.included": "Todo lo que necesitas en un solo flujo creativo",
-    "pricing.includes.video": "Generación de video",
-    "pricing.includes.image": "Generación de imágenes",
-    "pricing.includes.voice": "Voz en off y TTS",
-    "pricing.includes.models": "Los 15+ modelos de IA",
-    "pricing.includes.editor": "Editor de video en la nube",
-    "pricing.includes.library": "Librería de medios compartida",
-    "pricing.includes.agent": "AI Agent (ReelBot)",
-    "pricing.includes.api": "API REST y servidor MCP",
-    "pricing.example.video": "Ejemplo: video de 5 s · Kling V3 720p",
-    "pricing.example.image": "Ejemplo: imagen · Nano Banana 2.1",
-    "pricing.example.voice": "Ejemplo: locución de 1,000 caracteres · ElevenLabs",
+    "pricing.payg.included": "Todo incluido, sin planes que elegir",
+    "pricing.includes.video": "Creación de video",
+    "pricing.includes.image": "Creación de imágenes",
+    "pricing.includes.voice": "Voces y música",
+    "pricing.includes.models": "15+ modelos de IA top",
+    "pricing.includes.editor": "Editor de video con asistente IA",
+    "pricing.includes.agent": "Asistente guiado por chat",
+    "pricing.includes.brands": "Kits de marca",
+    "pricing.includes.library": "Tu librería de medios",
+    "pricing.ad.title": "Lo que cuesta un anuncio de 15 segundos como estos",
+    "pricing.ad.clips": "3 clips de video de 5 s · Kling V3 720p",
+    "pricing.ad.voice": "Locución · hasta 1,000 caracteres",
+    "pricing.ad.music": "15 s de música original",
+    "pricing.ad.export": "Exportación final en 1080p",
+    "pricing.ad.total": "Total",
+    "pricing.ad.note": "Más impuestos. El precio cambia según el modelo y la duración que elijas — siempre lo ves antes de crear.",
+    "pricing.example.video": "Un clip de video de 5 segundos",
+    "pricing.example.image": "Una imagen · Nano Banana 2.1",
+    "pricing.example.voice": "Una locución de 1,000 caracteres",
     "pricing.example.note":
-      "Conoce el costo de cada generación antes de crear. Las generaciones fallidas se reembolsan automáticamente.",
-    "pricing.enterprise.title": "¿Produces creatividad para varios clientes o campañas?",
-    "pricing.enterprise.subtitle":
-      "Ya seas una agencia que gestiona varios clientes o un equipo in-house que produce a escala, podemos acordar una configuración que se ajuste a tu flujo de trabajo y volumen de contenido.",
-    "pricing.enterprise.bullet1": "Precios por volumen",
-    "pricing.enterprise.bullet2": "Integraciones con tu flujo de trabajo",
-    "pricing.enterprise.bullet3": "Soporte directo",
-    "pricing.enterprise.cta": "Acceso para agencias y equipos",
+      "Ves el costo antes de crear cualquier cosa. Si una generación falla, tus tokens regresan automáticamente.",
+    "pricing.enterprise.cta": "Hablemos",
+
+    // FAQ
+    "faq.badge": "✦ Preguntas frecuentes",
+    "faq.title": "Resolvemos tus dudas",
+    "faq.q1": "¿Necesito saber editar video o usar IA?",
+    "faq.a1": "No. Describes lo que quieres con tus palabras y el asistente te hace preguntas sencillas con botones para tocar. Las guías en pantalla te muestran dónde está todo, y el asistente del editor hace la edición por ti.",
+    "faq.q2": "¿Cuánto cuesta un anuncio?",
+    "faq.a2": "Un anuncio de 15 segundos como los ejemplos de esta página — tres clips, locución, música y exportación en 1080p — cuesta alrededor de $2.32 USD más impuestos. Un video de motion graphics hecho con el asistente del editor solo cuesta su exportación, desde $0.10. Una imagen sola cuesta unos centavos.",
+    "faq.q3": "¿Hay suscripción o plazo forzoso?",
+    "faq.a3": "No. Compras tokens cuando los necesitas (desde $6) y los usas cuando quieras. Sin mensualidad, sin compromiso, nada que cancelar.",
+    "faq.q4": "¿Sabré el precio antes de crear?",
+    "faq.a4": "Siempre. Antes de crear cualquier cosa, Reelmotion te muestra el costo exacto y espera tu confirmación.",
+    "faq.q5": "¿Qué pasa si un video sale mal o falla?",
+    "faq.a5": "Si una generación falla, tus tokens se reembolsan automáticamente. Si no te gusta un resultado, pide un cambio en el chat y verás primero el costo de la nueva versión.",
+    "faq.q6": "¿Cómo puedo pagar?",
+    "faq.a6": "Con tarjeta, PayPal o cripto (USDC/USDT).",
+    "faq.q7": "¿En qué idiomas funciona?",
+    "faq.a7": "La app está en español e inglés, y el asistente te responde en el idioma en que le escribas. Las locuciones se pueden hacer en muchos idiomas.",
 
     // CTA Banner
-    "cta.title": "Crea más. Mantén tus campañas en marcha.",
+    "cta.title": "Tu próximo anuncio está a una conversación de distancia",
     "cta.subtitle":
-      "Reelmotion AI ayuda a agencias de marketing y equipos in-house a producir videos, imágenes y locuciones para campañas con menos trabajo manual, costos flexibles y un flujo creativo más ágil.",
-    "cta.button": "Empieza a crear",
-    "cta.agency": "Solicita acceso para agencias y equipos",
-    "cta.note": "Empieza con 20 tokens gratis. Sin suscripción.",
+      "Videos profesionales para tu negocio, hechos en minutos, sin experiencia y sin mensualidad.",
+    "cta.button": "Crear mi primer anuncio",
+    "cta.agency": "Agencias y equipos",
+    "cta.note": "20 tokens gratis al registrarte. Sin suscripción. Sin tarjeta.",
 
-    // Integrations
-    "integrations.badge": "✦ Integraciones",
-    "integrations.title": "Conecta Reelmotion con las herramientas que tu equipo ya usa",
+    // Integrations (agencies & developers)
+    "integrations.badge": "✦ Para agencias y developers",
+    "integrations.title": "¿Produces a escala?",
     "integrations.subtitle":
-      "Conecta Reelmotion con asistentes de IA compatibles y con tus propias aplicaciones para agilizar la creación de piezas e integrar la generación de contenido en tus flujos de trabajo actuales.",
-    "integrations.logos-caption": "Funciona con",
-    "integrations.any-agent": "Cualquier cliente MCP",
-    "integrations.step1.title": "Conexión sencilla",
-    "integrations.step1.desc":
-      "Agrega Reelmotion como conector en Claude, ChatGPT, Claude Code o Cursor. OAuth 2.1 con PKCE se encarga del acceso — o usa una API key.",
-    "integrations.step2.title": "Genera variaciones de campaña para distintos formatos",
-    "integrations.step2.desc":
-      "Pide \"20 cortes verticales para TikTok\" — tu agente llama a create_video, create_image y create_audio con el modelo y ajustes correctos.",
-    "integrations.step3.title": "Los assets llegan a tu librería",
-    "integrations.step3.desc":
-      "Cada generación aparece en tu librería y editor de Reelmotion, lista para pulir y publicar.",
-    "integrations.cta": "Lee la documentación para developers",
-    "integrations.note": "MCP · OAuth 2.1 + PKCE · REST API · 1 token = US$0.01",
-
-    // Teams
-    "teams.badge": "✦ Hecho para equipos",
-    "teams.title": "Cada campaña organizada en un solo espacio de trabajo",
-    "teams.subtitle":
-      "Mantén proyectos y medios de campaña juntos en un solo lugar. Dale a tu equipo una forma más ordenada de gestionar sus piezas creativas y construir un flujo de producción repetible.",
-    "teams.folders.title": "Organiza tus proyectos de campaña",
-    "teams.folders.desc":
-      "Comparte una carpeta con tu equipo para que todos trabajen desde los mismos assets de campaña — sin reenviar archivos.",
-    "teams.library.title": "Todas tus piezas creativas juntas",
-    "teams.library.desc":
-      "Cada imagen, video y voz generada en una carpeta compartida queda disponible para todos sus miembros, en la librería y en el editor.",
-    "teams.pipeline.title": "Conecta tus flujos de trabajo actuales",
-    "teams.pipeline.desc":
-      "Conecta Reelmotion a tus propios agentes y flujos vía MCP o la API REST y genera assets de campaña a escala.",
+      "Comparte carpetas con tu equipo y conecta Reelmotion a Claude, ChatGPT, Cursor o tus propias apps con nuestro servidor MCP y API REST.",
+    "integrations.cta": "Documentación para developers",
+    "integrations.note": "MCP · API REST · 1 token = US$0.01",
 
     // Auth Modal
     "auth.tab.signin": "Iniciar Sesi\u00f3n",
@@ -1905,7 +1954,7 @@ const translations = {
     "footer.privacy": "Pol\u00edtica de Privacidad",
     "footer.contact": "Cont\u00e1ctanos",
     "footer.product": "Producto",
-    "footer.tagline": "Del brief de campaña al contenido publicado — impulsado por IA.",
+    "footer.tagline": "Anuncios profesionales para tu negocio — sin experiencia, sin suscripción.",
     "footer.copyright":
       "\u00a9 2026 Reelmotion AI. Todos los derechos reservados.",
     "footer.builtWith":

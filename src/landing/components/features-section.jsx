@@ -2,37 +2,14 @@ import React, { useRef, useEffect, useState } from "react";
 import AnimatedSection from "./animated-section";
 import { useI18n } from "../../i18n/i18n-context";
 import { motion } from "framer-motion";
-import { Video, Image, Mic } from "lucide-react";
+import { Megaphone, ShoppingBag, Smartphone, Clapperboard } from "lucide-react";
 import { GlowCard } from "../../components/ui/spotlight-card";
 
 const features = [
-  {
-    icon: Video,
-    titleKey: "features.video.title",
-    descKey: "features.video.description",
-    video: "/landing/sd-flamenco.mp4",
-    models: ["Kling V3", "Seedance 2.5", "Veo 3.1"],
-    accent: "#DC569D",
-    label: "VIDEO GEN",
-  },
-  {
-    icon: Image,
-    titleKey: "features.image.title",
-    descKey: "features.image.description",
-    video: "/landing/sd-ramen.mp4",
-    models: ["Nano Banana 2.1", "GPT Image 2", "Seedream 5.0"],
-    accent: "#A78BFA",
-    label: "IMAGE GEN",
-  },
-  {
-    icon: Mic,
-    titleKey: "features.audio.title",
-    descKey: "features.audio.description",
-    video: "/landing/sd-headphones-wear.mp4",
-    models: ["ElevenLabs TTS", "Multi-voice", "Multilingual"],
-    accent: "#F2D543",
-    label: "VOICE & TTS",
-  },
+  { icon: Megaphone, key: "ads", video: "/landing/sd-phone-ad.mp4", accent: "#DC569D" },
+  { icon: ShoppingBag, key: "product", video: "/landing/sd-headphones.mp4", accent: "#F2D543" },
+  { icon: Smartphone, key: "social", video: "/landing/sd-ramen.mp4", accent: "#A78BFA" },
+  { icon: Clapperboard, key: "commercial", video: "/landing/sd-flamenco.mp4", accent: "#34D399" },
 ];
 
 const LazyVideo = ({ src }) => {
@@ -85,7 +62,7 @@ const FeaturesSection = () => {
 
   return (
     <section
-      id="features"
+      id="use-cases"
       className="py-20 md:py-32 relative overflow-hidden"
       style={{ background: "#0C0C0D" }}
     >
@@ -121,7 +98,7 @@ const FeaturesSection = () => {
                   color: "rgba(220,86,157,0.8)",
                 }}
               >
-                ✦ Core Capabilities
+                {t("usecases.badge")}
               </span>
             </div>
 
@@ -134,10 +111,10 @@ const FeaturesSection = () => {
                 backgroundClip: "text",
               }}
             >
-              {t("features.title")}
+              {t("usecases.title")}
             </h2>
             <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-              {t("features.subtitle")}
+              {t("usecases.subtitle")}
             </p>
 
             {/* Glow line */}
@@ -151,40 +128,15 @@ const FeaturesSection = () => {
         </div>
 
         {/* Feature cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto px-6">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <AnimatedSection key={feature.titleKey} delay={index * 0.1} className="h-full">
+              <AnimatedSection key={feature.key} delay={index * 0.1} className="h-full">
                 <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.3 }} className="h-full">
                   <GlowCard glowColor="pink" customSize className="w-full h-full p-0 overflow-hidden">
                     {/* Single flex container to avoid GlowCard's grid-rows interfering */}
                     <div className="flex flex-col h-full">
-                      {/* Terminal header bar */}
-                      <div
-                        className="flex items-center justify-between px-4 py-2.5 shrink-0"
-                        style={{
-                          background: "rgba(0,0,0,0.4)",
-                          borderBottom: "1px solid rgba(255,255,255,0.06)",
-                        }}
-                      >
-                        <div className="flex gap-1.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                          <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-                        </div>
-                        <span
-                          className="text-[9px] font-mono uppercase tracking-[3px] px-2 py-0.5 rounded"
-                          style={{
-                            background: `${feature.accent}15`,
-                            border: `1px solid ${feature.accent}30`,
-                            color: feature.accent,
-                          }}
-                        >
-                          {feature.label}
-                        </span>
-                      </div>
-
                       {/* Video preview */}
                       <div className="overflow-hidden shrink-0">
                         <LazyVideo src={feature.video} />
@@ -202,26 +154,11 @@ const FeaturesSection = () => {
                           <Icon size={18} style={{ color: feature.accent }} />
                         </div>
                         <h3 className="text-lg font-bold text-white">
-                          {t(feature.titleKey)}
+                          {t(`usecases.${feature.key}.title`)}
                         </h3>
                         <p className="text-sm text-gray-500 mt-2 leading-relaxed flex-1">
-                          {t(feature.descKey)}
+                          {t(`usecases.${feature.key}.desc`)}
                         </p>
-                        <div className="flex flex-wrap gap-1.5 mt-4">
-                          {feature.models.map((model) => (
-                            <span
-                              key={model}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded"
-                              style={{
-                                background: "rgba(255,255,255,0.04)",
-                                border: "1px solid rgba(255,255,255,0.08)",
-                                color: "rgba(255,255,255,0.45)",
-                              }}
-                            >
-                              {model}
-                            </span>
-                          ))}
-                        </div>
                       </div>
                     </div>
                   </GlowCard>

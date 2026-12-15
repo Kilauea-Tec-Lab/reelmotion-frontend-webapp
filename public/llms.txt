@@ -1,6 +1,6 @@
 # Reelmotion AI
 
-> AI content platform for marketing teams and agencies. Brief a campaign in plain language and get studio-quality video, images and voiceovers in minutes — 15+ AI models, a built-in cloud video editor, and a remote MCP server + REST API so Claude, ChatGPT or any AI agent can generate assets for you.
+> AI video platform for businesses with no video experience. Describe your ad, product video or reel in plain language; a guided chat asks simple questions and creates the video, images and voiceover with 15+ AI models, and a cloud editor with a built-in AI assistant edits it for you. Pay as you go, no subscription. Agencies and developers can also use the remote MCP server and REST API.
 
 Website: https://reelmotion.ai
 Company: Kilauea Tec Lab

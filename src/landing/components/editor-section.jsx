@@ -1,30 +1,18 @@
 import React, { useRef, useEffect } from "react";
 import AnimatedSection from "./animated-section";
 import { useI18n } from "../../i18n/i18n-context";
-import { GlowCard } from "../../components/ui/spotlight-card";
-import {
-  Layers,
-  Type,
-  ImageIcon,
-  Music,
-  Cloud,
-  Save,
-  Monitor,
-  Wand2,
-  Film,
-  Cpu,
-} from "lucide-react";
+import { Bot, Type, RectangleVertical, Film, Palette, Cloud, Cpu, Sparkles } from "lucide-react";
 
 const editorFeatures = [
-  { icon: Layers, titleKey: "editor.feat.timeline", descKey: "editor.feat.timelineDesc", accent: "#DC569D" },
-  { icon: Type, titleKey: "editor.feat.captions", descKey: "editor.feat.captionsDesc", accent: "#A78BFA" },
-  { icon: ImageIcon, titleKey: "editor.feat.overlays", descKey: "editor.feat.overlaysDesc", accent: "#60A5FA" },
-  { icon: Music, titleKey: "editor.feat.audio", descKey: "editor.feat.audioDesc", accent: "#F2D543" },
-  { icon: Film, titleKey: "editor.feat.stock", descKey: "editor.feat.stockDesc", accent: "#34D399" },
-  { icon: Cloud, titleKey: "editor.feat.cloud", descKey: "editor.feat.cloudDesc", accent: "#F97316" },
-  { icon: Save, titleKey: "editor.feat.autosave", descKey: "editor.feat.autosaveDesc", accent: "#DC569D" },
-  { icon: Monitor, titleKey: "editor.feat.browser", descKey: "editor.feat.browserDesc", accent: "#A78BFA" },
+  { icon: Bot, key: "agent", accent: "#DC569D" },
+  { icon: Type, key: "captions", accent: "#A78BFA" },
+  { icon: RectangleVertical, key: "formats", accent: "#60A5FA" },
+  { icon: Film, key: "stock", accent: "#34D399" },
+  { icon: Palette, key: "brand", accent: "#F2D543" },
+  { icon: Cloud, key: "export", accent: "#F97316" },
 ];
+
+const CHIPS = ["chip1", "chip2", "chip3", "chip4"];
 
 const EditorSection = () => {
   const { t } = useI18n();
@@ -82,7 +70,7 @@ const EditorSection = () => {
                 color: "rgba(220,86,157,0.8)",
               }}
             >
-              ✦ Cloud Editor
+              {t("editor.badge")}
             </span>
           </div>
 
@@ -97,9 +85,20 @@ const EditorSection = () => {
           >
             {t("editor.title")}
           </h2>
-          <p className="text-gray-500 mt-4 text-lg leading-relaxed">
+          <p className="text-gray-400 mt-4 text-lg leading-relaxed">
             {t("editor.subtitle")}
           </p>
+          <ul className="mt-8 flex flex-wrap justify-center gap-2">
+            {CHIPS.map((k) => (
+              <li
+                key={k}
+                className="flex items-center gap-1.5 text-sm text-white/85 rounded-full px-4 py-2 bg-[#DC569D]/10 border border-[#DC569D]/30"
+              >
+                <Sparkles size={13} className="text-[#DC569D]" />
+                {t(`editor.${k}`)}
+              </li>
+            ))}
+          </ul>
         </AnimatedSection>
 
         {/* Two-column layout */}
@@ -107,11 +106,11 @@ const EditorSection = () => {
           {/* Left — Feature grid */}
           <AnimatedSection direction="left">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {editorFeatures.map((feat, i) => {
+              {editorFeatures.map((feat) => {
                 const Icon = feat.icon;
                 return (
                   <div
-                    key={i}
+                    key={feat.key}
                     className="rounded-xl p-4 group cursor-default transition-all duration-300 hover:translate-y-[-2px]"
                     style={{
                       background: "rgba(255,255,255,0.03)",
@@ -135,8 +134,8 @@ const EditorSection = () => {
                     >
                       <Icon className="w-3.5 h-3.5" style={{ color: feat.accent }} />
                     </div>
-                    <p className="text-white font-medium text-sm">{t(feat.titleKey)}</p>
-                    <p className="text-xs text-gray-600 mt-1 leading-relaxed">{t(feat.descKey)}</p>
+                    <p className="text-white font-medium text-sm">{t(`editor.feat.${feat.key}`)}</p>
+                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">{t(`editor.feat.${feat.key}Desc`)}</p>
                   </div>
                 );
               })}

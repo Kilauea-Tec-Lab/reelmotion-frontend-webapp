@@ -1,16 +1,26 @@
 import React from "react";
 import { useI18n } from "../../i18n/i18n-context";
-import { Check, Building2, Coins, Clapperboard, Image as ImageIcon, Mic } from "lucide-react";
+import { Check, Coins, Clapperboard, Image as ImageIcon, Mic } from "lucide-react";
 import AnimatedSection from "./animated-section";
 
-// ponytail: sample costs mirror ai-lab-modal (Kling V3 720p 10 tok/s, Nano Banana 2.1 5 tok, ElevenLabs 11 tok/1k chars)
+// Costs mirror backend config/api_models.php: Kling V3 720p 10 tok/s, Nano Banana 2.1 5 tok,
+// ElevenLabs 12 tok per started 1k chars, music 3 tok/s; editor export 1080p = 25 tok. 1 token = $0.01.
 const EXAMPLES = [
-  { icon: Clapperboard, key: "video", tokens: 50, usd: "$0.50" },
-  { icon: ImageIcon, key: "image", tokens: 5, usd: "$0.05" },
-  { icon: Mic, key: "voice", tokens: 11, usd: "$0.11" },
+  { icon: Clapperboard, key: "video", tokens: 50 },
+  { icon: ImageIcon, key: "image", tokens: 5 },
+  { icon: Mic, key: "voice", tokens: 12 },
 ];
 
-const INCLUDED = ["video", "image", "voice", "models", "editor", "library", "agent", "api"];
+const AD_BREAKDOWN = [
+  { key: "clips", tokens: 150 },
+  { key: "voice", tokens: 12 },
+  { key: "music", tokens: 45 },
+  { key: "export", tokens: 25 },
+];
+const AD_TOTAL = AD_BREAKDOWN.reduce((sum, row) => sum + row.tokens, 0);
+const usd = (tokens) => "$" + (tokens / 100).toFixed(2);
+
+const INCLUDED = ["video", "image", "voice", "models", "editor", "agent", "brands", "library"];
 
 const PricingSection = ({ onOpenAuth }) => {
   const { t } = useI18n();
@@ -47,7 +57,7 @@ const PricingSection = ({ onOpenAuth }) => {
                   color: "rgba(242,213,67,0.7)",
                 }}
               >
-                ✦ Pricing
+                ✦ {t("nav.pricing")}
               </span>
             </div>
 
@@ -115,17 +125,42 @@ const PricingSection = ({ onOpenAuth }) => {
           </div>
         </AnimatedSection>
 
+        {/* What a full ad costs */}
+        <AnimatedSection delay={0.15}>
+          <div className="max-w-5xl mx-auto px-6 mt-6">
+            <div className="rounded-2xl border border-[#F2D543]/25 bg-[#F2D543]/[0.03] p-6 md:p-8">
+              <h3 className="text-xl md:text-2xl font-bold text-white">{t("pricing.ad.title")}</h3>
+              <dl className="mt-5 divide-y divide-white/10">
+                {AD_BREAKDOWN.map(({ key, tokens }) => (
+                  <div key={key} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
+                    <dt className="text-white/70">{t(`pricing.ad.${key}`)}</dt>
+                    <dd className="text-white/50 font-mono whitespace-nowrap">{tokens} tokens</dd>
+                  </div>
+                ))}
+                <div className="flex items-baseline justify-between gap-4 pt-4">
+                  <dt className="text-white font-semibold">{t("pricing.ad.total")}</dt>
+                  <dd className="whitespace-nowrap">
+                    <span className="text-3xl md:text-4xl font-bold text-[#F2D543]">{usd(AD_TOTAL)}</span>
+                    <span className="text-xs text-white/40 ml-2">{AD_TOTAL} tokens</span>
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-xs text-white/40 mt-2">{t("pricing.ad.note")}</p>
+            </div>
+          </div>
+        </AnimatedSection>
+
         {/* Real cost examples */}
         <AnimatedSection delay={0.2}>
           <div className="max-w-5xl mx-auto px-6 mt-6 grid sm:grid-cols-3 gap-4">
-            {EXAMPLES.map(({ icon: Icon, key, tokens, usd }) => (
+            {EXAMPLES.map(({ icon: Icon, key, tokens }) => (
               <div key={key} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <div className="flex items-center gap-2 text-white/40 text-xs mb-2">
                   <Icon size={14} />
                   {t(`pricing.example.${key}`)}
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-white">{usd}</span>
+                  <span className="text-2xl font-bold text-white">{usd(tokens)}</span>
                   <span className="text-xs text-white/40">{tokens} tokens</span>
                 </div>
               </div>
@@ -134,38 +169,6 @@ const PricingSection = ({ onOpenAuth }) => {
           <p className="text-center text-xs text-white/30 mt-4 px-6">{t("pricing.example.note")}</p>
         </AnimatedSection>
 
-        {/* Enterprise / custom volume */}
-        <AnimatedSection delay={0.3}>
-          <div className="max-w-5xl mx-auto px-6 mt-8">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                style={{ background: "rgba(242,213,67,0.08)", border: "1px solid rgba(242,213,67,0.2)" }}
-              >
-                <Building2 size={22} className="text-[#F2D543]" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-xl font-bold text-white">{t("pricing.enterprise.title")}</h3>
-                <p className="text-sm text-gray-500 mt-1 leading-relaxed">{t("pricing.enterprise.subtitle")}</p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1.5 mt-3">
-                  {["bullet1", "bullet2", "bullet3"].map((k) => (
-                    <li key={k} className="flex items-center gap-1.5 text-xs text-white/60">
-                      <Check size={14} className="text-[#F2D543]" />
-                      {t(`pricing.enterprise.${k}`)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenAuth?.(2)}
-                className="inline-flex justify-center items-center px-6 py-3 rounded-xl text-sm font-semibold border border-[#F2D543]/30 bg-[#F2D543]/5 text-[#F2D543] hover:bg-[#F2D543]/10 transition-all shrink-0"
-              >
-                {t("pricing.enterprise.cta")}
-              </button>
-            </div>
-          </div>
-        </AnimatedSection>
       </div>
     </section>
   );

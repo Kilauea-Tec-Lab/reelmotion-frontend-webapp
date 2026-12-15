@@ -3,13 +3,14 @@ import { Navigate } from "react-router-dom";
 import Cookies from "js-cookie";
 import LandingNavbar from "./components/landing-navbar";
 import VideoHero from "./components/video-hero";
-import SocialProofSection from "./components/social-proof-section";
+import ExamplesSection from "./components/examples-section";
 import FeaturesSection from "./components/features-section";
 import ReelbotSection from "./components/reelbot-section";
 import ChatDemoSection from "./components/chat-demo-section";
 import EditorSection from "./components/editor-section";
 import IntegrationsSection from "./components/integrations-section";
-import TeamsSection from "./components/teams-section";
+import EasySection from "./components/easy-section";
+import FaqSection from "./components/faq-section";
 import PricingSection from "./components/pricing-section";
 import LandingFooter from "./components/landing-footer";
 import AuthModal from "../auth/auth-modal";
@@ -51,15 +52,16 @@ function LandingPage() {
       <SEO lang={locale} />
       <LandingNavbar scrollRef={scrollRef} onOpenAuth={openAuth} />
       <VideoHero scrollRef={scrollRef} onOpenAuth={openAuth} />
-      <SocialProofSection />
-      <IntegrationsSection />
-      <FeaturesSection />
+      <ExamplesSection onOpenAuth={openAuth} />
       <ReelbotSection />
+      <FeaturesSection />
       <ChatDemoSection />
       <EditorSection />
-      <TeamsSection />
-      <CtaBanner onOpenAuth={openAuth} />
+      <EasySection />
       <PricingSection onOpenAuth={openAuth} />
+      <FaqSection />
+      <CtaBanner onOpenAuth={openAuth} />
+      <IntegrationsSection onOpenAuth={openAuth} />
       <LandingFooter />
 
       <DownloadAppButton />

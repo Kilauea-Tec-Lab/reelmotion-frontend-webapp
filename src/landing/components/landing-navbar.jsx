@@ -11,11 +11,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { labelKey: "nav.features", href: "#features" },
-  { labelKey: "nav.ai-agent", href: "#ai-agent" },
+  { labelKey: "nav.how", href: "#how" },
+  { labelKey: "nav.use-cases", href: "#use-cases" },
   { labelKey: "nav.editor", href: "#editor" },
-  { labelKey: "nav.integrations", href: "#integrations" },
   { labelKey: "nav.pricing", href: "#pricing" },
+  { labelKey: "nav.faq", href: "#faq" },
   { labelKey: "nav.developers", href: "/developers", route: true },
 ];
 

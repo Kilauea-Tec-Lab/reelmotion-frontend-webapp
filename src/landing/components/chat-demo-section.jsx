@@ -1,68 +1,7 @@
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import AnimatedSection from "./animated-section";
 import { useI18n } from "../../i18n/i18n-context";
-import { motion } from "framer-motion";
 import { Play } from "lucide-react";
-
-const showcaseItems = [
-  { src: "/landing/sd-phone-ad.mp4", type: "video" },
-  { src: "/landing/sd-headphones.mp4", type: "video" },
-  { src: "/landing/sd-pilot.mp4", type: "video" },
-  { src: "/landing/sd-opera.mp4", type: "video" },
-  { src: "/landing/sd-rain-paris.mp4", type: "video" },
-  { src: "/landing/sd-barbershop.mp4", type: "video" },
-  { src: "/landing/sd-stadium.mp4", type: "video" },
-  { src: "/landing/sd-fire-ring.mp4", type: "video" },
-  { src: "/landing/sd-ramen-eat.mp4", type: "video" },
-  { src: "/landing/sd-phone-ad-2.mp4", type: "video" },
-  { src: "/landing/sd-locker-room.mp4", type: "video" },
-  { src: "/landing/showcase-image-1.jpeg", type: "image" },
-];
-
-const LazyVideo = ({ src }) => {
-  const videoRef = useRef(null);
-  const containerRef = useRef(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          videoRef.current?.play();
-        } else {
-          videoRef.current?.pause();
-        }
-      },
-      { threshold: 0.1, rootMargin: "200px" }
-    );
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={containerRef} className="relative group overflow-hidden rounded-xl">
-      <video
-        ref={videoRef}
-        src={shouldLoad ? src : undefined}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="w-full rounded-xl transition-transform duration-500 group-hover:scale-105"
-      />
-      {/* Scanline overlay */}
-      <div
-        className="absolute inset-0 rounded-xl pointer-events-none opacity-40"
-        style={{
-          backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px)",
-        }}
-      />
-      {/* Hover overlay */}
-      <div className="absolute inset-0 rounded-xl bg-[#DC569D]/0 group-hover:bg-[#DC569D]/05 transition-all duration-300 pointer-events-none" />
-    </div>
-  );
-};
 
 const ChatDemoSection = () => {
   const { t } = useI18n();
@@ -91,7 +30,7 @@ const ChatDemoSection = () => {
                 color: "rgba(220,86,157,0.8)",
               }}
             >
-              ✦ Live Demo
+              ✦ Demo
             </span>
           </div>
 
@@ -169,54 +108,6 @@ const ChatDemoSection = () => {
           </AnimatedSection>
         </div>
 
-        {/* Showcase gallery */}
-        <div className="mt-24">
-          <AnimatedSection className="text-center px-6 mb-10">
-            <div className="flex justify-center mb-3">
-              <span
-                className="text-[10px] font-mono uppercase tracking-[4px] px-4 py-1.5 rounded-full"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "rgba(255,255,255,0.35)",
-                }}
-              >
-                ✦ Showcase
-              </span>
-            </div>
-            <h3
-              className="text-2xl md:text-3xl font-bold pb-[0.15em]"
-              style={{
-                background: "linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.6) 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              {t("demo.showcaseTitle")}
-            </h3>
-          </AnimatedSection>
-
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-3 mt-8 max-w-6xl mx-auto px-6">
-            {showcaseItems.map((item, i) => (
-              <AnimatedSection key={i} delay={i * 0.04} className="break-inside-avoid mb-3">
-                {item.type === "video" ? (
-                  <LazyVideo src={item.src} />
-                ) : (
-                  <div className="relative group overflow-hidden rounded-xl">
-                    <img
-                      src={item.src}
-                      alt={t("demo.showcaseAlt")}
-                      loading="lazy"
-                      className="w-full rounded-xl transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 rounded-xl bg-[#DC569D]/0 group-hover:bg-[#DC569D]/05 transition-all duration-300 pointer-events-none" />
-                  </div>
-                )}
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -9,12 +9,12 @@ const LandingFooter = () => {
   const isEs = locale === "es";
 
   const product = [
-    { label: t("nav.features"),  href: "#features" },
-    { label: t("nav.ai-agent"),  href: "#ai-agent" },
+    { label: t("nav.how"),       href: "#how" },
+    { label: t("nav.use-cases"), href: "#use-cases" },
     { label: t("nav.editor"),    href: "#editor" },
-    { label: t("nav.integrations"), href: "#integrations" },
-    { label: t("nav.teams"),     href: "#teams" },
     { label: t("nav.pricing"),   href: "#pricing" },
+    { label: t("nav.faq"),       href: "#faq" },
+    { label: t("nav.integrations"), href: "#integrations" },
   ];
 
   const legal = [
