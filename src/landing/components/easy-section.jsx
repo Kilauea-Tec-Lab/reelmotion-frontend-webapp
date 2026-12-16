@@ -1,14 +1,15 @@
 import React from "react";
-import { MousePointerClick, LifeBuoy, Palette, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Palette, RectangleVertical, MessageCircle, Plug, ArrowRight } from "lucide-react";
 import AnimatedSection from "./animated-section";
 import { GlowCard } from "../../components/ui/spotlight-card";
 import { useI18n } from "../../i18n/i18n-context";
 
 const CARDS = [
-  { icon: MousePointerClick, key: "guides", accent: "#DC569D" },
-  { icon: LifeBuoy, key: "stuck", accent: "#A78BFA" },
   { icon: Palette, key: "brand", accent: "#F2D543" },
+  { icon: RectangleVertical, key: "formats", accent: "#DC569D" },
   { icon: MessageCircle, key: "support", accent: "#34D399" },
+  { icon: Plug, key: "automate", accent: "#A78BFA", to: "/developers", linkKey: "integrations.cta" },
 ];
 
 const EasySection = () => {
@@ -33,7 +34,7 @@ const EasySection = () => {
         </AnimatedSection>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {CARDS.map(({ icon: Icon, key, accent }, i) => (
+          {CARDS.map(({ icon: Icon, key, accent, to, linkKey }, i) => (
             <AnimatedSection key={key} delay={i * 0.08} className="h-full">
               <GlowCard glowColor="pink" customSize className="w-full h-full p-6 md:p-8">
                 <div className="flex items-start gap-4">
@@ -46,6 +47,12 @@ const EasySection = () => {
                   <div>
                     <h3 className="text-xl font-bold text-white">{t(`easy.${key}.title`)}</h3>
                     <p className="text-gray-400 mt-2 leading-relaxed">{t(`easy.${key}.desc`)}</p>
+                    {to && (
+                      <Link to={to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#A78BFA] hover:text-white transition-colors">
+                        {t(linkKey)}
+                        <ArrowRight size={15} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </GlowCard>

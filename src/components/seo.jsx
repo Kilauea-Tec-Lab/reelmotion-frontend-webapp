@@ -1,9 +1,9 @@
 import { Helmet } from "react-helmet-async";
 
 const DEFAULTS = {
-  title: "Reelmotion AI — Professional Video Ads for Your Business, No Experience Needed",
+  title: "Reelmotion AI — Client-Ready Video for Agencies & Marketing Teams | Pay Per Video",
   description:
-    "Create professional video ads, product videos and reels with AI. A guided chat asks simple questions, makes the video, images and voiceover, and an AI editor finishes it for you. No subscription — pay only for what you use.",
+    "Make client-ready video ads in minutes. One brief, every format, on-brand for every client. Pay per video — no subscription, no seats.",
   image: "https://reelmotion.ai/logos/og-reelmotion-b2b.png",
   url: "https://reelmotion.ai/",
 };

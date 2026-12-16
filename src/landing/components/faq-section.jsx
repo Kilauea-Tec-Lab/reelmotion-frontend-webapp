@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import AnimatedSection from "./animated-section";
 import { useI18n } from "../../i18n/i18n-context";
 
-const QUESTIONS = [1, 2, 3, 4, 5, 6, 7];
+const QUESTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 const FaqSection = () => {
   const { t } = useI18n();

@@ -1,7 +1,9 @@
 import React, { useRef, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, Play, Sparkles } from "lucide-react";
 import { useI18n } from "../../i18n/i18n-context";
+import { DEMO_URL } from "../../utils/support";
 import { LiquidButton } from "../../components/ui/liquid-glass-button";
 
 const MODELS = [
@@ -196,20 +198,24 @@ const VideoHero = ({ scrollRef, onOpenAuth }) => {
           >
             {t("hero.cta-primary")}
           </LiquidButton>
-          <a
-            href="#demo"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="border border-white/25 text-white rounded-xl px-8 py-3.5 backdrop-blur-sm bg-white/10 flex items-center gap-2 hover:bg-white/15 hover:border-white/40 transition-all group"
+          <Link
+            to={DEMO_URL}
+            className="border border-white/25 text-white rounded-xl px-8 py-3.5 backdrop-blur-sm bg-white/10 hover:bg-white/15 hover:border-white/40 transition-all"
           >
-            <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#DC569D]/30 transition-colors">
-              <Play size={14} className="ml-0.5" />
-            </div>
-            {t("hero.cta-secondary")}
-          </a>
+            {t("hero.cta-demo")}
+          </Link>
         </motion.div>
+        <a
+          href="#demo"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="mt-5 inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors"
+        >
+          <Play size={13} />
+          {t("hero.cta-secondary")}
+        </a>
         <motion.p
           className="text-xs text-white/50 text-center mt-5 tracking-wide"
           initial={{ opacity: 0 }}

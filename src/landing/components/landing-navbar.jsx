@@ -16,7 +16,7 @@ const navLinks = [
   { labelKey: "nav.editor", href: "#editor" },
   { labelKey: "nav.pricing", href: "#pricing" },
   { labelKey: "nav.faq", href: "#faq" },
-  { labelKey: "nav.developers", href: "/developers", route: true },
+  { labelKey: "nav.integrations", href: "#integrations" },
 ];
 
 const LandingNavbar = ({ scrollRef, onOpenAuth }) => {
@@ -56,7 +56,7 @@ const LandingNavbar = ({ scrollRef, onOpenAuth }) => {
             </Link>
 
             {/* Center nav links - hidden on mobile */}
-            <div className="hidden md:flex items-center gap-6 lg:gap-8">
+            <div className="hidden lg:flex items-center gap-6 xl:gap-8">
               {navLinks.map((link) =>
                 link.route ? (
                   <Link key={link.href} to={link.href} className="text-sm text-gray-300 hover:text-white transition-colors">
@@ -84,14 +84,14 @@ const LandingNavbar = ({ scrollRef, onOpenAuth }) => {
 
               <button
                 onClick={handleCTA}
-                className="hidden md:inline-flex bg-[#DC569D] hover:bg-[#c44a87] text-white text-sm font-semibold px-5 py-2 rounded-lg transition-all"
+                className="hidden lg:inline-flex bg-[#DC569D] hover:bg-[#c44a87] text-white text-sm font-semibold px-5 py-2 rounded-lg transition-all"
               >
                 {t("nav.get-started")}
               </button>
 
               {/* Mobile hamburger */}
               <button
-                className="md:hidden text-white p-2"
+                className="lg:hidden text-white p-2"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle menu"
               >
@@ -110,7 +110,7 @@ const LandingNavbar = ({ scrollRef, onOpenAuth }) => {
               : { height: 0, opacity: 0 }
           }
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="md:hidden overflow-hidden bg-[#0C0C0D]/95 backdrop-blur-lg border-t border-white/5"
+          className="lg:hidden overflow-hidden bg-[#0C0C0D]/95 backdrop-blur-lg border-t border-white/5"
         >
           <div className="px-4 py-4 flex flex-col gap-4">
             {navLinks.map((link) =>

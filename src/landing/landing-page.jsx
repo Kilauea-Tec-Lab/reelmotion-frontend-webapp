@@ -53,11 +53,11 @@ function LandingPage() {
       <LandingNavbar scrollRef={scrollRef} onOpenAuth={openAuth} />
       <VideoHero scrollRef={scrollRef} onOpenAuth={openAuth} />
       <ExamplesSection onOpenAuth={openAuth} />
+      <EasySection />
       <ReelbotSection />
       <FeaturesSection />
       <ChatDemoSection />
       <EditorSection />
-      <EasySection />
       <PricingSection onOpenAuth={openAuth} />
       <FaqSection />
       <CtaBanner onOpenAuth={openAuth} />

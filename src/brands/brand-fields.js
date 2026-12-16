@@ -82,10 +82,10 @@ export const OPTION_LABELS = {
 
 export const UI = {
   en: {
-    title: "My Brands", subtitle: "Set up your companies once. Both AI agents use the selected brand automatically.",
+    title: "My Brands", subtitle: "Set up each of your brands once. Both AI agents will apply the selected brand automatically.",
     new: "New brand", edit: "Edit brand", name: "Brand name", save: "Save", cancel: "Cancel", delete: "Delete",
     deleteBody: "This brand will be removed from your chats and projects. This can't be undone.",
-    default: "Default", makeDefault: "Make default", empty: "No brands yet. Create your first one so the agents stop asking for your logo and colors.",
+    default: "Default", makeDefault: "Make default", empty: "You haven't added any brands yet. Create your first one, and the agents won't need to ask for your logo and colors again.",
     logos: "Logos", addLogo: "Add logo", colors: "Colors", extraColors: "Extra colors (#RRGGBB, comma separated)",
     social: "Social handles", limit: "You reached the limit of 10 brands.", uploading: "Uploading…",
     logoHint: "PNG, JPG or WebP. A transparent PNG works best.",
@@ -95,10 +95,10 @@ export const UI = {
     aiNoTokens: "Not enough tokens. Buy more and try again.", aiMax: "Up to 4 images.",
   },
   es: {
-    title: "Mis marcas", subtitle: "Configura tus empresas una vez. Los dos agentes de IA usan la marca elegida automáticamente.",
+    title: "Mis marcas", subtitle: "Configura cada una de tus marcas una sola vez. Los dos agentes de IA aplicarán la marca elegida automáticamente.",
     new: "Nueva marca", edit: "Editar marca", name: "Nombre de la marca", save: "Guardar", cancel: "Cancelar", delete: "Eliminar",
     deleteBody: "La marca se quitará de tus chats y proyectos. No se puede deshacer.",
-    default: "Predeterminada", makeDefault: "Hacer predeterminada", empty: "Aún no tienes marcas. Crea la primera para que los agentes dejen de pedirte tu logo y colores.",
+    default: "Predeterminada", makeDefault: "Hacer predeterminada", empty: "Aún no has agregado ninguna marca. Crea la primera y los agentes ya no tendrán que pedirte tu logo y colores.",
     logos: "Logos", addLogo: "Agregar logo", colors: "Colores", extraColors: "Colores extra (#RRGGBB, separados por coma)",
     social: "Redes sociales", limit: "Llegaste al límite de 10 marcas.", uploading: "Subiendo…",
     logoHint: "PNG, JPG o WebP. Un PNG con transparencia funciona mejor.",

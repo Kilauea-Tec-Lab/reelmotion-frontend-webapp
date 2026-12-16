@@ -1,6 +1,6 @@
 import React from "react";
 import { useI18n } from "../../i18n/i18n-context";
-import { Check, Coins, Clapperboard, Image as ImageIcon, Mic } from "lucide-react";
+import { Check, Coins, Clapperboard, Image as ImageIcon, Mic, ShieldCheck } from "lucide-react";
 import AnimatedSection from "./animated-section";
 
 // Costs mirror backend config/api_models.php: Kling V3 720p 10 tok/s, Nano Banana 2.1 5 tok,
@@ -93,9 +93,10 @@ const PricingSection = ({ onOpenAuth }) => {
                     {t("pricing.payg.badge")}
                   </span>
                 </div>
+                <p className="text-sm text-white/60">{t("pricing.payg.from")}</p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-bold text-white">$1</span>
-                  <span className="text-lg text-white/60">= 100 tokens</span>
+                  <span className="text-5xl font-bold text-white">$0.25</span>
+                  <span className="text-lg text-white/60">{t("pricing.payg.per")}</span>
                 </div>
                 <p className="text-sm text-white/40 mt-2">{t("pricing.payg.rate")}</p>
                 <p className="text-sm text-white/40">{t("pricing.payg.min")}</p>
@@ -105,7 +106,6 @@ const PricingSection = ({ onOpenAuth }) => {
                 >
                   {t("pricing.payg.cta")}
                 </button>
-                <p className="text-xs text-white/40 text-center mt-3">{t("pricing.payg.free")}</p>
               </div>
 
               <div className="p-6 md:p-8">
@@ -166,7 +166,10 @@ const PricingSection = ({ onOpenAuth }) => {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-white/30 mt-4 px-6">{t("pricing.example.note")}</p>
+          <p className="flex items-center justify-center gap-2 text-sm font-semibold text-white/80 mt-6 px-6 max-w-5xl mx-auto">
+            <ShieldCheck size={18} className="text-[#34D399] shrink-0" />
+            {t("pricing.example.note")}
+          </p>
         </AnimatedSection>
 
       </div>
